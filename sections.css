@@ -65,7 +65,7 @@
 }
 
 .hero-grid-bg {
-  display: none !important;
+  display: block;
 }
 
 .hero-container {

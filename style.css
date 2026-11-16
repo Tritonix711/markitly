@@ -17,23 +17,23 @@
   --cyber-card-solid: #151c2b;
   --surface-elevated: #1e283e;
 
-  /* Refined Studio Accents (Zero Harsh Neon) */
-  --primary-accent: #FFFFFF;
-  --secondary-accent: #C9D1D9;
-  --neon-cyan: #FFFFFF;
-  --neon-cyan-soft: rgba(255, 255, 255, 0.08);
-  --neon-cyan-glow: none;
+  /* Studio Accents */
+  --primary-accent: #735CFF;
+  --secondary-accent: #00D5FF;
+  --neon-cyan: #00D5FF;
+  --neon-cyan-soft: rgba(0, 213, 255, 0.12);
+  --neon-cyan-glow: 0 0 16px rgba(0, 213, 255, 0.4);
 
-  --neon-violet: #6366F1;
-  --neon-violet-soft: rgba(99, 102, 241, 0.12);
-  --neon-violet-glow: none;
+  --neon-violet: #735CFF;
+  --neon-violet-soft: rgba(115, 92, 255, 0.14);
+  --neon-violet-glow: 0 0 16px rgba(115, 92, 255, 0.4);
 
-  --neon-lime: #FFFFFF;
-  --neon-lime-soft: rgba(255, 255, 255, 0.08);
-  --neon-lime-glow: none;
+  --neon-lime: #00FF9D;
+  --neon-lime-soft: rgba(0, 255, 157, 0.12);
+  --neon-lime-glow: 0 0 16px rgba(0, 255, 157, 0.4);
 
-  --neon-pink: #FFFFFF;
-  --neon-yellow: #FFFFFF;
+  --neon-pink: #FF2A85;
+  --neon-yellow: #FFB800;
 
   /* Semantic Aliases */
   --navy: #00d5ff;
@@ -133,7 +133,8 @@ body {
 }
 
 body::before {
-  display: none !important;
+  content: '';
+  display: block;
 }
 
 main, footer {

@@ -297,7 +297,7 @@ function initNavigation() {
 function observeReveals() {
   const activeView = $('.page-view.active');
   if (!activeView) return;
-  const targets = $$('.reveal, .stagger', activeView);
+  const targets = $$('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger', activeView);
 
   if (!('IntersectionObserver' in window)) {
     targets.forEach(t => t.classList.add('visible'));
@@ -311,7 +311,7 @@ function observeReveals() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
 
   targets.forEach(t => observer.observe(t));
 }
@@ -839,6 +839,27 @@ window.resetEnquiryForm = function() {
   if (conf) conf.classList.remove('show');
 };
 
+/* ===== 3D TILT MICRO-INTERACTION ===== */
+function initInteractiveTilt() {
+  const card = $('.studio-inspector-console');
+  if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 1024) return;
+
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -3;
+    const rotateY = ((x - centerX) / centerX) * 3;
+    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+}
+
 /* ===== BOOTSTRAP ===== */
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
@@ -846,4 +867,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initEnquiryForm();
   loadPublicData();
   observeReveals();
+  initInteractiveTilt();
 });

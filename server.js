@@ -411,6 +411,22 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Markitly server running at http://localhost:${PORT}`);
+function startServer(portToUse) {
+  server.listen(portToUse, '0.0.0.0', () => {
+    console.log(`Markitly server running at http://localhost:${portToUse}`);
+  });
+}
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    const currentPort = Number(err.port || PORT);
+    const nextPort = currentPort + 1;
+    console.log(`Port ${currentPort} is already in use. Retrying on port ${nextPort}...`);
+    startServer(nextPort);
+  } else {
+    console.error('Server error:', err);
+    process.exit(1);
+  }
 });
+
+startServer(PORT);

@@ -26,8 +26,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css?v=final2026" />
   <link rel="stylesheet" href="/sections.css?v=final2026" />
-  <link rel="stylesheet" href="/animations.css?v=final2026" />
-  <link rel="stylesheet" href="/neo-brutalism.css?v=final2026" />
+  <link rel="stylesheet" href="/animations.css?v=v3" />
+  <link rel="stylesheet" href="/enhanced-design.css?v=v3" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -159,6 +159,8 @@
 
       <!-- SECTION 1: HERO -->
       <section class="hero" aria-label="Hero">
+        <div class="hero-ambient-orb hero-ambient-orb-1" aria-hidden="true"></div>
+        <div class="hero-ambient-orb hero-ambient-orb-2" aria-hidden="true"></div>
         <div class="hero-grid-bg" aria-hidden="true"></div>
         <div class="container hero-container">
           <div class="hero-left">
@@ -166,8 +168,13 @@
               <span class="kicker-dot" aria-hidden="true"></span>
               <span>WHITE-LABEL CREATIVE SERVICES</span>
             </div>
-            <h1 class="hero-headline">Your Brand. Our Work. Your Success.</h1>
+            <h1 class="hero-headline">Your Brand. <span class="gradient-text">Our Work.</span> Your Success.</h1>
             <p class="hero-supporting-tagline">You Handle the Clients. We Handle the Creative Work.</p>
+            <div class="hero-chips-bar" aria-label="Key operational highlights">
+              <span class="hero-floating-chip"><span class="chip-dot"></span>⚡ 24 to 72 Hr Turnaround</span>
+              <span class="hero-floating-chip">🔒 100% Confidential NDA</span>
+              <span class="hero-floating-chip">🎨 Unbranded Master Files</span>
+            </div>
             <p class="hero-sub">
               You handle the clients. We handle the graphic design and video editing. All under your brand.
             </p>
@@ -502,13 +509,13 @@
       <!-- SECTION 2: SERVICES -->
       <section class="section alt" id="services-section" aria-labelledby="home-services-heading">
         <div class="container">
-          <div class="section-header center">
+          <div class="section-header center reveal">
             <div class="section-badge">Services</div>
             <h2 class="section-title" id="home-services-heading">Creative Work. <span class="gradient-text">Without the Extra Work.</span></h2>
             <p class="section-sub">Everything you need to deliver great creative work to your clients.</p>
           </div>
 
-          <div class="services-duo-grid">
+          <div class="services-duo-grid stagger">
 
             <!-- Service 1: Graphic Design -->
             <article class="service-hero-card">
@@ -598,7 +605,7 @@
 
       <section class="section" id="how-it-works-section" aria-labelledby="home-how-heading">
         <div class="container">
-          <div class="section-header center">
+          <div class="section-header center reveal">
             <div class="section-badge">How It Works</div>
             <h2 class="section-title" id="home-how-heading">You Manage. <span class="gradient-text">We Create.</span></h2>
             <p class="section-sub">A simple, structured workflow designed to keep your agency in complete control.</p>
@@ -647,13 +654,13 @@
       <!-- SECTION 5: WHY MARKITLY? -->
       <section class="section" id="why-section" aria-labelledby="home-why-heading">
         <div class="container">
-          <div class="section-header center">
+          <div class="section-header center reveal">
             <div class="section-badge">Why Markitly</div>
             <h2 class="section-title" id="home-why-heading">Your Clients. Your Brand. <span class="gradient-text">Our Support.</span></h2>
             <p class="section-sub">Built to help agencies grow without operational bottlenecks.</p>
           </div>
 
-          <div class="four-benefits-grid">
+          <div class="four-benefits-grid stagger">
             <div class="benefit-card-clean">
               <div class="benefit-top-bar">
                 <div class="benefit-icon-box icon-cyan">
@@ -704,13 +711,13 @@
       <!-- SECTION 6: WHO WE WORK WITH -->
       <section class="section alt" id="who-section" aria-labelledby="home-who-heading">
         <div class="container">
-          <div class="section-header left">
+          <div class="section-header left reveal">
             <div class="section-badge">Who We Work With</div>
             <h2 class="section-title" id="home-who-heading">Made for People <span class="gradient-text">Who Work With Clients.</span></h2>
             <p class="section-sub">Digital marketing agencies, social media managers, freelancers and creative studios. If your business needs graphic design or video editing support, let's work together.</p>
           </div>
 
-          <div class="audience-grid-four">
+          <div class="audience-grid-four stagger">
             <div class="audience-card-clean">
               <div class="audience-icon-box">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00D5FF" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
@@ -749,7 +756,9 @@
       <!-- SECTION 7: FINAL CTA -->
       <section class="section" id="final-cta-section" aria-labelledby="home-final-cta-heading">
         <div class="container">
-          <div class="final-cta-card">
+          <div class="final-cta-card reveal-scale">
+            <div class="ambient-corner ambient-corner-tl" aria-hidden="true"></div>
+            <div class="ambient-corner ambient-corner-br" aria-hidden="true"></div>
             <div class="final-cta-glow" aria-hidden="true"></div>
             <div class="section-badge center" style="margin-bottom:14px;">CONFIDENTIAL B2B PRODUCTION</div>
             <h2 class="section-title" id="home-final-cta-heading">Have Clients? <span class="gradient-text">We've Got the Creative Work.</span></h2>
@@ -825,7 +834,7 @@
 
       <section class="section">
         <div class="container">
-          <div class="services-duo-grid">
+          <div class="services-duo-grid stagger">
 
             <!-- Graphic Design -->
             <article class="service-hero-card">
@@ -1285,6 +1294,14 @@
       </div>
     </div>
   </footer>
+
+  <!-- FLOATING WHATSAPP QUICK ACTION -->
+  <a href="https://wa.me/916295801248?text=Hello%20Markitly,%20I%20am%20interested%20in%20your%20white-label%20creative%20services" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-pill" aria-label="Chat on WhatsApp">
+    <span class="whatsapp-icon-dot">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </span>
+    <span>WhatsApp Us</span>
+  </a>
 
   <!-- BACK TO TOP -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
