@@ -1,0 +1,240 @@
+{
+  "settings": {
+    "brandName": "Markitly",
+    "logoText": "markitly",
+    "mainTagline": "Your Brand. Our Work. Your Success.",
+    "supportingTagline": "You Handle the Clients. We Handle the Creative Work.",
+    "positioningStatement": "The Creative Team Behind Your Agency.",
+    "ultimateMessage": "You Build the Relationships. We Build the Creatives. Together, We Grow.",
+    "heroSubheadline": "Your clients need creative work. You need a team you can trust. We work behind the scenes to handle your graphic design and video editing, while you focus on growing your business.",
+    "ctaHeadline": "Stop Managing Production. Start Growing Your Agency.",
+    "ctaButton": "Let's Build Something Together",
+    "ctaDescription": "Let Markitly operate as your behind-the-scenes production department. You focus on winning accounts and client relationships while our team executes the creative deliverables.",
+    "salesEmail": "Sales@markitly.co.in",
+    "careerEmail": "Career@markitly.co.in",
+    "phone1": "+91 6295801248",
+    "phone2": "+91 8609247597",
+    "calendlyUrl": "https://calendly.com/markitly-agency/partner-discovery"
+  },
+  "services": [
+    {
+      "id": "graphic-design",
+      "code": "UNIT-GD // 01",
+      "title": "Graphic Design Services",
+      "shortDesc": "Static and carousel social creatives, display ad banners, print collateral, investor pitch decks, and complete brand identities delivered unbranded with source files.",
+      "route": "/services/graphic-design",
+      "badge": "Figma / Adobe CC / Print CMYK",
+      "turnaround": "24 to 48 hrs",
+      "deliverables": [
+        "Social media post designs",
+        "Instagram and Facebook creatives",
+        "Advertising banners",
+        "Posters and flyers",
+        "Brochures and catalogues",
+        "Business cards",
+        "Presentation designs",
+        "YouTube thumbnails",
+        "Marketing materials",
+        "Brand identity and logo design"
+      ]
+    },
+    {
+      "id": "video-editing",
+      "code": "UNIT-VE // 02",
+      "title": "Video Editing Services",
+      "shortDesc": "Vertical Reels, YouTube Shorts, long-form YouTube edits, commercial promos, multi-cam podcasts, and motion-titled ad creatives graded and normalized to broadcast LUFS.",
+      "route": "/services/video-editing",
+      "badge": "Premiere Pro / After Effects / 4K",
+      "turnaround": "48 to 72 hrs",
+      "deliverables": [
+        "Instagram Reels",
+        "YouTube Shorts",
+        "YouTube video editing",
+        "Promotional videos",
+        "Social media advertisements",
+        "Corporate video editing",
+        "Product promotional videos",
+        "Podcast editing",
+        "Motion graphics",
+        "Video subtitles and captions"
+      ]
+    },
+    {
+      "id": "social-media-creatives",
+      "code": "UNIT-SM // 03",
+      "title": "Social Media Creative Batches",
+      "shortDesc": "Monthly calendar batches of educational carousels, story sequences, static feed posts, and platform-native ad ratios built strictly to each client's brand book.",
+      "route": "/services/graphic-design",
+      "badge": "1:1 / 4:5 / 9:16 Multi-Ratio",
+      "turnaround": "24 to 48 hrs",
+      "deliverables": [
+        "Instagram carousels and feed grids",
+        "Story sequences and highlight covers",
+        "LinkedIn B2B visual carousels",
+        "YouTube thumbnails and channel banners"
+      ]
+    },
+    {
+      "id": "branding-identity",
+      "code": "UNIT-BR // 04",
+      "title": "Brand Identity & Print Systems",
+      "shortDesc": "Geometric logo construction, typography scales, color token documentation, corporate stationery, and print-ready CMYK brochures with 3mm bleed.",
+      "route": "/services/graphic-design",
+      "badge": "AI / EPS / SVG / Print PDF",
+      "turnaround": "3 to 5 days",
+      "deliverables": [
+        "Primary and secondary logo lockups",
+        "Typography and color token guides",
+        "Brand guidelines documentation",
+        "Print-ready stationery and packaging"
+      ]
+    },
+    {
+      "id": "motion-graphics",
+      "code": "UNIT-MG // 05",
+      "title": "2D Motion Graphics & UI Animation",
+      "shortDesc": "Kinetic typography, custom animated lower-thirds, SaaS UI walkthrough animations, logo stingers, and dynamic data callouts for paid campaigns.",
+      "route": "/services/video-editing",
+      "badge": "After Effects / 60fps Alpha",
+      "turnaround": "48 to 72 hrs",
+      "deliverables": [
+        "Kinetic typography and animated titles",
+        "Logo stingers and lower-thirds",
+        "SaaS UI walkthrough callouts",
+        "Animated paid ad variations"
+      ]
+    },
+    {
+      "id": "agency-production",
+      "code": "UNIT-WL // 06",
+      "title": "Recurring Agency Production Pods",
+      "shortDesc": "Dedicated weekly and monthly creative fulfillment for agencies managing multiple client retainers, seasonal campaign spikes, and bulk asset orders.",
+      "route": "/white-label-partnership",
+      "badge": "NDA Protected / Custom SLA",
+      "turnaround": "Dedicated Pipeline",
+      "deliverables": [
+        "Dedicated creative support for agencies",
+        "Bulk graphic design orders (20 to 100+ assets)",
+        "Bulk video editing projects",
+        "Recurring monthly creative production"
+      ]
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "sample-gd-01",
+      "title": "Omni-Channel ROAS Ad Pack & Social Campaign",
+      "category": "Graphic Design",
+      "visualType": "ad-grid",
+      "format": "20 Static & Carousel Creatives (1:1, 4:5, 9:16)",
+      "turnaround": "36 Hours",
+      "summary": "Produced for a partner performance marketing agency. A 20-asset campaign pack with modular headline hierarchy, contrast-tested CTA buttons, and organized Figma component layers.",
+      "deliverables": [
+        "10x Meta Feed & Story Ad Variants",
+        "5x Multi-Slide Educational Carousels",
+        "5x Google Display Network Banners",
+        "Editable Figma & Layered PSD Master"
+      ],
+      "gradient": "linear-gradient(135deg, #090D18 0%, #101B38 100%)",
+      "accentColor": "#00F0FF",
+      "isSample": true,
+      "createdAt": "2026-10-15T10:00:00.000Z"
+    },
+    {
+      "id": "sample-ve-01",
+      "title": "D2C Skincare: High-Retention Reels & Hook Cutdowns",
+      "category": "Video Editing",
+      "visualType": "nle-timeline",
+      "format": "5 Vertical Reels (9:16) + 3 Opening Hook Variants",
+      "turnaround": "48 Hours",
+      "summary": "Short-form UGC and product commercial edits built with 2-second visual pattern interrupts, custom Rec.709 color grading, audio ducking at -14 LUFS, and word-synced captions.",
+      "deliverables": [
+        "5x 30s Instagram Reels (1080x1920 60fps)",
+        "3x Alternative 3-Second Hook Openers",
+        "Burned-In Styled Captions + Raw SRT",
+        "Clean Unbranded Premiere Pro Project"
+      ],
+      "gradient": "linear-gradient(135deg, #0D0918 0%, #241038 100%)",
+      "accentColor": "#FF2A85",
+      "isSample": true,
+      "createdAt": "2026-10-18T10:00:00.000Z"
+    },
+    {
+      "id": "sample-sm-01",
+      "title": "B2B Fintech: 30-Day LinkedIn & Instagram Carousel Kit",
+      "category": "Social Media Creatives",
+      "visualType": "carousel-deck",
+      "format": "24 Feed Posts + 12 Story Sequences",
+      "turnaround": "48 Hours",
+      "summary": "A 30-day social media visual system translating financial compliance data into swipeable editorial carousels, data comparison cards, and story templates.",
+      "deliverables": [
+        "8x 7-Slide Educational Carousels",
+        "16x Static Metric & Quote Posts",
+        "12x Vertical Story Frames",
+        "Organized Figma & Canva Handover"
+      ],
+      "gradient": "linear-gradient(135deg, #07121A 0%, #0C2838 100%)",
+      "accentColor": "#00F0FF",
+      "isSample": true,
+      "createdAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "id": "sample-br-01",
+      "title": "Boutique Hospitality Group: Brand Identity & Print Suite",
+      "category": "Branding",
+      "visualType": "brand-spec",
+      "format": "Vector Logo System + 24-Page Brand Book + Print Suite",
+      "turnaround": "4 Days",
+      "summary": "Complete visual identity system delivered unbranded for a partner branding studio: geometric monogram grid, Pantone/CMYK/HEX color system, and print-ready tri-fold brochures.",
+      "deliverables": [
+        "Master Vector Logo Suite (AI, SVG, EPS)",
+        "24-Page Brand Guidelines PDF",
+        "Business Cards & Stationery (3mm Bleed)",
+        "Print-Calibrated Resort Brochure"
+      ],
+      "gradient": "linear-gradient(135deg, #110A1E 0%, #2A1240 100%)",
+      "accentColor": "#FF2A85",
+      "isSample": true,
+      "createdAt": "2026-10-22T10:00:00.000Z"
+    },
+    {
+      "id": "sample-mg-01",
+      "title": "Enterprise Cloud Platform: 2D Motion UI Product Walkthrough",
+      "category": "Video Editing",
+      "visualType": "motion-graph",
+      "format": "60s 4K Master Explainer + 3 Paid Social Cutdowns",
+      "turnaround": "72 Hours",
+      "summary": "Vector UI animation and kinetic typography demonstrating software workflows, telemetry transitions, and modular end-cards ready for agency client approval.",
+      "deliverables": [
+        "60s 4K Master Explainer (16:9)",
+        "3x 15s Vertical & Square Ad Cutdowns",
+        "Vector UI Callout Pre-Comps",
+        "Collected After Effects Source Folder"
+      ],
+      "gradient": "linear-gradient(135deg, #080E1E 0%, #142242 100%)",
+      "accentColor": "#00FF9D",
+      "isSample": true,
+      "createdAt": "2026-10-25T10:00:00.000Z"
+    },
+    {
+      "id": "sample-gd-02",
+      "title": "Series-B Investor Pitch Deck & Product Catalogue",
+      "category": "Graphic Design",
+      "visualType": "deck-layout",
+      "format": "32-Slide Widescreen Deck + 16-Page Catalogue",
+      "turnaround": "48 Hours",
+      "summary": "Executive presentation deck and multi-page product catalogue with custom data visualizations, unit-economics tables, and print-calibrated CMYK PDF exports.",
+      "deliverables": [
+        "32-Slide PPTX, Keynote & Figma Master",
+        "16-Page Digital & Print Catalogue",
+        "Custom Vector Financial Charts",
+        "Unbranded Client Review PDF"
+      ],
+      "gradient": "linear-gradient(135deg, #090D16 0%, #162034 100%)",
+      "accentColor": "#00F0FF",
+      "isSample": true,
+      "createdAt": "2026-10-28T10:00:00.000Z"
+    }
+  ],
+  "enquiries": []
+}

@@ -1,0 +1,805 @@
+/* ==========================================================================
+   MARKITLY // REFINED ARCHITECTURAL DARK NEO-BRUTALISM
+   Human-designed, high-contrast, zero-neon background, zero-blur hard shadows,
+   chunky tactile buttons, deep obsidian canvas, balanced editorial structure.
+   ========================================================================== */
+
+:root {
+  /* Refined Studio Neo-Brutalist Tokens */
+  --neo-border-width: 2px;
+  --neo-border: #232B3E;
+  --neo-border-dark: #000000;
+  --neo-border-light: #3D4863;
+  --neo-border-focus: #FFFFFF;
+  
+  --neo-radius-sm: 4px;
+  --neo-radius: 6px;
+  --neo-radius-lg: 8px;
+
+  --neo-bg-canvas: #080A12;
+  --neo-bg-surface: #0E121B;
+  --neo-bg-card: #141A26;
+  --neo-bg-hover: #192131;
+
+  --neo-text-primary: #FFFFFF;
+  --neo-text-secondary: #94A3B8;
+  --neo-text-muted: #64748B;
+
+  --neo-shadow-xs: 2px 2px 0px #000000;
+  --neo-shadow-sm: 4px 4px 0px #000000;
+  --neo-shadow-md: 6px 6px 0px #000000;
+  --neo-shadow-lg: 8px 8px 0px #000000;
+  --neo-shadow-white: 4px 4px 0px #FFFFFF;
+  --neo-shadow-slate: 4px 4px 0px #232B3E;
+}
+
+/* 1. Global Canvas & Elimination of AI Background Noise */
+body {
+  background-color: var(--neo-bg-canvas) !important;
+  background-image: none !important;
+  color: var(--neo-text-primary) !important;
+}
+
+body::before {
+  display: none !important;
+}
+
+.hero-grid-bg {
+  display: none !important;
+}
+
+/* 2. Crisp Structural Section Dividers */
+section.section {
+  border-bottom: 2px solid var(--neo-border) !important;
+  position: relative;
+  background: var(--neo-bg-canvas);
+}
+
+section.section.alt {
+  background: var(--neo-bg-surface) !important;
+}
+
+/* 3. Section Badges (Clean, Solid, Muted Contrast) */
+.section-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 14px !important;
+  border-radius: var(--neo-radius-sm) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  background: var(--neo-bg-card) !important;
+  color: var(--neo-text-primary) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  margin-bottom: 16px !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+.section-badge:hover {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 5px 5px 0px #000000 !important;
+  border-color: var(--neo-text-primary) !important;
+}
+
+.section-badge::before {
+  content: '//' !important;
+  color: var(--neo-text-secondary) !important;
+  font-weight: 800 !important;
+}
+
+/* 4. Hero Elements & Supporting Tagline */
+.hero-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 6px 14px !important;
+  background: var(--neo-bg-surface) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--neo-text-primary) !important;
+  margin-bottom: 20px !important;
+}
+
+.kicker-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 2px !important;
+  background: #FFFFFF !important;
+  box-shadow: 1px 1px 0px #000000 !important;
+}
+
+.hero-supporting-tagline {
+  font-family: var(--font-heading) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: var(--neo-text-primary) !important;
+  background: var(--neo-bg-surface) !important;
+  padding: 10px 16px !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-left: 5px solid #FFFFFF !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  display: inline-block !important;
+  margin-bottom: 18px !important;
+}
+
+.hero-positioning-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 0.82rem !important;
+  color: var(--neo-text-secondary) !important;
+  letter-spacing: 0.04em !important;
+  margin-top: 16px !important;
+  font-weight: 600 !important;
+}
+
+.trust-pill {
+  background: var(--neo-bg-surface) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-left: 4px solid #FFFFFF !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+.trust-pill:nth-child(2) {
+  border-left-color: #A0A8BA !important;
+}
+
+.trust-pill:nth-child(3) {
+  border-left-color: #64748B !important;
+}
+
+.trust-pill:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: var(--neo-shadow-md) !important;
+  border-color: #FFFFFF !important;
+}
+
+/* 5. Tactile High-Contrast Neo-Brutalist Buttons */
+.btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 14px 28px !important;
+  background: #FFFFFF !important;
+  color: #080A12 !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 800 !important;
+  font-size: 0.92rem !important;
+  letter-spacing: 0.03em !important;
+  border-radius: var(--neo-radius-sm) !important;
+  border: var(--neo-border-width) solid #000000 !important;
+  box-shadow: var(--neo-shadow-slate) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.btn-primary:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0px #232B3E !important;
+  background: #F1F5F9 !important;
+  color: #080A12 !important;
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px #232B3E !important;
+}
+
+.btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 13px 26px !important;
+  background: var(--neo-bg-card) !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 800 !important;
+  font-size: 0.90rem !important;
+  letter-spacing: 0.03em !important;
+  border-radius: var(--neo-radius-sm) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.btn-secondary:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: var(--neo-shadow-md) !important;
+  border-color: #FFFFFF !important;
+  background: var(--neo-bg-hover) !important;
+  color: #FFFFFF !important;
+}
+
+.btn-secondary:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px #000000 !important;
+}
+
+.btn-partner-cta,
+.btn-white {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 11px 22px !important;
+  background: #FFFFFF !important;
+  color: #080A12 !important;
+  font-family: var(--font-heading) !important;
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em !important;
+  border-radius: var(--neo-radius-sm) !important;
+  border: var(--neo-border-width) solid #000000 !important;
+  box-shadow: var(--neo-shadow-slate) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+}
+
+.btn-partner-cta:hover,
+.btn-white:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0px #232B3E !important;
+  background: #F8FAFC !important;
+}
+
+.btn-partner-cta:active,
+.btn-white:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px #232B3E !important;
+}
+
+/* 6. Header Navigation Bar */
+header,
+.site-header {
+  background: #080A12 !important;
+  border-bottom: 2px solid var(--neo-border) !important;
+  box-shadow: 0 4px 0px #000000 !important;
+}
+
+.nav-link {
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  padding: 8px 14px !important;
+  border-radius: var(--neo-radius-sm) !important;
+  border: 1.5px solid transparent !important;
+  transition: all 0.12s ease !important;
+  color: var(--neo-text-secondary) !important;
+}
+
+.nav-link:hover {
+  color: #FFFFFF !important;
+  border-color: var(--neo-border) !important;
+  background: var(--neo-bg-card) !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+}
+
+.nav-link.active {
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  background: var(--neo-bg-surface) !important;
+  box-shadow: 3px 3px 0px #000000 !important;
+}
+
+.nav-dropdown-menu {
+  background: var(--neo-bg-surface) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-md) !important;
+}
+
+.dropdown-link:hover {
+  background: var(--neo-bg-card) !important;
+  border-left: 3px solid #FFFFFF !important;
+}
+
+.hamburger {
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  background: var(--neo-bg-surface) !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+  padding: 8px !important;
+  cursor: pointer !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+.hamburger:hover {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  border-color: #FFFFFF !important;
+}
+
+.mobile-drawer {
+  background: #080A12 !important;
+  border-left: 3px solid var(--neo-border) !important;
+  box-shadow: -8px 0 0px #000000 !important;
+}
+
+/* 7. Cards (Zero Mushy Glows, Pure High-Contrast Architecture) */
+.service-hero-card,
+.step-card,
+.benefit-card,
+.why-card,
+.service-card,
+.audience-card,
+.testimonial-card,
+.portfolio-card,
+.enquiry-card,
+.sidebar-card,
+.legal-card,
+.culture-card,
+.career-card {
+  background: var(--neo-bg-card) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-radius: var(--neo-radius-lg) !important;
+  box-shadow: var(--neo-shadow-md) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+}
+
+.service-hero-card:hover,
+.step-card:hover,
+.why-card:hover,
+.benefit-card:hover,
+.audience-card:hover {
+  transform: translate(-3px, -3px) !important;
+  border-color: #FFFFFF !important;
+  box-shadow: var(--neo-shadow-lg) !important;
+  background: var(--neo-bg-hover) !important;
+}
+
+.service-hero-visual {
+  background: var(--neo-bg-surface) !important;
+  border-bottom: var(--neo-border-width) solid var(--neo-border) !important;
+}
+
+.service-hero-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  padding: 4px 10px !important;
+  background: #FFFFFF !important;
+  color: #080A12 !important;
+  border: 1.5px solid #000000 !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+  display: inline-block !important;
+  margin-bottom: 12px !important;
+}
+
+.service-sla-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  background: var(--neo-bg-surface) !important;
+  color: var(--neo-text-primary) !important;
+  padding: 4px 8px !important;
+  border-radius: 3px !important;
+  border: 1.5px solid var(--neo-border) !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+}
+
+.service-spec-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  background: var(--neo-bg-surface) !important;
+  color: var(--neo-text-secondary) !important;
+  padding: 4px 8px !important;
+  border-radius: 3px !important;
+  border: 1.5px solid var(--neo-border) !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+}
+
+.service-detail-link {
+  font-family: var(--font-mono) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  background: var(--neo-bg-surface) !important;
+  border: 1.5px solid var(--neo-border) !important;
+  padding: 8px 14px !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
+}
+
+.service-detail-link:hover {
+  transform: translate(-1px, -1px) !important;
+  border-color: #FFFFFF !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+}
+
+/* 8. Step Numbers in How It Works */
+.step-number {
+  font-family: var(--font-mono) !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  color: #080A12 !important;
+  background: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+  padding: 4px 10px !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+}
+
+.step-io-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  color: var(--neo-text-secondary) !important;
+  background: var(--neo-bg-surface) !important;
+  border: 1.5px solid var(--neo-border) !important;
+  padding: 3px 8px !important;
+  border-radius: 3px !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+}
+
+/* 9. Hero Studio Inspector Console */
+.studio-inspector-console {
+  background: var(--neo-bg-surface) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-radius: var(--neo-radius-lg) !important;
+  box-shadow: var(--neo-shadow-lg) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+}
+
+.studio-inspector-console:hover {
+  transform: translate(-2px, -2px) !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 10px 10px 0px #000000 !important;
+}
+
+.studio-inspector-console::before {
+  display: none !important;
+}
+
+.inspector-tab-btn {
+  background: var(--neo-bg-card) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-radius: var(--neo-radius-sm) !important;
+  color: var(--neo-text-secondary) !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+  font-size: 0.76rem !important;
+  padding: 6px 12px !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+  cursor: pointer !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+.inspector-tab-btn:hover {
+  transform: translate(-1px, -1px) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+}
+
+.inspector-tab-btn.active {
+  background: #FFFFFF !important;
+  color: #080A12 !important;
+  border-color: #000000 !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+}
+
+/* 10. Final CTA Banner */
+.cta-banner,
+.cta-card {
+  background: var(--neo-bg-surface) !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-radius: var(--neo-radius-lg) !important;
+  box-shadow: var(--neo-shadow-lg) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.cta-banner:hover,
+.cta-card:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 10px 10px 0px #000000 !important;
+  border-color: #FFFFFF !important;
+}
+
+/* 11. Form Inputs & Textareas */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="password"],
+textarea,
+select,
+.form-input,
+.form-select,
+.form-textarea {
+  background: var(--neo-bg-surface) !important;
+  color: var(--neo-text-primary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  border-radius: var(--neo-radius-sm) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  padding: 12px 14px !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
+  outline: none !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: #FFFFFF !important;
+  box-shadow: var(--neo-shadow-md) !important;
+  transform: translate(-1px, -1px) !important;
+}
+
+/* 12. Balanced 4-Column Studio Footer */
+footer.footer,
+.site-footer {
+  border-top: 2px solid var(--neo-border) !important;
+  background: #080A12 !important;
+  padding: 64px 0 32px 0 !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.footer-grid {
+  display: grid !important;
+  grid-template-columns: 1.5fr 1fr 1fr 1.3fr !important;
+  gap: 40px !important;
+  margin-bottom: 48px !important;
+}
+
+.footer-brand-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.footer-logo-text {
+  font-family: var(--font-heading) !important;
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: #FFFFFF !important;
+}
+
+.footer-tagline {
+  font-family: var(--font-heading) !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  margin: 0 !important;
+}
+
+.footer-subtext {
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.6 !important;
+  color: var(--neo-text-secondary) !important;
+  margin: 0 !important;
+  max-width: 320px !important;
+}
+
+.footer-trust-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 12px !important;
+  background: var(--neo-bg-surface) !important;
+  border: 1.5px solid var(--neo-border) !important;
+  border-radius: var(--neo-radius-sm) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  color: var(--neo-text-secondary) !important;
+  width: fit-content !important;
+  margin-top: 4px !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+}
+
+.trust-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+}
+
+.footer-col h4 {
+  font-family: var(--font-heading) !important;
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  margin-bottom: 18px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 2px solid var(--neo-border) !important;
+  width: fit-content !important;
+}
+
+.footer-col ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.footer-col ul li a {
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  color: var(--neo-text-secondary) !important;
+  text-decoration: none !important;
+  transition: color 0.12s ease, transform 0.12s ease !important;
+  display: inline-block !important;
+}
+
+.footer-col ul li a:hover {
+  color: #FFFFFF !important;
+  transform: translateX(3px) !important;
+}
+
+.footer-contact-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.contact-line {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.contact-phone-link {
+  font-family: var(--font-mono) !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  transition: color 0.12s ease !important;
+}
+
+.contact-phone-link:hover {
+  color: #E2E8F0 !important;
+  text-decoration: underline !important;
+}
+
+.link-wa {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 8px !important;
+  background: var(--neo-bg-surface) !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  border-radius: var(--neo-radius-sm) !important;
+  border: 1px solid var(--neo-border) !important;
+  box-shadow: var(--neo-shadow-xs) !important;
+  text-decoration: none !important;
+  transition: transform 0.12s ease, border-color 0.12s ease !important;
+}
+
+.link-wa:hover {
+  transform: translate(-1px, -1px) !important;
+  border-color: #FFFFFF !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+}
+
+.contact-email-line {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.email-label {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  color: var(--neo-text-muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.email-link {
+  font-family: var(--font-mono) !important;
+  font-size: 0.84rem !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  transition: text-decoration 0.12s ease !important;
+}
+
+.email-link:hover {
+  text-decoration: underline !important;
+}
+
+.footer-bottom {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding-top: 24px !important;
+  border-top: 2px solid var(--neo-border) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.78rem !important;
+  color: var(--neo-text-muted) !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+}
+
+.footer-bottom a {
+  color: var(--neo-text-muted) !important;
+  text-decoration: none !important;
+  transition: color 0.12s ease !important;
+}
+
+.footer-bottom a:hover {
+  color: #FFFFFF !important;
+}
+
+/* 13. Back to Top Button (Subtle, Minimal, Zero Neon Clutter) */
+.back-to-top {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: var(--neo-radius-sm) !important;
+  background: var(--neo-bg-card) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  font-size: 1.15rem !important;
+  border: var(--neo-border-width) solid var(--neo-border) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
+  z-index: 9999 !important;
+}
+
+.back-to-top:hover {
+  transform: translate(-2px, -2px) !important;
+  border-color: #FFFFFF !important;
+  box-shadow: var(--neo-shadow-md) !important;
+  background: var(--neo-bg-hover) !important;
+}
+
+.back-to-top:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px #000000 !important;
+}
+
+/* Responsive Footer Breakpoints */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+}
