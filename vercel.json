@@ -1,17 +1,21 @@
 {
-  "version": 2,
-  "rewrites": [
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/services", "destination": "/index.html" },
-    { "source": "/services/graphic-design", "destination": "/index.html" },
-    { "source": "/services/video-editing", "destination": "/index.html" },
-    { "source": "/white-label-partnership", "destination": "/index.html" },
-    { "source": "/portfolio", "destination": "/index.html" },
-    { "source": "/how-it-works", "destination": "/index.html" },
-    { "source": "/careers", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" },
-    { "source": "/privacy-policy", "destination": "/index.html" },
-    { "source": "/terms", "destination": "/index.html" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/enquiry.js": { "maxDuration": 15 }
+  },
+  "redirects": [
+    { "source": "/become-a-partner", "destination": "/for-businesses", "permanent": true },
+    { "source": "/white-label-partnership", "destination": "/for-businesses", "permanent": true },
+    { "source": "/portfolio", "destination": "/#work", "permanent": true },
+    { "source": "/how-it-works", "destination": "/#how-it-works", "permanent": true },
+    { "source": "/careers", "destination": "/for-freelancers", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/services/graphic-design", "destination": "/services#graphic-design", "permanent": true },
+    { "source": "/services/video-editing", "destination": "/services#video-editing", "permanent": true }
   ],
   "headers": [
     {
@@ -19,8 +23,13 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     }
   ]
 }

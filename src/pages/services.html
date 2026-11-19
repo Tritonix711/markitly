@@ -1,0 +1,68 @@
+<!--meta {
+  "title": "Services | Creative, operations and digital services by Markitly",
+  "description": "Browse Markitly's services: video editing, graphic design, brand identity, data entry, Tally and bookkeeping, spreadsheets, website development, social media, SEO and content writing.",
+  "nav": "services"
+}-->
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <p class="section-label mono">Services directory</p>
+    <h1 class="page-title">Everything we manage, across three divisions.</h1>
+    <p class="page-lede">Every service below details what is included, the operational problem it solves, and what deliverables you receive. Select any service to pre-fill your project brief.</p>
+    <div class="page-hero-side">
+      <p class="fine">{{availability_note}}</p>
+    </div>
+  </div>
+</section>
+
+<div class="filter-bar" data-service-filter>
+  <div class="wrap filter-bar-inner">
+    <div class="filter-tabs" role="tablist" aria-label="Filter by division">
+      <button type="button" class="filter-tab is-active" data-filter-div="all" aria-pressed="true">All <span class="mono">{{total_services}}</span></button>
+      <button type="button" class="filter-tab" data-filter-div="creative" aria-pressed="false"><span class="mono">01</span> Creative</button>
+      <button type="button" class="filter-tab" data-filter-div="operations" aria-pressed="false"><span class="mono">02</span> Operations</button>
+      <button type="button" class="filter-tab" data-filter-div="digital" aria-pressed="false"><span class="mono">03</span> Digital</button>
+    </div>
+    <label class="filter-search">
+      <span class="sr-only">Search services</span>
+      <input type="search" id="svc-search" placeholder="Filter by keyword (e.g. Tally, Reels, SEO, website)..." autocomplete="off">
+    </label>
+  </div>
+</div>
+
+<div class="services-layout">
+  <aside class="services-rail" aria-label="Jump to division">
+    <nav class="services-index">
+      <span class="mono rail-title">Divisions</span>
+      <a href="#creative" data-spy-link="creative" class="is-current"><span>01</span>Creative Services</a>
+      <a href="#operations" data-spy-link="operations"><span>02</span>Business Operations</a>
+      <a href="#digital" data-spy-link="digital"><span>03</span>Digital Services</a>
+    </nav>
+    <div class="rail-box">
+      <p class="mono">Need custom scope?</p>
+      <p>Combine creative, operations, and digital work under one managed brief.</p>
+      <a class="link-arrow" href="/for-businesses#project-form">Submit project {{arrow_sm}}</a>
+    </div>
+  </aside>
+
+  <div class="services-body">
+    {{services_directory}}
+    <div class="filter-empty" id="svc-empty" hidden>
+      <h3>No matching services found.</h3>
+      <p>Try a broader term or reset the filter, or tell us what you need directly and we will confirm whether our network can handle it.</p>
+      <button type="button" class="btn btn--outline btn--sm" id="svc-reset">Show all services</button>
+    </div>
+  </div>
+</div>
+
+<section class="cta">
+  <div class="wrap cta-grid">
+    <div class="cta-copy">
+      <p class="section-label mono">Custom requirements</p>
+      <h2 class="h-xl">Not sure which service fits?</h2>
+    </div>
+    <div class="cta-actions">
+      <p>Describe the task or business problem in plain words. We will help define the scope and confirm what is involved.</p>
+      <a class="btn btn--paper btn--lg" href="/for-businesses#project-form" data-track="cta-request-project-services">Request a Project {{arrow}}</a>
+    </div>
+  </div>
+</section>

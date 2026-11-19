@@ -1,0 +1,82 @@
+[
+  {
+    "id": "brand-system-concept",
+    "divisionId": "creative",
+    "divisionNumber": "01",
+    "divisionName": "Creative Services",
+    "serviceId": "brand-identity",
+    "serviceName": "Logo & Brand Identity",
+    "title": "Visual identity & print campaign kit",
+    "shortSummary": "A cohesive print poster, stationery suite, and colour system designed for admissions campaigns and institutional launches.",
+    "image": "/assets/work/creative-brand.jpg",
+    "imageAlt": "Studio photograph of a concept Swiss-grid brand identity poster, cotton stationery cards, colour swatch fan, and steel ruler on warm off-white stone",
+    "aspect": "portrait",
+    "problem": "Growing schools, coaching centres, and startups often publish posters, banners, and social posts that look inconsistent across every channel.",
+    "deliverables": [
+      "Primary & secondary logo marks in print and web formats",
+      "Campaign poster, standee, and social creative templates",
+      "Defined colour palette, typography pairing, and concise usage guide"
+    ],
+    "tools": ["Adobe Illustrator", "InDesign", "Print-ready CMYK & Web RGB exports"]
+  },
+  {
+    "id": "video-post-concept",
+    "divisionId": "creative",
+    "divisionNumber": "01",
+    "divisionName": "Creative Services",
+    "serviceId": "video-editing",
+    "serviceName": "Video Editing",
+    "title": "Multi-track YouTube & Reels editing workflow",
+    "shortSummary": "Structured video post-production turning raw recordings into paced, captioned, colour-balanced videos for YouTube and Instagram.",
+    "image": "/assets/work/creative-video.jpg",
+    "imageAlt": "Editorial studio view of a video editing workstation showing colour-graded footage and a multi-track timeline on a matte display",
+    "aspect": "landscape",
+    "problem": "Recorded lectures, interviews, and product footage sit unedited because internal teams lack the hours or editing tools to finish them consistently.",
+    "deliverables": [
+      "Clean pacing, cutdowns, and audio loudness normalisation",
+      "Readable motion captions and platform-safe framing (9:16 and 16:9)",
+      "Final upload-ready exports with review checkpoint before handover"
+    ],
+    "tools": ["Premiere Pro", "DaVinci Resolve", "Multi-format H.264 exports"]
+  },
+  {
+    "id": "institutional-web-concept",
+    "divisionId": "digital",
+    "divisionNumber": "03",
+    "divisionName": "Digital Services",
+    "serviceId": "web-development",
+    "serviceName": "Website Development",
+    "title": "Modern business & course website system",
+    "shortSummary": "Responsive, fast-loading business websites structured around clear navigation, service clarity, and working enquiry capture.",
+    "image": "/assets/work/digital-web.jpg",
+    "imageAlt": "Studio photograph of a matte graphite laptop resting on travertine displaying a structured Swiss-grid website interface",
+    "aspect": "landscape",
+    "problem": "Outdated or slow websites fail to build trust with prospective customers and lose enquiries on mobile phones.",
+    "deliverables": [
+      "Responsive desktop and mobile layout tailored to the organisation",
+      "Validated enquiry form with backend notification delivery",
+      "SEO fundamentals, deployment to hosting, and plain handover notes"
+    ],
+    "tools": ["Semantic HTML & CSS", "Modern Web Stack", "Responsive QA & Deployment"]
+  },
+  {
+    "id": "operations-bookkeeping-concept",
+    "divisionId": "operations",
+    "divisionNumber": "02",
+    "divisionName": "Business Operations",
+    "serviceId": "bookkeeping",
+    "serviceName": "Bookkeeping & Spreadsheets",
+    "title": "Tally voucher entry & fee reconciliation ledger",
+    "shortSummary": "Organised back-office bookkeeping, Tally data entry, and reconciled Excel workbooks that keep monthly accounts clean.",
+    "image": "/assets/work/operations-ledger.jpg",
+    "imageAlt": "Overhead editorial photograph of an accounting workspace with a structured financial spreadsheet on a dark tablet beside a stitched ledger notebook and pen",
+    "aspect": "landscape",
+    "problem": "Monthly purchase bills, fee sheets, and bank entries pile up across disconnected files until tax or audit deadlines arrive.",
+    "deliverables": [
+      "Accurate voucher and ledger entries formatted for your accountant",
+      "Cleaned Excel workbooks with verified formulas and summary tabs",
+      "Exception notes flagging any missing invoices or mismatched records"
+    ],
+    "tools": ["Tally Prime", "Microsoft Excel", "Structured Reconciliation Logs"]
+  }
+]

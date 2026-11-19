@@ -1,0 +1,202 @@
+<!--meta {
+  "title": "For Businesses | Outsource professional work with Markitly",
+  "description": "Submit your project to Markitly. We understand your requirements, assign a suitable professional, manage the work, review it and deliver the final result to you.",
+  "nav": "businesses"
+}-->
+<section class="page-hero page-hero--cobalt">
+  <div class="wrap page-hero-grid">
+    <p class="section-label mono">For businesses &amp; organisations</p>
+    <h1 class="page-title">Submit a project. We manage the rest.</h1>
+    <p class="page-lede">Work with Markitly as your service provider. Share your brief once, and we handle specialist matching, coordination, quality checks, and delivery.</p>
+    <div class="page-hero-side">
+      <a class="btn btn--paper btn--lg" href="#project-form" data-track="cta-submit-project-hero">Submit Your Project {{arrow}}</a>
+      <a class="link-arrow link-arrow--light" href="#process-details">See how quality is reviewed</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="wrap hero-strip-grid">
+      <div><span class="mono">01</span><strong>Share brief</strong></div>
+      <div><span class="mono">02</span><strong>Scope confirmed</strong></div>
+      <div><span class="mono">03</span><strong>Specialist assigned</strong></div>
+      <div><span class="mono">04</span><strong>Reviewed delivery</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="block block--stone">
+  <div class="wrap block-grid">
+    <header class="block-head">
+      <p class="section-label mono">Why outsource through Markitly</p>
+      <h2 class="h-large">Specialist skills, without full-time overhead.</h2>
+    </header>
+    <div class="prose">
+      <p>Many schools, coaching centres, computer training institutes, startups, and local businesses need professional creative, operational, or digital work, but not continuously enough to hire full-time staff for every role.</p>
+      <p>Hiring individual freelancers directly often means sorting through unverified profiles, writing detailed technical specs, and chasing deadlines yourself. Markitly removes that burden by acting as your managed service provider.</p>
+      <ul class="checklist">
+        <li>One point of contact from initial brief to final files</li>
+        <li>No profile browsing, bidding wars, or managing multiple contractors</li>
+        <li>Every deliverable reviewed against your requirements before handover</li>
+        <li>Creative, business operations, and digital services under one roof</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block block--night" id="process-details">
+  <div class="wrap block-grid">
+    <header class="block-head">
+      <p class="section-label mono">Managed execution</p>
+      <h2 class="h-large">How every project is handled.</h2>
+    </header>
+    <ul class="rows">
+      <li>
+        <h3><span class="mono row-idx">01</span>Requirements &amp; scoping</h3>
+        <p>We read your brief, ask focused questions where details are open, and confirm deliverables, timeline, and pricing with you before work begins.</p>
+      </li>
+      <li>
+        <h3><span class="mono row-idx">02</span>Freelancer assignment</h3>
+        <p>We select an independent professional from our network whose skills and tools match the project. You do not need to interview or negotiate with individuals.</p>
+      </li>
+      <li>
+        <h3><span class="mono row-idx">03</span>Quality review</h3>
+        <p>Completed work is checked by Markitly against your requirements before it reaches you. If adjustments are needed, we resolve them directly with the specialist.</p>
+      </li>
+      <li>
+        <h3><span class="mono row-idx">04</span>Final delivery</h3>
+        <p>You receive finished files from Markitly in the agreed formats, with revisions within scope handled smoothly through your point of contact.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="section-label mono">Available services</p>
+        <h2 class="h-large">Pick a service to start your brief.</h2>
+      </div>
+      <div class="section-head-aside">
+        <p>Click any capability below to jump straight to the project form with that service pre-selected.</p>
+        <a class="link-arrow" href="/services">Compare full deliverables {{arrow_sm}}</a>
+      </div>
+    </header>
+    {{service_grid}}
+    <p class="fine">{{availability_note}}</p>
+  </div>
+</section>
+
+<section class="block block--stone" id="project-form">
+  <div class="wrap form-wrap">
+    <div class="form-side">
+      <p class="section-label mono">Project request form</p>
+      <h2 class="h-large">Submit your project.</h2>
+      <p>Share the essentials below. The clearer your description and timeline, the faster we can scope what is involved.</p>
+
+      <ol class="form-expect">
+        <li><span class="mono">Step 1</span><strong>We read your brief.</strong> Reviewed by the Markitly team directly.</li>
+        <li><span class="mono">Step 2</span><strong>Scope &amp; confirmation.</strong> We follow up via email or phone to clarify details and confirm terms.</li>
+        <li><span class="mono">Step 3</span><strong>Managed execution.</strong> Once agreed, we assign the specialist and manage delivery.</li>
+      </ol>
+
+      <p class="fine">We use your information only to respond to your enquiry. Read our <a href="/privacy">privacy policy</a>.</p>
+    </div>
+
+    <form class="form" id="business-form" data-form="business" action="/api/enquiry" method="post" novalidate>
+      <input type="hidden" name="type" value="business">
+      <input type="hidden" name="startedAt" value="">
+      <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="form-group-head full">
+        <span class="mono">01</span>
+        <h3>Contact details</h3>
+      </div>
+
+      <div class="field">
+        <label for="b-name">Full name<span class="req" aria-hidden="true">*</span></label>
+        <input id="b-name" name="fullName" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name">
+        <p class="error" id="b-name-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="b-company">Company or organisation<span class="req" aria-hidden="true">*</span></label>
+        <input id="b-company" name="company" type="text" autocomplete="organization" required maxlength="160" placeholder="Business, school, or institution name">
+        <p class="error" id="b-company-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="b-email">Email address<span class="req" aria-hidden="true">*</span></label>
+        <input id="b-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" placeholder="name@company.com">
+        <p class="error" id="b-email-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="b-phone">Phone number<span class="req" aria-hidden="true">*</span></label>
+        <input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+91 98765 43210">
+        <p class="error" id="b-phone-err" role="alert"></p>
+      </div>
+
+      <div class="form-group-head full">
+        <span class="mono">02</span>
+        <h3>Project requirements</h3>
+      </div>
+
+      <div class="field full">
+        <label for="b-service">Required service<span class="req" aria-hidden="true">*</span></label>
+        <div class="chip-picker" aria-label="Quick service selector">{{service_chips}}</div>
+        <select id="b-service" name="service" required>{{service_options}}</select>
+        <p class="error" id="b-service-err" role="alert"></p>
+      </div>
+
+      <div class="field full">
+        <label for="b-timeline">Expected timeline<span class="req" aria-hidden="true">*</span></label>
+        <select id="b-timeline" name="timeline" required>
+          <option value="">Select a timeline</option>
+          <option>As soon as possible</option>
+          <option>Within 1 week</option>
+          <option>Within 2 to 4 weeks</option>
+          <option>More than a month</option>
+          <option>Flexible</option>
+        </select>
+        <p class="error" id="b-timeline-err" role="alert"></p>
+      </div>
+
+      <div class="field full">
+        <div class="label-row">
+          <label for="b-desc">Project description<span class="req" aria-hidden="true">*</span></label>
+          <span class="char-meter mono" data-meter-for="b-desc">Min 20 chars</span>
+        </div>
+        <textarea id="b-desc" name="description" required minlength="20" maxlength="4000" placeholder="Describe what needs to be done, who it is for, and what finished deliverables you need."></textarea>
+        <p class="error" id="b-desc-err" role="alert"></p>
+      </div>
+
+      <div class="form-group-head full">
+        <span class="mono">03</span>
+        <h3>Budget &amp; references <span class="opt">optional</span></h3>
+      </div>
+
+      <div class="field">
+        <label for="b-budget">Estimated budget<span class="opt">optional</span></label>
+        <input id="b-budget" name="budget" type="text" maxlength="80" placeholder="For example, INR 15,000">
+      </div>
+      <div class="field">
+        <label for="b-links">Reference links<span class="opt">optional</span></label>
+        <input id="b-links" name="links" type="text" maxlength="500" placeholder="Examples, Drive folder, or website URL">
+      </div>
+      <div class="field full">
+        <label for="b-extra">Additional requirements<span class="opt">optional</span></label>
+        <textarea id="b-extra" name="extra" maxlength="2000" class="textarea--compact" placeholder="Brand guidelines, file formats, language preferences, or anything else helpful."></textarea>
+      </div>
+
+      <div class="turnstile-slot full"></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <div class="form-actions">
+        <button class="btn btn--primary btn--lg" type="submit">Submit Your Project {{arrow}}</button>
+      </div>
+
+      <div class="success" tabindex="-1">
+        <span class="tick" aria-hidden="true"></span>
+        <h3>Thank you. Your project has been received.</h3>
+        <p>The Markitly team will review your requirements and reach out using the contact details you shared.</p>
+        <a class="link-arrow" href="/services">Explore other services {{arrow_sm}}</a>
+      </div>
+    </form>
+  </div>
+</section>

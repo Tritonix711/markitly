@@ -1,0 +1,137 @@
+{
+  "divisions": [
+    {
+      "id": "creative",
+      "number": "01",
+      "name": "Creative Services",
+      "summary": "Visual and video work for brands, institutions and creators that need consistent, professional output.",
+      "services": [
+        {
+          "id": "video-editing",
+          "name": "Video editing",
+          "includes": ["YouTube video editing", "Short-form video editing", "Instagram Reels editing"],
+          "description": "Raw footage turned into finished videos: cuts, pacing, captions, audio clean-up and export in the formats each platform needs.",
+          "solves": "Recorded footage sitting unused because nobody in the team has the time or the software skills to edit it.",
+          "deliverables": ["Edited video files, ready to publish", "Captions or subtitles where agreed", "Platform-specific exports (vertical, square, landscape)"],
+          "example": "A coaching centre that records classes and wants weekly short clips for Instagram."
+        },
+        {
+          "id": "graphic-design",
+          "name": "Graphic design",
+          "includes": ["Posters and banners", "Social media creatives", "Promotional advertisements"],
+          "description": "Print and digital design for campaigns, admissions, events and everyday communication, built to your brand colours and text.",
+          "solves": "Last-minute design requests that pull staff away from their actual work, or inconsistent visuals across channels.",
+          "deliverables": ["Print-ready and web-ready files", "Editable source files where agreed", "Size variations for different platforms"],
+          "example": "A school that needs an admissions poster, a banner and a set of social posts for the same campaign."
+        },
+        {
+          "id": "brand-identity",
+          "name": "Logo and brand identity",
+          "includes": ["Logo design", "Colour and typography selection", "Basic brand guidelines"],
+          "description": "A clear visual identity for a new or growing business: logo, colour palette, typography and simple rules for using them.",
+          "solves": "A business that looks different on every sign, card and social profile.",
+          "deliverables": ["Logo files in common formats", "Colour palette and font recommendations", "A short usage guide"],
+          "example": "A startup that needs a logo and a consistent look before launching its first campaign."
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "number": "02",
+      "name": "Business Operations",
+      "summary": "Careful, repeatable back-office work handled by people who know the tools.",
+      "services": [
+        {
+          "id": "data-entry",
+          "name": "Data entry",
+          "includes": ["General data entry", "Tally data entry", "Data processing"],
+          "description": "Accurate entry and organisation of records into spreadsheets, accounting software or internal formats.",
+          "solves": "A backlog of paper records, forms or invoices that never gets entered.",
+          "deliverables": ["Completed, checked records in the agreed format", "A summary of what was entered", "Notes on any unclear or missing source data"],
+          "example": "A local business with a month of purchase bills that need to be entered into Tally."
+        },
+        {
+          "id": "bookkeeping",
+          "name": "Bookkeeping and accounting support",
+          "includes": ["Bookkeeping", "Tally-based accounting support", "Ledger and voucher maintenance"],
+          "description": "Day-to-day bookkeeping support so that accounts stay current and your accountant has clean records to work from.",
+          "solves": "Accounts that fall behind between visits from the accountant.",
+          "deliverables": ["Updated books for the agreed period", "Reconciliation notes", "Records prepared for your accountant"],
+          "example": "A small trading business that wants its books kept current every month."
+        },
+        {
+          "id": "spreadsheets",
+          "name": "Excel and spreadsheet management",
+          "includes": ["Spreadsheet clean-up and formatting", "Formulas and simple reports", "Data consolidation"],
+          "description": "Messy spreadsheets turned into organised, usable files with the formulas and summaries you actually need.",
+          "solves": "Multiple versions of the same file, broken formulas and numbers nobody trusts.",
+          "deliverables": ["Cleaned and structured workbook", "Formulas and summary sheets", "A short note explaining how the file works"],
+          "example": "A training centre tracking student fees across several disconnected sheets."
+        },
+        {
+          "id": "admin-support",
+          "name": "Document processing and administrative assistance",
+          "includes": ["Document formatting and typing", "File organisation", "Administrative assistance"],
+          "description": "Practical administrative help for documents, filing and routine paperwork.",
+          "solves": "Routine paperwork that keeps interrupting more important work.",
+          "deliverables": ["Completed documents in the agreed format", "Organised digital files", "A record of tasks completed"],
+          "example": "An institution that needs a batch of documents formatted and filed consistently."
+        }
+      ]
+    },
+    {
+      "id": "digital",
+      "number": "03",
+      "name": "Digital Services",
+      "summary": "Websites, content and online presence for organisations that need to be found and trusted online.",
+      "services": [
+        {
+          "id": "web-development",
+          "name": "Website and web application development",
+          "includes": ["Business and institutional websites", "Landing pages", "Web applications"],
+          "description": "Websites and web tools built to the scope you agree, from a simple business site to a custom application.",
+          "solves": "No website, an outdated one, or a tool the business needs that off-the-shelf software does not cover.",
+          "deliverables": ["A working, responsive website or application", "Deployment to your hosting", "Handover notes"],
+          "example": "A computer training centre that needs a course website with an enquiry form."
+        },
+        {
+          "id": "social-media",
+          "name": "Social media management",
+          "includes": ["Content planning", "Post design and scheduling", "Profile upkeep"],
+          "description": "Regular, planned social media presence without needing an in-house team.",
+          "solves": "Social profiles that go quiet for weeks at a time.",
+          "deliverables": ["A content plan for the agreed period", "Designed posts ready to publish", "Scheduling where agreed"],
+          "example": "A local business that wants a consistent weekly posting schedule."
+        },
+        {
+          "id": "digital-marketing",
+          "name": "Digital marketing and SEO",
+          "includes": ["Search engine optimisation", "Campaign setup support", "Content for marketing"],
+          "description": "Practical work to help the right people find your business online.",
+          "solves": "A website that exists but does not appear when customers search.",
+          "deliverables": ["Recommendations and implemented changes as scoped", "Keyword and page improvements", "Progress notes"],
+          "example": "A coaching centre that wants to show up for searches in its own city."
+        },
+        {
+          "id": "content-writing",
+          "name": "Content writing",
+          "includes": ["Website copy", "Blog articles", "Marketing and social copy"],
+          "description": "Clear written content in plain professional language for websites, campaigns and communication.",
+          "solves": "Pages and posts that stay unwritten because nobody has time to draft them.",
+          "deliverables": ["Written content in the agreed format", "One round of revisions within scope", "Source references where relevant"],
+          "example": "A startup that needs copy for its website and first set of blog posts."
+        },
+        {
+          "id": "business-automation",
+          "name": "Business automation",
+          "includes": ["Spreadsheet and form automation", "Workflow set-up", "Simple internal tools"],
+          "description": "Small automations that remove repetitive manual steps from how your business runs.",
+          "solves": "Staff repeating the same copy, paste and send routine every day.",
+          "deliverables": ["Working automation as scoped", "Documentation of how it works", "Handover and basic training"],
+          "example": "A business that wants enquiry form responses collected into one organised sheet."
+        }
+      ]
+    }
+  ],
+  "availabilityNote": "Availability depends on the scope of your project and on matching the right professional. We confirm what we can deliver before any work begins."
+}

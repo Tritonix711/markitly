@@ -1,0 +1,211 @@
+<!--meta {
+  "title": "For Freelancers | Join the Markitly professional network",
+  "description": "Apply to join Markitly's network of independent professionals. Submit your portfolio and receive project opportunities in video editing, design, development, accounting, writing and more.",
+  "nav": "freelancers"
+}-->
+<section class="page-hero page-hero--night">
+  <div class="wrap page-hero-grid">
+    <p class="section-label mono">For freelancers &amp; independent professionals</p>
+    <h1 class="page-title">Put your skills to work.</h1>
+    <p class="page-lede">Markitly handles client conversations, requirement gathering, and project coordination so you can focus on executing strong work. Submit your portfolio to join our network.</p>
+    <div class="page-hero-side">
+      <a class="btn btn--paper btn--lg" href="#apply" data-track="cta-apply-freelancer-hero">Apply as a Freelancer {{arrow}}</a>
+      <a class="link-arrow link-arrow--light" href="#network-steps">How assignments work</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="section-label mono">Professional categories</p>
+        <h2 class="h-large">Skills we invite into the network.</h2>
+      </div>
+      <div class="section-head-aside">
+        <p>Select your primary discipline below to jump straight to the application form with that skill selected.</p>
+      </div>
+    </header>
+    {{freelancer_role_grid}}
+  </div>
+</section>
+
+<section class="block block--stone" id="network-steps">
+  <div class="wrap block-grid">
+    <header class="block-head">
+      <p class="section-label mono">How the network operates</p>
+      <h2 class="h-large">You focus on execution. We handle the rest.</h2>
+    </header>
+    <ul class="rows">
+      <li>
+        <h3><span class="mono row-idx">01</span>Submit your application</h3>
+        <p>Share your contact details, primary skill, a short introduction, and direct links to your portfolio or work samples.</p>
+      </li>
+      <li>
+        <h3><span class="mono row-idx">02</span>Portfolio review</h3>
+        <p>The Markitly team reviews your samples and practical experience. We may reach out if we need more context on tools or availability.</p>
+      </li>
+      <li>
+        <h3><span class="mono row-idx">03</span>Join the talent roster</h3>
+        <p>Suitable professionals are added to our curated freelancer network and considered whenever matching client briefs come in.</p>
+      </li>
+      <li>
+        <h3><span class="mono row-idx">04</span>Clear project assignment</h3>
+        <p>When a project matches your capability, we reach out with the exact scope, deadline, deliverables, and agreed payment before you accept.</p>
+      </li>
+      <li>
+        <h3><span class="mono row-idx">05</span>Review &amp; delivery</h3>
+        <p>You complete the brief and share deliverables with Markitly. We review the work against client requirements and deliver it to the client.</p>
+      </li>
+      <li>
+        <h3><span class="mono row-idx">06</span>Agreed project payment</h3>
+        <p>You receive the payment agreed for the project prior to starting, with Markitly handling client billing separately.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="block block--night">
+  <div class="wrap block-grid">
+    <header class="block-head">
+      <p class="section-label mono">Before you apply</p>
+      <h2 class="h-large">Portfolio tips and collaboration standards.</h2>
+    </header>
+    <div class="prose">
+      <h3 class="mono prose-subhead">Submitting a strong portfolio</h3>
+      <ul class="checklist">
+        <li>Share direct links to your best work: portfolio website, Behance, Drive folder, YouTube, or GitHub</li>
+        <li>Lead with samples matching the primary skill you are applying under</li>
+        <li>Check that shared folders or links open cleanly without needing login permission</li>
+        <li>For Tally, bookkeeping, or data roles, summarise the software versions and record types you handle regularly</li>
+      </ul>
+
+      <h3 class="mono prose-subhead">Working together</h3>
+      <ul class="checklist">
+        <li>Reply promptly to project briefs and progress check-ins</li>
+        <li>Meet agreed timelines, or flag blockers early so schedules stay predictable</li>
+        <li>Follow the written brief carefully and handle agreed scope revisions professionally</li>
+        <li>Treat every client file, account, and document as strictly confidential</li>
+      </ul>
+
+      <p class="notice notice--dark">Joining the Markitly network does not guarantee project assignments, fixed earnings, or continuous work. Project opportunities depend on incoming client requirements and skill fit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block block--stone" id="apply">
+  <div class="wrap form-wrap">
+    <div class="form-side">
+      <p class="section-label mono">Freelancer application</p>
+      <h2 class="h-large">Apply as a freelancer.</h2>
+      <p>Tell us what you do best and link your strongest work. Every genuine application is reviewed by our team.</p>
+
+      <ol class="form-expect">
+        <li><span class="mono">Step 1</span><strong>Share your portfolio.</strong> Keep links accessible without login barriers.</li>
+        <li><span class="mono">Step 2</span><strong>Team review.</strong> We evaluate samples for quality and reliability.</li>
+        <li><span class="mono">Step 3</span><strong>Matched outreach.</strong> We contact you when a suitable client project arrives.</li>
+      </ol>
+
+      <p class="fine">We use your details only to review your application and contact you regarding relevant work. See our <a href="/privacy">privacy policy</a>.</p>
+    </div>
+
+    <form class="form" id="freelancer-form" data-form="freelancer" action="/api/enquiry" method="post" novalidate>
+      <input type="hidden" name="type" value="freelancer">
+      <input type="hidden" name="startedAt" value="">
+      <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="form-group-head full">
+        <span class="mono">01</span>
+        <h3>About you</h3>
+      </div>
+
+      <div class="field">
+        <label for="f-name">Full name<span class="req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="fullName" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name">
+        <p class="error" id="f-name-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email address<span class="req" aria-hidden="true">*</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" placeholder="you@example.com">
+        <p class="error" id="f-email-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone number<span class="req" aria-hidden="true">*</span></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+91 98765 43210">
+        <p class="error" id="f-phone-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="f-loc">Location<span class="opt">optional</span></label>
+        <input id="f-loc" name="location" type="text" autocomplete="address-level2" maxlength="120" placeholder="City, State">
+      </div>
+
+      <div class="form-group-head full">
+        <span class="mono">02</span>
+        <h3>Skills &amp; portfolio</h3>
+      </div>
+
+      <div class="field">
+        <label for="f-skill">Primary skill<span class="req" aria-hidden="true">*</span></label>
+        <select id="f-skill" name="skill" required>{{skill_options}}</select>
+        <p class="error" id="f-skill-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="f-other">Additional skills<span class="opt">optional</span></label>
+        <input id="f-other" name="otherSkills" type="text" maxlength="300" placeholder="Secondary skills or tools">
+      </div>
+      <div class="field full">
+        <label for="f-portfolio">Portfolio URL<span class="req" aria-hidden="true">*</span></label>
+        <input id="f-portfolio" name="portfolioUrl" type="url" inputmode="url" required maxlength="500" placeholder="https://behance.net/yourname or Google Drive link">
+        <p class="error" id="f-portfolio-err" role="alert"></p>
+      </div>
+      <div class="field full">
+        <div class="label-row">
+          <label for="f-intro">Short introduction<span class="req" aria-hidden="true">*</span></label>
+          <span class="char-meter mono" data-meter-for="f-intro">Min 20 chars</span>
+        </div>
+        <textarea id="f-intro" name="intro" required minlength="20" maxlength="2000" placeholder="Briefly describe your strengths, tools you work with, and the projects you enjoy delivering."></textarea>
+        <p class="error" id="f-intro-err" role="alert"></p>
+      </div>
+
+      <div class="form-group-head full">
+        <span class="mono">03</span>
+        <h3>Experience &amp; availability <span class="opt">optional</span></h3>
+      </div>
+
+      <div class="field">
+        <label for="f-exp">Experience<span class="opt">optional</span></label>
+        <input id="f-exp" name="experience" type="text" maxlength="200" placeholder="For example, 3 years">
+      </div>
+      <div class="field">
+        <label for="f-avail">Availability<span class="opt">optional</span></label>
+        <select id="f-avail" name="availability">
+          <option value="">Select availability</option>
+          <option>Full time</option>
+          <option>Part time</option>
+          <option>A few hours a week</option>
+          <option>Project by project</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-rate">Expected project rate<span class="opt">optional</span></label>
+        <input id="f-rate" name="rate" type="text" maxlength="120" placeholder="For example, per video or per project">
+      </div>
+      <div class="field">
+        <label for="f-samples">Resume or extra work links<span class="opt">optional</span></label>
+        <input id="f-samples" name="samples" type="text" maxlength="500" placeholder="Optional Drive / LinkedIn / resume URL">
+      </div>
+
+      <div class="turnstile-slot full"></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <div class="form-actions">
+        <button class="btn btn--primary btn--lg" type="submit">Apply as a Freelancer {{arrow}}</button>
+      </div>
+
+      <div class="success" tabindex="-1">
+        <span class="tick" aria-hidden="true"></span>
+        <h3>Thank you. Your application has been received.</h3>
+        <p>The Markitly team will review your portfolio and reach out when a suitable client project aligns with your skills.</p>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,21 +1,6 @@
-# Dependencies
-node_modules/
-package-lock.json
-
-# Local Environment & Logs
+node_modules
+dist
+.vercel
 .env
-.env.local
-*.log
-npm-debug.log*
-
-# System & IDE files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-.agents/
-
-# Scratch & Temporary
-scratch/
-tmp/
-*.tmp
+.env.*
+data/submissions.jsonl
