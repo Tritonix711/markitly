@@ -1,137 +1,546 @@
 {
   "divisions": [
     {
-      "id": "creative",
+      "id": "web-software",
       "number": "01",
-      "name": "Creative Services",
-      "summary": "Visual and video work for brands, institutions and creators that need consistent, professional output.",
+      "pillar": "BUILD",
+      "shortName": "Web & Software",
+      "name": "Web & Software Development",
+      "tagline": "Websites, web applications, e-commerce, custom software, SaaS platforms, APIs, and maintenance",
+      "summary": "Core engineering and digital product delivery for startups, growing businesses, and partner agencies—spanning conversion-ready websites, custom software, SaaS applications, API integrations, and ongoing maintenance.",
       "services": [
         {
-          "id": "video-editing",
-          "name": "Video editing",
-          "includes": ["YouTube video editing", "Short-form video editing", "Instagram Reels editing"],
-          "description": "Raw footage turned into finished videos: cuts, pacing, captions, audio clean-up and export in the formats each platform needs.",
-          "solves": "Recorded footage sitting unused because nobody in the team has the time or the software skills to edit it.",
-          "deliverables": ["Edited video files, ready to publish", "Captions or subtitles where agreed", "Platform-specific exports (vertical, square, landscape)"],
-          "example": "A coaching centre that records classes and wants weekly short clips for Instagram."
+          "id": "website-development",
+          "name": "Website development",
+          "includes": [
+            "Corporate and B2B websites",
+            "Startup and product launch sites",
+            "Conversion-focused landing pages",
+            "Responsive, accessible front-end builds"
+          ],
+          "description": "Fast, cleanly engineered business websites structured around clear positioning, mobile responsiveness, SEO/GEO readiness, and reliable enquiry capture.",
+          "solves": "Outdated, slow, or generic websites that fail to communicate B2B credibility or convert inbound prospects.",
+          "deliverables": [
+            "Responsive, semantic website built to agreed specification",
+            "Validated enquiry forms connected to business email notifications",
+            "Technical SEO baseline, deployment, and handover documentation"
+          ],
+          "example": "A B2B consultancy or startup launching a fast multi-page website with integrated enquiry workflows."
         },
         {
-          "id": "graphic-design",
-          "name": "Graphic design",
-          "includes": ["Posters and banners", "Social media creatives", "Promotional advertisements"],
-          "description": "Print and digital design for campaigns, admissions, events and everyday communication, built to your brand colours and text.",
-          "solves": "Last-minute design requests that pull staff away from their actual work, or inconsistent visuals across channels.",
-          "deliverables": ["Print-ready and web-ready files", "Editable source files where agreed", "Size variations for different platforms"],
-          "example": "A school that needs an admissions poster, a banner and a set of social posts for the same campaign."
+          "id": "web-application-development",
+          "name": "Web application development",
+          "includes": [
+            "Client portals and dashboards",
+            "Internal business web tools",
+            "Role-based workflows and CRUD systems",
+            "Modern front-end and back-end architecture"
+          ],
+          "description": "Custom browser-based applications tailored to your operational workflows, customer portals, and data management needs.",
+          "solves": "Teams relying on fragmented spreadsheets or manual emails when a dedicated web portal would streamline operations.",
+          "deliverables": [
+            "Scoped web application architecture and responsive UI",
+            "Authentication, database integration, and tested core flows",
+            "Production deployment and technical handover guide"
+          ],
+          "example": "A service company building an internal operations dashboard or client request portal."
         },
         {
-          "id": "brand-identity",
-          "name": "Logo and brand identity",
-          "includes": ["Logo design", "Colour and typography selection", "Basic brand guidelines"],
-          "description": "A clear visual identity for a new or growing business: logo, colour palette, typography and simple rules for using them.",
-          "solves": "A business that looks different on every sign, card and social profile.",
-          "deliverables": ["Logo files in common formats", "Colour palette and font recommendations", "A short usage guide"],
-          "example": "A startup that needs a logo and a consistent look before launching its first campaign."
+          "id": "ecommerce-development",
+          "name": "E-commerce development",
+          "includes": [
+            "Custom storefronts and catalogue architecture",
+            "Checkout and payment gateway integration",
+            "Inventory and order workflow setup",
+            "Mobile shopping speed optimisation"
+          ],
+          "description": "Reliable online stores built for clean product discovery, frictionless checkout, and dependable order operations.",
+          "solves": "Clunky storefronts with slow mobile load times, confusing navigation, or disconnected payment and inventory steps.",
+          "deliverables": [
+            "Configured storefront with structured product categories",
+            "Integrated payment, shipping, and transactional email setup",
+            "Admin training notes for catalogue and order updates"
+          ],
+          "example": "A D2C or B2B wholesale brand launching a mobile-first storefront with automated order alerts."
+        },
+        {
+          "id": "custom-software",
+          "name": "Custom software development",
+          "includes": [
+            "Bespoke business systems",
+            "Workflow and process automation software",
+            "Legacy system modernisation",
+            "Dedicated backend services"
+          ],
+          "description": "Purpose-built software solutions engineered around your exact business rules when off-the-shelf tools fall short.",
+          "solves": "Operational bottlenecks caused by rigid third-party software or disconnected manual processes across departments.",
+          "deliverables": [
+            "Technical specification and milestone implementation plan",
+            "Tested custom software modules with clean repository structure",
+            "Deployment configuration and maintenance documentation"
+          ],
+          "example": "A growing operations team replacing manual multi-step reporting with a bespoke internal software tool."
+        },
+        {
+          "id": "saas-development",
+          "name": "SaaS development",
+          "includes": [
+            "SaaS MVP engineering",
+            "Multi-tenant application architecture",
+            "Subscription billing and user onboarding",
+            "Iterative feature expansion"
+          ],
+          "description": "End-to-end product engineering for founders and companies building subscription software—from initial MVP to scalable release cycles.",
+          "solves": "Founders delaying product launches due to slow local hiring or fragmented freelance contractors.",
+          "deliverables": [
+            "Production-ready SaaS MVP or feature module release",
+            "Tenant isolation, user management, and billing integration",
+            "Documented codebase prepared for ongoing iteration"
+          ],
+          "example": "An early-stage B2B startup partnering with Markitly to build and ship its subscription web platform."
+        },
+        {
+          "id": "api-integration",
+          "name": "API integration",
+          "includes": [
+            "CRM, ERP, and payment API connections",
+            "Webhook and event-driven syncs",
+            "Third-party data pipelines",
+            "Custom REST and GraphQL integrations"
+          ],
+          "description": "Reliable integrations connecting your website, CRM, accounting software, payment gateways, and internal databases.",
+          "solves": "Data silos and repetitive manual entry between tools that should share records automatically.",
+          "deliverables": [
+            "Authenticated API connectors with error handling and logging",
+            "Tested webhook or scheduled data synchronisation",
+            "Integration map and endpoint documentation"
+          ],
+          "example": "Connecting lead capture forms, billing events, and internal trackers via automated API webhooks."
+        },
+        {
+          "id": "website-maintenance",
+          "name": "Website maintenance",
+          "includes": [
+            "Security and dependency updates",
+            "Performance and uptime monitoring",
+            "Content, landing page, and UI updates",
+            "Bug fixes and backup routines"
+          ],
+          "description": "Ongoing technical upkeep that keeps business websites fast, secure, updated, and free from broken forms or layout regressions.",
+          "solves": "Websites breaking silently after unmonitored updates or waiting weeks for minor page and feature changes.",
+          "deliverables": [
+            "Scheduled maintenance checks and verified backups",
+            "Rapid resolution of bugs, form issues, and UI updates",
+            "Monthly upkeep summary covering changes applied"
+          ],
+          "example": "A multi-location business or agency retaining Markitly for continuous site updates and technical support."
         }
       ]
     },
     {
-      "id": "operations",
+      "id": "creative-media",
       "number": "02",
-      "name": "Business Operations",
-      "summary": "Careful, repeatable back-office work handled by people who know the tools.",
+      "pillar": "GROW",
+      "shortName": "Creative & Media",
+      "name": "Creative & Media Solutions",
+      "tagline": "Graphic design, video editing, motion graphics, branding, visual identity, and UI/UX design",
+      "summary": "Managed creative and design production for brands, startups, institutions, and partner agencies requiring consistent, publication-ready visual assets.",
+      "services": [
+        {
+          "id": "graphic-design",
+          "name": "Graphic design",
+          "includes": [
+            "Campaign creatives and ad sets",
+            "Posters, banners, and print collateral",
+            "Pitch decks and corporate brochures",
+            "Social media visual kits"
+          ],
+          "description": "Print and digital communication assets crafted around your brand hierarchy, campaign goals, and exact platform specifications.",
+          "solves": "Inconsistent marketing visuals or urgent design requests pulling internal teams away from core work.",
+          "deliverables": [
+            "Print-ready CMYK files and web-optimised RGB assets",
+            "Multi-format ad and social aspect ratio adaptations",
+            "Organised source files as agreed in project scope"
+          ],
+          "example": "A B2B brand or agency outsourcing monthly campaign creatives and sales collateral."
+        },
+        {
+          "id": "video-editing",
+          "name": "Video editing",
+          "includes": [
+            "Commercial and brand films",
+            "YouTube long-form editing",
+            "Instagram Reels and Shorts cutdowns",
+            "Course, webinar, and interview post-production"
+          ],
+          "description": "Raw footage transformed into sharp, narrative-driven videos with balanced audio, clean pacing, colour polish, and multi-aspect exports.",
+          "solves": "Recorded product demos, founder talks, and campaign shoots sitting idle due to lack of editing bandwidth.",
+          "deliverables": [
+            "Publish-ready video masters (16:9, 9:16, or 1:1)",
+            "Timed captions, lower thirds, and audio loudness balancing",
+            "Reviewed revision pass verified against your brief"
+          ],
+          "example": "A company turning product launches and executive interviews into polished YouTube videos and short-form clips."
+        },
+        {
+          "id": "motion-graphics",
+          "name": "Motion graphics",
+          "includes": [
+            "Explainer animations and UI walkthroughs",
+            "Logo stings and kinetic typography",
+            "Social ad motion templates",
+            "Data and product feature callouts"
+          ],
+          "description": "Custom 2D motion graphics and animated visual sequences that clarify complex products, SaaS features, and brand stories.",
+          "solves": "Static product screenshots or dry presentations failing to hold viewer attention on websites and paid ads.",
+          "deliverables": [
+            "High-resolution motion exports (MP4/WebM or transparent MOV)",
+            "Brand-matched typography, iconography, and transition pacing",
+            "Reusable motion templates where scoped"
+          ],
+          "example": "A SaaS company commissioning an animated product walkthrough for its homepage and ad campaigns."
+        },
+        {
+          "id": "branding-identity",
+          "name": "Branding and visual identity",
+          "includes": [
+            "Logo design and mark systems",
+            "Colour palette and typography pairing",
+            "Brand guidelines documentation",
+            "Stationery and presentation templates"
+          ],
+          "description": "Cohesive visual identity systems built for credibility across web products, investor decks, packaging, and marketing channels.",
+          "solves": "Growing organisations presenting a fragmented or dated visual identity across customer touchpoints.",
+          "deliverables": [
+            "Primary, secondary, and monochrome logo packages (SVG, EPS, PNG)",
+            "Defined colour tokens and typographic hierarchy",
+            "Structured brand identity handbook for consistent team use"
+          ],
+          "example": "A newly funded startup establishing a unified brand system prior to product launch."
+        },
+        {
+          "id": "ui-ux-design",
+          "name": "UI/UX design",
+          "includes": [
+            "Web and SaaS interface design",
+            "User flows and wireframing",
+            "Interactive Figma prototypes",
+            "Design systems and component libraries"
+          ],
+          "description": "User-centred interface and experience design for websites, SaaS dashboards, and mobile-responsive web products ready for engineering handoff.",
+          "solves": "Confusing product workflows, high drop-off onboarding, or developer builds stalled without clear UI specifications.",
+          "deliverables": [
+            "Structured wireframes and user journey maps",
+            "High-fidelity responsive Figma screens and design tokens",
+            "Developer-ready component specs and interactive prototype"
+          ],
+          "example": "A software company redesigning its customer dashboard before handing screens to engineering."
+        }
+      ]
+    },
+    {
+      "id": "digital-marketing",
+      "number": "03",
+      "pillar": "GROW",
+      "shortName": "Digital Marketing",
+      "name": "Digital Marketing Solutions",
+      "tagline": "Social media management, SEO, performance marketing, content marketing, and digital advertising",
+      "summary": "Structured acquisition, visibility, and content execution built to support measurable B2B and brand growth without bloated agency retainers.",
+      "services": [
+        {
+          "id": "social-media",
+          "name": "Social media management",
+          "includes": [
+            "Monthly editorial calendars",
+            "LinkedIn, Instagram, and YouTube upkeep",
+            "Post creatives and copywriting",
+            "Profile positioning and publishing"
+          ],
+          "description": "Consistent, brand-aligned social media execution across B2B and consumer channels managed from planning through publishing.",
+          "solves": "Company channels going quiet for weeks or posting inconsistent updates that undermine credibility.",
+          "deliverables": [
+            "Approved monthly content calendar",
+            "Designed static, carousel, or short-form post packs with copy",
+            "Scheduled publishing and monthly activity summary"
+          ],
+          "example": "A B2B firm maintaining steady LinkedIn thought leadership and product updates each week."
+        },
+        {
+          "id": "seo",
+          "name": "Search engine optimisation (SEO & GEO)",
+          "includes": [
+            "Technical and on-page SEO",
+            "Generative Engine Optimization (GEO) for AI search",
+            "Schema.org JSON-LD and llms.txt setup",
+            "Search intent architecture and local SEO"
+          ],
+          "description": "Technical and content search optimisation designed to improve visibility across Google Search as well as AI answer engines like ChatGPT Search, Perplexity, and Google AI Overviews.",
+          "solves": "High-value service pages failing to rank in search results or remaining invisible in AI-generated recommendations.",
+          "deliverables": [
+            "Technical SEO audit, metadata, and indexing fixes",
+            "Connected Schema.org entity markup and llms.txt configuration",
+            "Search-structured page outlines and optimisation report"
+          ],
+          "example": "A B2B services firm optimising its core pages to capture organic search and AI answer citations."
+        },
+        {
+          "id": "performance-marketing",
+          "name": "Performance marketing",
+          "includes": [
+            "Funnel strategy and conversion tracking",
+            "Lead generation campaign execution",
+            "Landing page A/B alignment",
+            "Cost-per-lead and ROAS reporting"
+          ],
+          "description": "Data-backed acquisition campaigns focused on qualified leads, measurable conversion tracking, and disciplined budget allocation.",
+          "solves": "Ad spend producing clicks without measurable pipeline, lead tracking, or landing page conversion.",
+          "deliverables": [
+            "Campaign architecture, audience segmentation, and tracking setup",
+            "Aligned ad copy and landing page conversion recommendations",
+            "Periodic performance breakdown with optimisation actions"
+          ],
+          "example": "A software or training company running structured lead-generation campaigns tied to CRM outcomes."
+        },
+        {
+          "id": "content-marketing",
+          "name": "Content marketing",
+          "includes": [
+            "B2B website and service page copy",
+            "Long-form articles, guides, and case studies",
+            "Email sequences and whitepapers",
+            "Answer-first SEO/GEO editorial assets"
+          ],
+          "description": "Clear, research-backed B2B writing crafted to educate buyers, support sales conversations, and strengthen organic search authority.",
+          "solves": "Marketing and product teams lacking internal writing capacity to publish credible articles, guides, and landing copy.",
+          "deliverables": [
+            "Structured, proofread copy in clean document formats",
+            "Search-ready headings, summaries, and FAQ blocks",
+            "Scoped editorial revision pass based on team feedback"
+          ],
+          "example": "A startup publishing product-led blog guides and solution pages ahead of an outbound campaign."
+        },
+        {
+          "id": "digital-advertising",
+          "name": "Digital advertising",
+          "includes": [
+            "Google Search and Display campaigns",
+            "Meta and LinkedIn paid ad management",
+            "Creative testing variations",
+            "Campaign setup and pacing controls"
+          ],
+          "description": "Targeted paid media setup and ongoing ad management across search and social platforms tailored to B2B and commercial audiences.",
+          "solves": "Wasted ad impressions caused by broad targeting, unmonitored campaigns, or mismatched creative formats.",
+          "deliverables": [
+            "Configured ad accounts, audiences, and campaign groups",
+            "Multi-variant ad copy and creative format specs",
+            "Clear reporting on spend, reach, and enquiries"
+          ],
+          "example": "A regional service provider or agency launching targeted LinkedIn and Google Search campaigns."
+        }
+      ]
+    },
+    {
+      "id": "business-support",
+      "number": "04",
+      "pillar": "OPERATE",
+      "shortName": "Business Support",
+      "name": "Business & Administrative Support",
+      "tagline": "Virtual assistance, administrative support, business operations, project coordination, and documentation",
+      "summary": "Dependable outsourced operational and administrative execution so founders, managers, and agencies can focus on strategy and clients.",
+      "services": [
+        {
+          "id": "virtual-assistance",
+          "name": "Virtual assistance",
+          "includes": [
+            "Inbox and calendar coordination",
+            "Vendor and client follow-up support",
+            "Travel, meeting, and task scheduling",
+            "Recurring executive admin workflows"
+          ],
+          "description": "Dedicated remote assistance handling day-to-day scheduling, correspondence organisation, and recurring operational follow-ups.",
+          "solves": "Founders and department heads losing productive hours daily to routine scheduling and inbox triage.",
+          "deliverables": [
+            "Consistent daily or weekly task execution against SOPs",
+            "Organised calendars, task logs, and follow-up trackers",
+            "Clear end-of-cycle activity summaries"
+          ],
+          "example": "A startup founder offloading calendar management, vendor coordination, and routine admin tasks."
+        },
+        {
+          "id": "administrative-support",
+          "name": "Administrative support",
+          "includes": [
+            "Back-office record upkeep",
+            "Invoice, voucher, and Tally support",
+            "Digital filing and archive structuring",
+            "Form and application processing"
+          ],
+          "description": "Structured back-office administrative execution keeping company records, billing support, and internal logs accurate and up to date.",
+          "solves": "Administrative backlogs delaying billing cycles, audits, or customer onboarding.",
+          "deliverables": [
+            "Updated operational and billing records in agreed tools",
+            "Standardised digital folder hierarchies and naming conventions",
+            "Batch completion and exception summary logs"
+          ],
+          "example": "An institution or SME outsourcing recurring invoice filing and administrative record maintenance."
+        },
+        {
+          "id": "business-operations",
+          "name": "Business operations",
+          "includes": [
+            "SOP implementation and workflow upkeep",
+            "CRM hygiene and pipeline updates",
+            "Bookkeeping and ledger coordination",
+            "Cross-team operational reporting"
+          ],
+          "description": "Ongoing operational support designed to keep internal processes, spreadsheets, CRM records, and financial schedules running smoothly.",
+          "solves": "Growing operational complexity outpacing a lean internal team without justifying full-time headcount.",
+          "deliverables": [
+            "Clean operational trackers, reconciled schedules, and CRM logs",
+            "Weekly or monthly operations status reports",
+            "Process bottleneck flags with structured documentation"
+          ],
+          "example": "A growing company maintaining weekly CRM hygiene, vendor trackers, and reconciled accounts."
+        },
+        {
+          "id": "project-coordination",
+          "name": "Project coordination",
+          "includes": [
+            "Milestone tracking and sprint follow-ups",
+            "Task breakdown and status reporting",
+            "Cross-functional stakeholder updates",
+            "Deliverable checklist verification"
+          ],
+          "description": "Structured coordination support that keeps multi-team deliverables, timelines, and client or vendor handoffs moving on schedule.",
+          "solves": "Projects slipping behind schedule because nobody owns daily milestone tracking and follow-through.",
+          "deliverables": [
+            "Structured project timelines and task boards",
+            "Regular milestone status summaries and blocker alerts",
+            "Verified handover checklists at each project phase"
+          ],
+          "example": "An agency or product team adding coordination capacity across parallel client deliveries."
+        },
+        {
+          "id": "documentation",
+          "name": "Documentation",
+          "includes": [
+            "Standard operating procedures (SOPs)",
+            "Process manuals and onboarding guides",
+            "Proposals, reports, and policy formatting",
+            "Technical and product documentation"
+          ],
+          "description": "Clear, structured internal and client-facing documentation that turns tribal knowledge into repeatable business assets.",
+          "solves": "Critical company workflows existing only in employees' heads, slowing onboarding and creating delivery errors.",
+          "deliverables": [
+            "Formatted SOPs, playbooks, or manuals in Docs/Notion/PDF",
+            "Consistent templates, tables, and step-by-step checklists",
+            "Organised documentation repository ready for team access"
+          ],
+          "example": "An operations leader documenting onboarding workflows and service delivery SOPs."
+        }
+      ]
+    },
+    {
+      "id": "data-research",
+      "number": "05",
+      "pillar": "OPERATE",
+      "shortName": "Data & Research",
+      "name": "Data & Research Solutions",
+      "tagline": "Data entry, data processing, data management, web research, and data analysis",
+      "summary": "Accurate data preparation, structured research, database hygiene, and analytical reporting handled by detail-oriented specialists.",
       "services": [
         {
           "id": "data-entry",
           "name": "Data entry",
-          "includes": ["General data entry", "Tally data entry", "Data processing"],
-          "description": "Accurate entry and organisation of records into spreadsheets, accounting software or internal formats.",
-          "solves": "A backlog of paper records, forms or invoices that never gets entered.",
-          "deliverables": ["Completed, checked records in the agreed format", "A summary of what was entered", "Notes on any unclear or missing source data"],
-          "example": "A local business with a month of purchase bills that need to be entered into Tally."
+          "includes": [
+            "Catalogue, CRM, and ERP data entry",
+            "Invoice and Tally voucher digitisation",
+            "Form and document transcription",
+            "Quality-checked batch entry"
+          ],
+          "description": "High-accuracy manual and semi-automated entry of business records, product catalogues, invoices, and forms into your target systems.",
+          "solves": "Large backlogs of paper records, PDFs, or product SKUs consuming valuable internal staff hours.",
+          "deliverables": [
+            "Verified entries inside your CRM, spreadsheet, or ERP/Tally system",
+            "Batch completion log with record counts",
+            "Exception report flagging unclear or incomplete source records"
+          ],
+          "example": "An e-commerce or distribution business digitising supplier catalogues and monthly transaction records."
         },
         {
-          "id": "bookkeeping",
-          "name": "Bookkeeping and accounting support",
-          "includes": ["Bookkeeping", "Tally-based accounting support", "Ledger and voucher maintenance"],
-          "description": "Day-to-day bookkeeping support so that accounts stay current and your accountant has clean records to work from.",
-          "solves": "Accounts that fall behind between visits from the accountant.",
-          "deliverables": ["Updated books for the agreed period", "Reconciliation notes", "Records prepared for your accountant"],
-          "example": "A small trading business that wants its books kept current every month."
+          "id": "data-processing",
+          "name": "Data processing",
+          "includes": [
+            "Data cleaning and deduplication",
+            "Format standardisation and normalisation",
+            "Multi-file CSV and Excel consolidation",
+            "Validation rule checks"
+          ],
+          "description": "Raw, inconsistent datasets cleaned, formatted, deduplicated, and structured into reliable inputs ready for reporting or software import.",
+          "solves": "Broken imports, duplicate customer records, and inconsistent spreadsheet formatting across regional files.",
+          "deliverables": [
+            "Cleaned, schema-matched CSV, Excel, or JSON outputs",
+            "Summary of duplicates removed and formatting rules applied",
+            "Reusable template structure for future data batches"
+          ],
+          "example": "Consolidating regional sales exports into one clean master dataset for quarterly reporting."
         },
         {
-          "id": "spreadsheets",
-          "name": "Excel and spreadsheet management",
-          "includes": ["Spreadsheet clean-up and formatting", "Formulas and simple reports", "Data consolidation"],
-          "description": "Messy spreadsheets turned into organised, usable files with the formulas and summaries you actually need.",
-          "solves": "Multiple versions of the same file, broken formulas and numbers nobody trusts.",
-          "deliverables": ["Cleaned and structured workbook", "Formulas and summary sheets", "A short note explaining how the file works"],
-          "example": "A training centre tracking student fees across several disconnected sheets."
+          "id": "data-management",
+          "name": "Data management",
+          "includes": [
+            "Database and CRM hygiene upkeep",
+            "Master spreadsheet architecture",
+            "Taxonomy and tagging maintenance",
+            "Ongoing record enrichment"
+          ],
+          "description": "Continuous structuring, categorisation, and maintenance of business databases, client directories, and operational workbooks.",
+          "solves": "Databases degrading over time with stale entries, inconsistent tags, and missing fields.",
+          "deliverables": [
+            "Structured, consistently tagged records and master workbooks",
+            "Scheduled hygiene and validation passes",
+            "Clear data dictionary or maintenance guidelines"
+          ],
+          "example": "A B2B sales team maintaining clean, segmented prospect and account records across cycles."
         },
         {
-          "id": "admin-support",
-          "name": "Document processing and administrative assistance",
-          "includes": ["Document formatting and typing", "File organisation", "Administrative assistance"],
-          "description": "Practical administrative help for documents, filing and routine paperwork.",
-          "solves": "Routine paperwork that keeps interrupting more important work.",
-          "deliverables": ["Completed documents in the agreed format", "Organised digital files", "A record of tasks completed"],
-          "example": "An institution that needs a batch of documents formatted and filed consistently."
-        }
-      ]
-    },
-    {
-      "id": "digital",
-      "number": "03",
-      "name": "Digital Services",
-      "summary": "Websites, content and online presence for organisations that need to be found and trusted online.",
-      "services": [
-        {
-          "id": "web-development",
-          "name": "Website and web application development",
-          "includes": ["Business and institutional websites", "Landing pages", "Web applications"],
-          "description": "Websites and web tools built to the scope you agree, from a simple business site to a custom application.",
-          "solves": "No website, an outdated one, or a tool the business needs that off-the-shelf software does not cover.",
-          "deliverables": ["A working, responsive website or application", "Deployment to your hosting", "Handover notes"],
-          "example": "A computer training centre that needs a course website with an enquiry form."
+          "id": "web-research",
+          "name": "Web research",
+          "includes": [
+            "Market and competitor intelligence",
+            "B2B prospect and partner list building",
+            "Pricing, product, and vendor benchmarking",
+            "Verified source compilation"
+          ],
+          "description": "Structured online research delivering verified facts, market comparisons, and curated contact or vendor lists with source links.",
+          "solves": "Teams spending days manually compiling competitor benchmarks, supplier directories, or market leads.",
+          "deliverables": [
+            "Structured research workbook or briefing document",
+            "Source URLs and verification notes for every data point",
+            "Executive summary highlighting key findings"
+          ],
+          "example": "A startup mapping regional competitors, pricing tiers, and B2B distribution partners."
         },
         {
-          "id": "social-media",
-          "name": "Social media management",
-          "includes": ["Content planning", "Post design and scheduling", "Profile upkeep"],
-          "description": "Regular, planned social media presence without needing an in-house team.",
-          "solves": "Social profiles that go quiet for weeks at a time.",
-          "deliverables": ["A content plan for the agreed period", "Designed posts ready to publish", "Scheduling where agreed"],
-          "example": "A local business that wants a consistent weekly posting schedule."
-        },
-        {
-          "id": "digital-marketing",
-          "name": "Digital marketing and SEO",
-          "includes": ["Search engine optimisation", "Campaign setup support", "Content for marketing"],
-          "description": "Practical work to help the right people find your business online.",
-          "solves": "A website that exists but does not appear when customers search.",
-          "deliverables": ["Recommendations and implemented changes as scoped", "Keyword and page improvements", "Progress notes"],
-          "example": "A coaching centre that wants to show up for searches in its own city."
-        },
-        {
-          "id": "content-writing",
-          "name": "Content writing",
-          "includes": ["Website copy", "Blog articles", "Marketing and social copy"],
-          "description": "Clear written content in plain professional language for websites, campaigns and communication.",
-          "solves": "Pages and posts that stay unwritten because nobody has time to draft them.",
-          "deliverables": ["Written content in the agreed format", "One round of revisions within scope", "Source references where relevant"],
-          "example": "A startup that needs copy for its website and first set of blog posts."
-        },
-        {
-          "id": "business-automation",
-          "name": "Business automation",
-          "includes": ["Spreadsheet and form automation", "Workflow set-up", "Simple internal tools"],
-          "description": "Small automations that remove repetitive manual steps from how your business runs.",
-          "solves": "Staff repeating the same copy, paste and send routine every day.",
-          "deliverables": ["Working automation as scoped", "Documentation of how it works", "Handover and basic training"],
-          "example": "A business that wants enquiry form responses collected into one organised sheet."
+          "id": "data-analysis",
+          "name": "Data analysis",
+          "includes": [
+            "Operational and sales performance analysis",
+            "Excel pivot models and KPI dashboards",
+            "Cohort, trend, and variance reporting",
+            "Plain-language insight summaries"
+          ],
+          "description": "Turning operational, marketing, and financial spreadsheets into clear KPI summaries, trend analyses, and actionable reports.",
+          "solves": "Rich business data sitting unused in raw exports because teams lack time to build clean analytical views.",
+          "deliverables": [
+            "Formula-checked analytical workbook or visual dashboard",
+            "Key metrics, variance breakdowns, and trend highlights",
+            "Concise summary brief for leadership decision-making"
+          ],
+          "example": "A growing business analysing monthly channel ROI, customer retention, and unit margins."
         }
       ]
     }
   ],
-  "availabilityNote": "Availability depends on the scope of your project and on matching the right professional. We confirm what we can deliver before any work begins."
+  "availabilityNote": "Every project is scoped before execution begins. Markitly reviews your requirements, confirms deliverable scope, timeline, and budget upfront, and assigns vetted specialists from our India-based professional network."
 }

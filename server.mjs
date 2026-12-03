@@ -1,4 +1,4 @@
-// Local dev server: serves ./dist with clean URLs and mounts api/enquiry.js.
+// Local dev server: serves ./dist with clean URLs, GEO manifests, and /api/enquiry.
 // Usage: node server.mjs   (set PORT to change the port, default 3000)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -13,9 +13,18 @@ const enquiry = require('./api/enquiry.js');
 const PORT = Number(process.env.PORT || 3000);
 
 const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml',
-  '.webp': 'image/webp', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8'
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8'
 };
 
 http.createServer(async (req, res) => {

@@ -1,35 +1,35 @@
 'use strict';
 /**
  * POST /api/enquiry
- * Handles the three Markitly forms (business project request, freelancer application, contact).
+ * Handles the Markitly forms (business project request, agency partnership enquiry, freelancer application, contact).
  *
- * Delivery: email to the Markitly team through the Resend API.
- * Required environment variables in production (set in Vercel project settings):
- *   RESEND_API_KEY          API key from https://resend.com
- *   MAIL_FROM               Verified sender, e.g. "Markitly Website <website@markitly.co.in>"
- * Optional:
- *   MAIL_TO_BUSINESS        Default: Sales@markitly.co.in (also receives contact-form messages)
- *   MAIL_TO_FREELANCER      Default: Career@markitly.co.in
- *   TURNSTILE_SECRET_KEY    Enables Cloudflare Turnstile verification (pair with turnstileSiteKey in site.config.json)
- *   ALLOWED_ORIGINS         Comma separated extra origins allowed to post (preview deployments etc.)
+ * Delivery:
+ *   1. Web3Forms: set WEB3FORMS_ACCESS_KEY in environment variables.
+ *   2. Resend API (optional alternative): set RESEND_API_KEY and MAIL_FROM.
  *
- * Local development without RESEND_API_KEY stores submissions in data/submissions.jsonl.
+ * Local development without network stores submissions in data/submissions.jsonl.
  */
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DEFAULT_SALES = 'Sales@markitly.co.in';
-const DEFAULT_CAREERS = 'Career@markitly.co.in';
+const DEFAULT_SALES = 'sales@markitly.co.in';
+const DEFAULT_CAREERS = 'career@markitly.co.in';
 
 const SPECS = {
   business: {
-    label: 'Project request',
-    required: ['fullName', 'company', 'email', 'phone', 'service', 'description', 'timeline'],
-    optional: ['budget', 'links', 'extra'],
-    titles: { fullName: 'Full name', company: 'Company', email: 'Email', phone: 'Phone', service: 'Service', description: 'Project description', timeline: 'Timeline', budget: 'Budget', links: 'Reference links', extra: 'Additional requirements' }
+    label: 'Outsource project enquiry',
+    required: ['fullName', 'company', 'email', 'service', 'description', 'budget', 'timeline'],
+    optional: ['phone', 'links', 'extra'],
+    titles: { fullName: 'Full name', company: 'Company', email: 'Email', phone: 'Phone', service: 'Required service', description: 'Project description', budget: 'Estimated budget', timeline: 'Expected timeline', links: 'Reference links', extra: 'Additional requirements' }
+  },
+  partnership: {
+    label: 'Agency partnership enquiry',
+    required: ['fullName', 'company', 'agencyWebsite', 'email', 'servicesNeeded', 'collaborationDetails'],
+    optional: ['phone', 'collaborationModel'],
+    titles: { fullName: 'Contact name', company: 'Agency / Company', agencyWebsite: 'Agency website', email: 'Business email', phone: 'Phone', servicesNeeded: 'Required services', collaborationModel: 'Collaboration model', collaborationDetails: 'Partnership & collaboration requirements' }
   },
   freelancer: {
-    label: 'Freelancer application',
+    label: 'Specialist network application',
     required: ['fullName', 'email', 'phone', 'skill', 'portfolioUrl', 'intro'],
     optional: ['otherSkills', 'experience', 'location', 'availability', 'rate', 'samples'],
     titles: { fullName: 'Full name', email: 'Email', phone: 'Phone', skill: 'Primary skill', portfolioUrl: 'Portfolio', intro: 'Introduction', otherSkills: 'Additional skills', experience: 'Experience', location: 'Location', availability: 'Availability', rate: 'Expected rate', samples: 'Work samples' }
@@ -42,9 +42,9 @@ const SPECS = {
   }
 };
 
-const MAX = { description: 4000, intro: 2000, message: 3000, extra: 2000, links: 500, samples: 500, portfolioUrl: 500, otherSkills: 300 };
+const MAX = { description: 4000, intro: 2000, message: 3000, collaborationDetails: 3000, extra: 2000, links: 500, samples: 500, portfolioUrl: 500, agencyWebsite: 500, otherSkills: 300, servicesNeeded: 500 };
 const DEFAULT_MAX = 200;
-const MIN = { description: 20, intro: 20, message: 10 };
+const MIN = { description: 20, intro: 20, message: 10, collaborationDetails: 20 };
 
 // Best-effort limiter. Serverless instances do not share memory, so this only slows simple floods.
 const hits = new Map();
@@ -76,15 +76,37 @@ function send(res, status, payload) {
 
 async function readBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
-  if (typeof req.body === 'string') return JSON.parse(req.body);
-  const chunks = [];
-  let size = 0;
-  for await (const c of req) {
-    size += c.length;
-    if (size > 64 * 1024) throw new Error('too-large');
-    chunks.push(c);
+  let raw = '';
+  if (typeof req.body === 'string') {
+    raw = req.body;
+  } else {
+    const chunks = [];
+    let size = 0;
+    for await (const c of req) {
+      size += c.length;
+      if (size > 64 * 1024) throw new Error('too-large');
+      chunks.push(c);
+    }
+    raw = Buffer.concat(chunks).toString('utf8') || '{}';
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+  if (contentType.includes('application/x-www-form-urlencoded')) {
+    const params = new URLSearchParams(raw);
+    const obj = {};
+    for (const [k, v] of params.entries()) obj[k] = v;
+    return obj;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    if (raw.includes('=')) {
+      const params = new URLSearchParams(raw);
+      const obj = {};
+      for (const [k, v] of params.entries()) obj[k] = v;
+      return obj;
+    }
+    throw e;
+  }
 }
 
 function originAllowed(req) {
@@ -103,7 +125,8 @@ function validate(kind, data) {
   const out = {};
   const errors = {};
   for (const key of [...spec.required, ...spec.optional]) {
-    out[key] = clean(data[key], MAX[key] || DEFAULT_MAX);
+    const rawVal = Array.isArray(data[key]) ? data[key].join(', ') : data[key];
+    out[key] = clean(rawVal, MAX[key] || DEFAULT_MAX);
   }
   for (const key of spec.required) {
     if (!out[key]) errors[key] = 'This field is required.';
@@ -119,6 +142,12 @@ function validate(kind, data) {
       const u = new URL(out.portfolioUrl);
       if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) throw new Error();
     } catch (_) { errors.portfolioUrl = 'Enter a valid link starting with http or https.'; }
+  }
+  if (out.agencyWebsite) {
+    try {
+      const u = new URL(out.agencyWebsite);
+      if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) throw new Error();
+    } catch (_) { errors.agencyWebsite = 'Enter a valid website URL starting with http or https.'; }
   }
   return { out, errors };
 }
@@ -145,43 +174,95 @@ function compose(kind, values) {
 ${rows.map((k) => `<p style="margin:0 0 14px"><strong style="display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#5d6178">${esc(spec.titles[k])}</strong>${esc(values[k]).replace(/\n/g, '<br>')}</p>`).join('\n')}
 </div>`;
   const who = oneLine(values.company ? `${values.fullName}, ${values.company}` : values.fullName);
-  const subjectDetail = kind === 'business' ? values.service : kind === 'freelancer' ? values.skill : values.audience;
+  const subjectDetail = kind === 'business'
+    ? values.service
+    : kind === 'partnership'
+      ? values.servicesNeeded
+      : kind === 'freelancer'
+        ? values.skill
+        : values.audience;
   return { subject: oneLine(`[Markitly] ${spec.label}: ${who}${subjectDetail ? ` (${subjectDetail})` : ''}`).slice(0, 180), text, html };
 }
 
 async function deliver(kind, values, mail) {
-  const key = process.env.RESEND_API_KEY;
-  const to = kind === 'freelancer' ? (process.env.MAIL_TO_FREELANCER || DEFAULT_CAREERS) : (process.env.MAIL_TO_BUSINESS || DEFAULT_SALES);
+  const resendKey = process.env.RESEND_API_KEY;
+  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY || 'cdb60e54-5d13-499d-8f43-f03dd95c553d';
+  const isProd = Boolean(process.env.VERCEL || process.env.NODE_ENV === 'production');
 
-  if (!key) {
-    if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
-      const e = new Error('mail-not-configured');
+  // 1. Prefer Resend API when configured (supports separate routing to sales@ and career@)
+  if (resendKey) {
+    const to = kind === 'freelancer' ? (process.env.MAIL_TO_FREELANCER || DEFAULT_CAREERS) : (process.env.MAIL_TO_BUSINESS || DEFAULT_SALES);
+    const from = process.env.MAIL_FROM;
+    if (!from) {
+      const e = new Error('mail-from-missing');
       e.code = 'NOT_CONFIGURED';
       throw e;
     }
-    // Local development only
-    const dir = path.join(process.cwd(), 'data');
-    fs.mkdirSync(dir, { recursive: true });
-    fs.appendFileSync(path.join(dir, 'submissions.jsonl'), JSON.stringify({ at: new Date().toISOString(), kind, to, values }) + '\n');
-    return;
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to: [to], reply_to: values.email, subject: mail.subject, text: mail.text, html: mail.html })
+    });
+    if (!r.ok) {
+      const e = new Error(`mail-provider-${r.status}`);
+      e.code = 'PROVIDER';
+      throw e;
+    }
+    return {};
   }
 
-  const from = process.env.MAIL_FROM;
-  if (!from) {
-    const e = new Error('mail-from-missing');
-    e.code = 'NOT_CONFIGURED';
-    throw e;
+  // 2. Web3Forms fallback (server-side attempt first; client-side relay on 403 WAF in production)
+  if (web3FormsKey) {
+    const payload = {
+      access_key: web3FormsKey,
+      subject: mail.subject,
+      from_name: 'Markitly Website',
+      name: values.fullName,
+      email: values.email,
+      replyto: values.email,
+      message: mail.text,
+      ...values
+    };
+    delete payload.website;
+    delete payload.startedAt;
+    delete payload.turnstileToken;
+
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.success !== false) {
+        return {};
+      }
+      console.warn('Web3Forms returned non-success response:', data.message || r.status);
+      if (isProd && r.status === 403) {
+        return { clientRelay: 'web3forms', web3Payload: payload };
+      }
+      if (isProd) {
+        const e = new Error(`web3forms-${data.message || r.status}`);
+        e.code = 'PROVIDER';
+        throw e;
+      }
+    } catch (err) {
+      if (isProd) {
+        if (err.code === 'PROVIDER') throw err;
+        return { clientRelay: 'web3forms', web3Payload: payload };
+      }
+      console.warn('Local dev Web3Forms delivery warning (storing locally):', err.message);
+    }
   }
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], reply_to: values.email, subject: mail.subject, text: mail.text, html: mail.html })
-  });
-  if (!r.ok) {
-    const e = new Error(`mail-provider-${r.status}`);
-    e.code = 'PROVIDER';
-    throw e;
-  }
+
+  // 3. Fallback storage for local dev / offline testing
+  const dir = path.join(process.cwd(), 'data');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.appendFileSync(path.join(dir, 'submissions.jsonl'), JSON.stringify({ at: new Date().toISOString(), kind, values }) + '\n');
+  return {};
 }
 
 module.exports = async function handler(req, res) {
@@ -216,12 +297,13 @@ module.exports = async function handler(req, res) {
     return send(res, 400, { ok: false, error: 'The spam check failed. Please try again.' });
   }
 
+  let delivery = {};
   try {
-    await deliver(kind, out, compose(kind, out));
+    delivery = (await deliver(kind, out, compose(kind, out))) || {};
   } catch (err) {
     console.error('Enquiry delivery failed:', err.code || err.message); // no personal data in logs
     const fallback = process.env.MAIL_TO_BUSINESS || DEFAULT_SALES;
     return send(res, 503, { ok: false, error: `We could not send your details right now. Please try again shortly or email ${fallback}.` });
   }
-  return send(res, 200, { ok: true });
+  return send(res, 200, { ok: true, ...delivery });
 };

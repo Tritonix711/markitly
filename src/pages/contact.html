@@ -1,34 +1,35 @@
 <!--meta {
-  "title": "Contact | Talk to the Markitly team",
-  "description": "Contact Markitly for business enquiries or freelancer applications. Email, phone and a contact form are available.",
+  "title": "Contact Markitly | Outsource a Project & Agency Partnerships",
+  "description": "Contact Markitly to outsource a project, request a consultation, explore agency and white-label partnerships, or join our professional network.",
+  "keywords": "contact Markitly, sales@markitly.co.in, career@markitly.co.in, outsource a project India, agency partnership enquiry, request a consultation",
   "nav": "contact"
 }-->
 <section class="page-hero">
   <div class="wrap page-hero-grid">
     <p class="section-label mono">Contact</p>
-    <h1 class="page-title">Talk to the Markitly team.</h1>
-    <p class="page-lede">Choose the fastest path for what you need: submit a project brief, apply as a freelancer, or write to us directly below.</p>
+    <h1 class="page-title">Discuss your requirements with Markitly.</h1>
+    <p class="page-lede">Whether you want to outsource a project, request a consultation, explore an agency white-label partnership, or connect with our team directly, choose the right channel below.</p>
   </div>
 </section>
 
-<section class="route-strip">
+<section class="route-strip" aria-label="Enquiry routing">
   <div class="wrap route-grid">
-    <a class="route-card" href="/for-businesses#project-form" data-track="cta-request-project-contact">
-      <span class="mono">01 / Business enquiry</span>
-      <strong>Have a project to outsource?</strong>
-      <p>Use the structured project request form so we can scope requirements and timeline accurately.</p>
-      <span class="route-go">Open project form {{arrow_sm}}</span>
+    <a class="route-card" href="/for-businesses#project-form" data-track="cta-outsource-contact">
+      <span class="mono">Business enquiry</span>
+      <strong>Outsource a Project</strong>
+      <p>Share your company details, required service, project description, estimated budget, and timeline for a structured proposal.</p>
+      <span class="route-go">Open project enquiry {{arrow_sm}}</span>
     </a>
-    <a class="route-card" href="/for-freelancers#apply" data-track="cta-apply-freelancer-contact">
-      <span class="mono">02 / Freelancer application</span>
-      <strong>Want to join our network?</strong>
-      <p>Submit your primary skill, introduction, and portfolio links through the application form.</p>
-      <span class="route-go">Open application {{arrow_sm}}</span>
+    <a class="route-card" href="/#agency-partnerships" data-track="cta-partner-contact">
+      <span class="mono">Agency &amp; B2B partners</span>
+      <strong>Become a Business Partner</strong>
+      <p>Expand your agency's web, software, creative, or marketing delivery capacity through white-label partnerships.</p>
+      <span class="route-go">Open partnership form {{arrow_sm}}</span>
     </a>
-    <a class="route-card route-card--subtle" href="#general-message">
-      <span class="mono">03 / General enquiry</span>
-      <strong>Have another question?</strong>
-      <p>Use the direct contact information or send a short message using the form below.</p>
+    <a class="route-card" href="#general-message">
+      <span class="mono">Direct consultation</span>
+      <strong>Request a Consultation</strong>
+      <p>Reach us via email, telephone, consultation booking, or send a direct message using the form below.</p>
       <span class="route-go">Write a message {{arrow_sm}}</span>
     </a>
   </div>
@@ -37,62 +38,72 @@
 <section class="block block--stone" id="general-message">
   <div class="wrap contact-grid">
     <div class="form-side">
-      <p class="section-label mono">Verified contact details</p>
-      <h2 class="h-large">Direct channels.</h2>
+      <p class="section-label mono">Verified company channels</p>
+      <h2 class="h-large">Direct contact.</h2>
       {{contact_details}}
+      <p class="fine">Looking to join our India-based specialist network? <a href="/for-freelancers">Submit your specialist profile</a>.</p>
     </div>
 
     <div>
-      <form class="form" id="contact-form" data-form="contact" action="/api/enquiry" method="post" novalidate>
+      <form class="form" id="contact-form" data-form="contact" action="/api/enquiry" method="post" aria-labelledby="contact-form-heading" novalidate>
         <input type="hidden" name="type" value="contact">
         <input type="hidden" name="startedAt" value="">
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
         <div class="form-group-head full">
-          <span class="mono">Message</span>
-          <h3>Send us a note</h3>
+          <div>
+            <span class="mono">Message</span>
+            <h3 id="contact-form-heading">Discuss Your Requirements</h3>
+          </div>
+          <span class="opt">Fields marked * are required</span>
         </div>
 
         <div class="field">
           <label for="c-name">Full name<span class="req" aria-hidden="true">*</span></label>
-          <input id="c-name" name="fullName" type="text" autocomplete="name" required maxlength="120" placeholder="Your name">
-          <p class="error" id="c-name-err" role="alert"></p>
+          <input id="c-name" name="fullName" type="text" autocomplete="name" enterkeyhint="next" required maxlength="120" placeholder="Your name" data-error="c-name-err">
+          <p class="error" id="c-name-err"></p>
         </div>
         <div class="field">
           <label for="c-email">Email address<span class="req" aria-hidden="true">*</span></label>
-          <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" placeholder="you@company.com">
-          <p class="error" id="c-email-err" role="alert"></p>
+          <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required maxlength="160" placeholder="you@company.com" data-error="c-email-err">
+          <p class="error" id="c-email-err"></p>
         </div>
         <div class="field">
           <label for="c-phone">Phone number<span class="opt">optional</span></label>
-          <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+91 98765 43210">
+          <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="30" placeholder="+91 98765 43210" data-error="c-phone-err">
+          <p class="error" id="c-phone-err"></p>
         </div>
         <div class="field">
-          <label for="c-audience">I am writing as<span class="req" aria-hidden="true">*</span></label>
-          <select id="c-audience" name="audience" required>
+          <label for="c-audience">Enquiry type<span class="req" aria-hidden="true">*</span></label>
+          <select id="c-audience" name="audience" required data-error="c-audience-err">
             <option value="">Select one</option>
-            <option>Business or organisation</option>
-            <option>Freelancer or professional</option>
-            <option>Something else</option>
+            <option>Business project outsourcing</option>
+            <option>Agency / White-label partnership</option>
+            <option>Professional specialist network</option>
+            <option>General enquiry</option>
           </select>
-          <p class="error" id="c-audience-err" role="alert"></p>
+          <p class="error" id="c-audience-err"></p>
         </div>
         <div class="field full">
-          <label for="c-message">Message<span class="req" aria-hidden="true">*</span></label>
-          <textarea id="c-message" name="message" required minlength="10" maxlength="3000" placeholder="How can we help?"></textarea>
-          <p class="error" id="c-message-err" role="alert"></p>
+          <div class="label-row">
+            <label for="c-message">Message<span class="req" aria-hidden="true">*</span></label>
+            <span class="char-meter mono" data-meter-for="c-message">Min 10 chars</span>
+          </div>
+          <textarea id="c-message" name="message" required minlength="10" maxlength="3000" placeholder="Tell us about your requirements or how we can help." data-error="c-message-err"></textarea>
+          <p class="error" id="c-message-err"></p>
         </div>
 
         <div class="turnstile-slot full"></div>
         <p class="form-status" role="status" aria-live="polite"></p>
         <div class="form-actions">
-          <button class="btn btn--primary btn--lg" type="submit">Send Message {{arrow}}</button>
+          <button class="btn btn--primary btn--lg" type="submit"><span class="btn-text">Discuss Your Requirements</span> {{arrow}}</button>
+          <a class="btn btn--ghost btn--lg" href="{{calendly_url}}" target="_blank" rel="noopener">Request a Consultation</a>
         </div>
 
         <div class="success" tabindex="-1">
           <span class="tick" aria-hidden="true"></span>
           <h3>Thank you. Your message has been sent.</h3>
-          <p>We will reply to the email address you provided.</p>
+          <p>We will reply to the email address you shared.</p>
         </div>
       </form>
     </div>

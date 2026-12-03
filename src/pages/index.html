@@ -1,294 +1,517 @@
 <!--meta {
-  "title": "Markitly | Managed professional services for creative, digital and operational work",
-  "description": "Markitly connects businesses with skilled independent professionals for video editing, graphic design, bookkeeping, data entry, web development and more. Professional work without the permanent overhead.",
+  "title": "Markitly – Your On-Demand Business Workforce | Managed B2B Outsourcing",
+  "description": "Markitly is a managed B2B outsourcing and on-demand professional workforce company helping businesses build digital products, grow their presence, and manage operations through skilled professionals primarily from India.",
+  "keywords": "Markitly, Your On-Demand Business Workforce, managed B2B outsourcing, web and software development outsourcing, custom software development India, SaaS development, creative and media solutions, digital marketing solutions, business administrative support, data and research solutions, white-label agency partnerships",
   "nav": "home",
   "bodyClass": "page-home"
 }-->
 <section class="hero" data-hero-showcase>
-  <div class="hero-copy">
-    <div class="hero-top">
-      <p class="eyebrow mono">Managed professional services</p>
-      <h1 class="hero-title">Professional work. <span>Without the permanent overhead.</span></h1>
-      <p class="hero-lede">Access skilled professionals for creative, digital and operational work. Markitly helps businesses get projects completed through a flexible, managed workforce.</p>
+  <div class="wrap hero-shell">
+    <div class="hero-copy">
+      <span class="hero-eyebrow mono"><span class="hero-dot" aria-hidden="true"></span>Managed B2B Outsourcing &middot;
+        India Network</span>
+
+      <h1 class="hero-display">Markitly &ndash; Your On-Demand <em>Business Workforce.</em></h1>
+
+      <p class="hero-lede">We help businesses build digital products, grow their presence, and manage professional work
+        through a flexible, managed network of skilled professionals&mdash;without the complexity of traditional hiring
+        or managing freelancers directly.</p>
+
       <div class="hero-actions">
-        <a class="btn btn--primary btn--lg" href="/for-businesses#project-form" data-track="cta-request-project-hero">Request a Project {{arrow}}</a>
-        <a class="btn btn--ghost btn--lg" href="/for-freelancers#apply" data-track="cta-join-freelancer-hero">Join as a Freelancer</a>
+        <a class="btn btn--primary btn--lg" href="#enquire" data-track="cta-outsource-project-hero"><span>Outsource a
+            Project</span> {{arrow}}</a>
+        <a class="btn btn--ghost btn--lg" href="#agency-partnerships" data-track="cta-partner-hero">Become a Business
+          Partner</a>
+        <a class="link-arrow hero-consult-link" href="{{calendly_url}}" target="_blank" rel="noopener"
+          data-track="hero-calendly">Request a Consultation {{arrow_sm}}</a>
       </div>
+
+      <ul class="hero-proof-strip mono" role="list" aria-label="Managed outsourcing standards">
+        <li>{{icon_check}}<span>Managed scoping &amp; delivery</span></li>
+        <li>{{icon_check}}<span>Vetted specialists from India</span></li>
+        <li>{{icon_check}}<span>Zero hiring overhead</span></li>
+      </ul>
     </div>
 
-    <div class="hero-switcher" role="tablist" aria-label="Preview service divisions">
-      <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-hero-tab="creative">
-        <span class="mono">01</span>
-        <strong>Creative</strong>
-        <small>Video, design &amp; brand</small>
-      </button>
-      <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-tab="operations">
-        <span class="mono">02</span>
-        <strong>Operations</strong>
-        <small>Tally, books &amp; data</small>
-      </button>
-      <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-tab="digital">
-        <span class="mono">03</span>
-        <strong>Digital</strong>
-        <small>Web, SEO &amp; social</small>
-      </button>
+    <div class="hero-stage-card" aria-label="Interactive showcase across Build, Grow, and Operate">
+      <div class="stage-bar">
+        <div class="stage-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Preview core outcomes">
+          <button type="button" class="stage-tab" id="hero-tab-build" role="tab" aria-selected="true" focusgroupstart
+            data-hero-tab="build">
+            Build
+          </button>
+          <button type="button" class="stage-tab" id="hero-tab-grow" role="tab" aria-selected="false"
+            data-hero-tab="grow">
+            Grow
+          </button>
+          <button type="button" class="stage-tab" id="hero-tab-operate" role="tab" aria-selected="false"
+            data-hero-tab="operate">
+            Operate
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-panels">
+        <div class="stage-panel" id="hero-panel-build" role="tabpanel" aria-labelledby="hero-tab-build"
+          data-hero-panel="build">
+          <div class="stage-panel-inner">
+            <figure class="stage-media">
+              <img src="/assets/work/digital-web.jpg"
+                alt="Matte laptop displaying a modern web application and custom software interface" width="1376"
+                height="768" fetchpriority="high">
+              <figcaption class="stage-stamp mono">BUILD &middot; Web &amp; Software</figcaption>
+            </figure>
+            <div class="stage-info">
+              <h2>Websites, custom software, SaaS products &amp; APIs.</h2>
+              <p>Flagship engineering capacity for startups, businesses, and partner agencies needing scalable web and
+                software solutions.</p>
+              <ul class="stage-list" role="list">
+                <li>{{icon_check}}<span>Website, web app &amp; e-commerce development</span></li>
+                <li>{{icon_check}}<span>Custom software, SaaS MVPs &amp; API integration</span></li>
+                <li>{{icon_check}}<span>Ongoing website maintenance &amp; reliability</span></li>
+              </ul>
+              <div class="stage-foot">
+                <div class="stage-pipeline mono" aria-label="Managed workflow">
+                  <span>Scope</span><i aria-hidden="true">&rarr;</i><span class="is-hub">Markitly QA</span><i
+                    aria-hidden="true">&rarr;</i><span>Production</span>
+                </div>
+                <a class="link-arrow link-arrow--light" href="/services#web-software"
+                  data-track="hero-explore-build">Explore Web &amp; Software {{arrow_sm}}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-panel" id="hero-panel-grow" role="tabpanel" aria-labelledby="hero-tab-grow"
+          data-hero-panel="grow" hidden>
+          <div class="stage-panel-inner">
+            <figure class="stage-media">
+              <img src="/assets/work/creative-video.jpg"
+                alt="Creative studio workstation displaying video post-production timelines and campaign assets"
+                width="1376" height="768" fetchpriority="low" loading="lazy">
+              <figcaption class="stage-stamp mono">GROW &middot; Creative &amp; Marketing</figcaption>
+            </figure>
+            <div class="stage-info">
+              <h2>Creative production, UI/UX &amp; digital growth.</h2>
+              <p>Unite branding, video editing, motion graphics, and UI/UX with SEO, content marketing, and performance
+                ads.</p>
+              <ul class="stage-list" role="list">
+                <li>{{icon_check}}<span>Graphic design, video editing, motion &amp; branding</span></li>
+                <li>{{icon_check}}<span>UI/UX design for web and SaaS products</span></li>
+                <li>{{icon_check}}<span>SEO/GEO, social media &amp; performance marketing</span></li>
+              </ul>
+              <div class="stage-foot">
+                <div class="stage-pipeline mono" aria-label="Managed workflow">
+                  <span>Brief</span><i aria-hidden="true">&rarr;</i><span class="is-hub">Markitly QA</span><i
+                    aria-hidden="true">&rarr;</i><span>Campaign Ready</span>
+                </div>
+                <a class="link-arrow link-arrow--light" href="/services#creative-media"
+                  data-track="hero-explore-grow">Explore Creative &amp; Growth {{arrow_sm}}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-panel" id="hero-panel-operate" role="tabpanel" aria-labelledby="hero-tab-operate"
+          data-hero-panel="operate" hidden>
+          <div class="stage-panel-inner">
+            <figure class="stage-media">
+              <img src="/assets/work/operations-ledger.jpg"
+                alt="Structured business operations spreadsheets, analytical tables, and documentation records"
+                width="1200" height="896" fetchpriority="low" loading="lazy">
+              <figcaption class="stage-stamp mono">OPERATE &middot; Support &amp; Data</figcaption>
+            </figure>
+            <div class="stage-info">
+              <h2>Business operations, coordination &amp; data solutions.</h2>
+              <p>Keep recurring workflows disciplined with virtual assistance, project coordination, documentation,
+                research, and data analysis.</p>
+              <ul class="stage-list" role="list">
+                <li>{{icon_check}}<span>Virtual assistance, admin &amp; project coordination</span></li>
+                <li>{{icon_check}}<span>Business operations &amp; SOP documentation</span></li>
+                <li>{{icon_check}}<span>Data entry, processing, web research &amp; analysis</span></li>
+              </ul>
+              <div class="stage-foot">
+                <div class="stage-pipeline mono" aria-label="Managed workflow">
+                  <span>SOPs</span><i aria-hidden="true">&rarr;</i><span class="is-hub">Markitly Ops</span><i
+                    aria-hidden="true">&rarr;</i><span>Verified Output</span>
+                </div>
+                <a class="link-arrow link-arrow--light" href="/services#business-support"
+                  data-track="hero-explore-operate">Explore Support &amp; Data {{arrow_sm}}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="hero-stage">
-    <figure class="hero-plate is-active" data-hero-plate="creative">
-      <div class="hero-plate-grid">
-        <div class="plate-primary">
-          <img src="/assets/work/creative-brand.jpg" alt="Studio photograph of a concept Swiss-grid brand identity poster, stationery cards, colour swatch fan, and steel ruler" width="896" height="1200" fetchpriority="high">
-        </div>
-        <div class="plate-secondary">
-          <div class="plate-thumb">
-            <img src="/assets/work/creative-video.jpg" alt="Studio photograph of a video editing workstation with colour-graded footage and multi-track timeline" width="1376" height="768">
-          </div>
-          <div class="plate-note">
-            <span class="mono">01 / Creative Services</span>
-            <p>Video editing, Instagram Reels, YouTube post-production, posters, brand identity, and campaign creatives.</p>
-            <a class="link-arrow" href="/services#creative">Browse creative scope {{arrow_sm}}</a>
-          </div>
-        </div>
+  <div class="ticker-band" aria-label="Service capabilities index">
+    <div class="ticker-viewport" id="capability-ticker">
+      <div class="ticker-track">
+        {{capability_ticker}}
       </div>
-      <figcaption class="plate-bar">
-        <span class="mono">Division 01 &middot; Creative</span>
-        <span class="mono plate-stamp">Concept visuals</span>
-      </figcaption>
-    </figure>
-
-    <figure class="hero-plate" data-hero-plate="operations">
-      <div class="hero-plate-grid">
-        <div class="plate-primary">
-          <img src="/assets/work/operations-ledger.jpg" alt="Overhead studio photograph of a structured financial spreadsheet tablet beside a stitched ledger notebook and archival folders" width="1200" height="896" loading="lazy">
-        </div>
-        <div class="plate-secondary">
-          <div class="plate-thumb">
-            <img src="/assets/work/studio-space.jpg" alt="Minimalist architectural studio worktable in clear daylight" width="1376" height="768" loading="lazy">
-          </div>
-          <div class="plate-note">
-            <span class="mono">02 / Business Operations</span>
-            <p>Accurate Tally data entry, monthly bookkeeping support, Excel management, and routine document processing.</p>
-            <a class="link-arrow" href="/services#operations">Browse operations scope {{arrow_sm}}</a>
-          </div>
-        </div>
-      </div>
-      <figcaption class="plate-bar">
-        <span class="mono">Division 02 &middot; Operations</span>
-        <span class="mono plate-stamp">Concept visuals</span>
-      </figcaption>
-    </figure>
-
-    <figure class="hero-plate" data-hero-plate="digital">
-      <div class="hero-plate-grid">
-        <div class="plate-primary">
-          <img src="/assets/work/digital-web.jpg" alt="Studio photograph of a matte dark laptop resting on travertine displaying a structured Swiss-grid website" width="1376" height="768" loading="lazy">
-        </div>
-        <div class="plate-secondary">
-          <div class="plate-thumb">
-            <img src="/assets/work/creative-video.jpg" alt="Minimalist digital studio workspace displaying structured timelines" width="1376" height="768" loading="lazy">
-          </div>
-          <div class="plate-note">
-            <span class="mono">03 / Digital Services</span>
-            <p>Business websites, web applications, social media management, SEO, content writing, and workflow automation.</p>
-            <a class="link-arrow" href="/services#digital">Browse digital scope {{arrow_sm}}</a>
-          </div>
-        </div>
-      </div>
-      <figcaption class="plate-bar">
-        <span class="mono">Division 03 &middot; Digital</span>
-        <span class="mono plate-stamp">Concept visuals</span>
-      </figcaption>
-    </figure>
+    </div>
   </div>
 </section>
 
-<section class="section intro">
-  <div class="wrap">
-    <div class="intro-grid">
-      <div class="intro-label-col">
-        <p class="section-label mono">What Markitly does</p>
-      </div>
-      <div class="intro-main-col">
-        <p class="statement reveal">Markitly is a <mark>managed</mark> services company, not a self-serve freelance marketplace. You send us the requirement. We match the professional, manage execution, review the output, and deliver it to you.</p>
-      </div>
-    </div>
+{{clients_marquee}}
 
-    <div class="pillars reveal">
-      <div class="pillar">
-        <span class="pillar-num mono">01</span>
-        <h3>One service provider</h3>
-        <p>You brief Markitly directly instead of posting jobs, sifting through bids, or coordinating separate freelancers.</p>
-      </div>
-      <div class="pillar">
-        <span class="pillar-num mono">02</span>
-        <h3>Matched by capability</h3>
-        <p>We assign work to independent specialists whose portfolio and toolset fit your specific deliverable.</p>
-      </div>
-      <div class="pillar">
-        <span class="pillar-num mono">03</span>
-        <h3>Reviewed before handover</h3>
-        <p>Completed files are checked against your brief by Markitly before anything reaches your inbox.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section directory" id="services">
+<section class="section outcomes-band" id="outcomes" aria-labelledby="outcomes-heading">
   <div class="wrap">
     <header class="section-head section-head--split">
       <div>
-        <p class="section-label mono">Service divisions</p>
-        <h2 class="h-large">Three divisions.<br>One point of contact.</h2>
+        <p class="section-label mono">What we help you achieve</p>
+        <h2 class="h-large" id="outcomes-heading">Build products, grow your presence, and <em>operate efficiently.</em>
+        </h2>
       </div>
       <div class="section-head-aside">
-        <p>Select a division to inspect capabilities, deliverables, and direct scope links across all {{total_services}} services.</p>
-        <a class="link-arrow" href="/services" data-track="home-all-services">Full services directory {{arrow_sm}}</a>
+        <p>Outsource complete projects or establish ongoing professional support across five integrated service
+          categories&mdash;with Markitly coordinating every deliverable.</p>
+        <a class="link-arrow" href="#enquire" data-track="outcomes-discuss">Discuss Your Requirements {{arrow_sm}}</a>
       </div>
     </header>
 
-    {{home_divisions}}
+    <div class="outcomes-grid">
+      <article class="outcome-card outcome-card--featured">
+        <div class="outcome-head">
+          <span class="outcome-pill mono">BUILD</span>
+          <span class="outcome-icon">{{icon_web_software}}</span>
+        </div>
+        <h3>Build digital products &amp; software.</h3>
+        <p>Engineer websites, web applications, e-commerce platforms, custom software, SaaS products, API integrations,
+          and ongoing site maintenance.</p>
+        <ul class="outcome-list" role="list">
+          <li>Website &amp; web application development</li>
+          <li>Custom software &amp; SaaS product engineering</li>
+          <li>E-commerce, API integration &amp; maintenance</li>
+        </ul>
+        <div class="outcome-links">
+          <a class="btn btn--primary btn--sm" href="/services#web-software" data-track="outcome-build-services">Web
+            &amp; Software Solutions {{arrow_sm}}</a>
+        </div>
+      </article>
 
-    <p class="fine">{{availability_note}}</p>
+      <article class="outcome-card">
+        <div class="outcome-head">
+          <span class="outcome-pill mono">GROW</span>
+          <span class="outcome-icon">{{icon_digital_marketing}}</span>
+        </div>
+        <h3>Grow brand authority &amp; demand.</h3>
+        <p>Pair graphic design, video editing, motion graphics, branding, and UI/UX design with SEO, content marketing,
+          social media, and performance ads.</p>
+        <ul class="outcome-list" role="list">
+          <li>Graphic design, video editing &amp; motion graphics</li>
+          <li>Branding, visual identity &amp; UI/UX design</li>
+          <li>SEO, social media, content &amp; performance ads</li>
+        </ul>
+        <div class="outcome-links">
+          <a class="link-arrow" href="/services#creative-media" data-track="outcome-grow-creative">Creative &amp; Media
+            {{arrow_sm}}</a>
+          <a class="link-arrow" href="/services#digital-marketing" data-track="outcome-grow-marketing">Digital Marketing
+            {{arrow_sm}}</a>
+        </div>
+      </article>
+
+      <article class="outcome-card">
+        <div class="outcome-head">
+          <span class="outcome-pill mono">OPERATE</span>
+          <span class="outcome-icon">{{icon_business_support}}</span>
+        </div>
+        <h3>Operate smoothly with managed support.</h3>
+        <p>Delegate business operations, virtual assistance, administrative support, project coordination,
+          documentation, data management, and analysis.</p>
+        <ul class="outcome-list" role="list">
+          <li>Virtual assistance &amp; administrative support</li>
+          <li>Business operations, coordination &amp; docs</li>
+          <li>Data entry, processing, web research &amp; analysis</li>
+        </ul>
+        <div class="outcome-links">
+          <a class="link-arrow" href="/services#business-support" data-track="outcome-operate-support">Business Support
+            {{arrow_sm}}</a>
+          <a class="link-arrow" href="/services#data-research" data-track="outcome-operate-data">Data &amp; Research
+            {{arrow_sm}}</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="services-explorer-shell" id="services">
+      <div class="explorer-head">
+        <div>
+          <p class="section-label mono">Five service categories</p>
+          <h3>Explore capabilities by category</h3>
+        </div>
+        <a class="link-arrow" href="/services" data-track="home-all-services">Open full services directory
+          {{arrow_sm}}</a>
+      </div>
+
+      {{home_divisions}}
+
+      <p class="fine">{{availability_note}}</p>
+    </div>
   </div>
 </section>
 
-<section class="section process" id="how-it-works">
-  <div class="wrap process-grid">
-    <div class="process-rail">
-      <header class="process-head">
-        <p class="section-label mono">How the managed model works</p>
-        <h2 class="h-large">From brief to delivery, we stay in the middle.</h2>
-        <p>Clients work with Markitly. Independent professionals work with Markitly. Neither side chases the other.</p>
-      </header>
-
-      <div class="flow-diagram" aria-label="How work flows between your business, Markitly, and our professional network">
-        <div class="flow-node flow-node--client">
-          <span class="mono">You</span>
-          <strong>Business / Organisation</strong>
-          <small>Steps 01 &amp; 06 only</small>
-        </div>
-        <div class="flow-bridge" aria-hidden="true"><span></span></div>
-        <div class="flow-node flow-node--hub">
-          <span class="mono">Managed layer</span>
-          <strong>Markitly Team</strong>
-          <small>Scoping &middot; Matching &middot; Managing &middot; Reviewing</small>
-        </div>
-        <div class="flow-bridge" aria-hidden="true"><span></span></div>
-        <div class="flow-node flow-node--talent">
-          <span class="mono">Execution</span>
-          <strong>Freelancer Network</strong>
-          <small>Specialist project delivery</small>
-        </div>
+<section class="section process-band" id="how-it-works">
+  <div class="wrap">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="section-label mono">How Markitly works</p>
+        <h2 class="h-large">Managed outsourcing from <em>requirements to delivery.</em></h2>
       </div>
-
-      <div class="role-legend">
-        <span class="role-pill role-pill--client mono">Client touchpoint</span>
-        <span class="role-pill role-pill--managed mono">Managed by Markitly</span>
+      <div class="section-head-aside">
+        <p>Markitly coordinates every step of the project rather than leaving your business to source, brief, or manage
+          individual freelancers.</p>
       </div>
-    </div>
+    </header>
 
-    <ol class="steps">
-      <li class="step step--client reveal">
-        <span class="step-num">01</span>
-        <div class="step-body">
-          <span class="role-pill role-pill--client mono">Client touchpoint</span>
-          <h3>You share your project brief</h3>
-          <p>Submit what needs to be done, your expected timeline, and any reference material through our project form.</p>
+    <ol class="process-steps-grid" role="list">
+      <li class="process-step-card process-step-card--client">
+        <div class="process-step-top">
+          <span class="role-pill role-pill--client mono">Client</span>
         </div>
+        <h3>Submit requirements</h3>
+        <p>Share your goals, required service, project description, estimated budget, and expected timeline.</p>
       </li>
-      <li class="step reveal">
-        <span class="step-num">02</span>
-        <div class="step-body">
-          <span class="role-pill role-pill--managed mono">Managed by Markitly</span>
-          <h3>We define scope and confirm terms</h3>
-          <p>We review your requirements, clarify open details, and confirm scope, deliverables, and cost before work begins.</p>
+      <li class="process-step-card">
+        <div class="process-step-top">
+          <span class="role-pill role-pill--managed mono">Markitly</span>
         </div>
+        <h3>Scope &amp; budget review</h3>
+        <p>Markitly reviews your requirements, technical scope, budget alignment, and delivery schedule.</p>
       </li>
-      <li class="step reveal">
-        <span class="step-num">03</span>
-        <div class="step-body">
-          <span class="role-pill role-pill--managed mono">Managed by Markitly</span>
-          <h3>We match a suitable specialist</h3>
-          <p>We select an independent professional from our network whose skills and past work fit the brief.</p>
+      <li class="process-step-card">
+        <div class="process-step-top">
+          <span class="role-pill role-pill--managed mono">Markitly</span>
         </div>
+        <h3>Professionals &amp; proposal</h3>
+        <p>We identify suitable professionals from our network and prepare a clear project proposal.</p>
       </li>
-      <li class="step reveal">
-        <span class="step-num">04</span>
-        <div class="step-body">
-          <span class="role-pill role-pill--managed mono">Managed by Markitly</span>
-          <h3>We assign and oversee progress</h3>
-          <p>Execution starts while Markitly tracks milestones, handles briefings, and keeps communication clear.</p>
+      <li class="process-step-card">
+        <div class="process-step-top">
+          <span class="role-pill role-pill--managed mono">Markitly</span>
         </div>
+        <h3>Execution &amp; QA checks</h3>
+        <p>Once approved, our team coordinates execution, milestones, and thorough quality verification.</p>
       </li>
-      <li class="step reveal">
-        <span class="step-num">05</span>
-        <div class="step-body">
-          <span class="role-pill role-pill--managed mono">Managed by Markitly</span>
-          <h3>We review completed work</h3>
-          <p>Every deliverable is checked against your original brief by Markitly before it is sent to you.</p>
+      <li class="process-step-card process-step-card--client">
+        <div class="process-step-top">
+          <span class="role-pill role-pill--client mono">Handover</span>
         </div>
-      </li>
-      <li class="step step--client reveal">
-        <span class="step-num">06</span>
-        <div class="step-body">
-          <span class="role-pill role-pill--client mono">Client touchpoint</span>
-          <h3>Final delivery and handover</h3>
-          <p>You receive the finished files from Markitly. The professional receives the agreed payment for the project.</p>
-        </div>
+        <h3>Milestone delivery</h3>
+        <p>You receive completed work aligned with your agreed scope, milestones, and quality standards.</p>
       </li>
     </ol>
-  </div>
-</section>
 
-<section class="split" aria-label="Choose your path">
-  <div class="split-pane split-pane--business">
-    <div class="split-top">
-      <p class="section-label mono">For businesses &amp; organisations</p>
-      <h2 class="h-large">Get specialist work done without full-time overhead.</h2>
-      <p>Built for SMBs, schools, coaching centres, computer training institutes, startups, and growing teams that need dependable execution without permanent hiring.</p>
-    </div>
-    <ul class="split-points">
-      <li>Single team managing creative, operations, and digital work</li>
-      <li>Clear scope confirmation before any project begins</li>
-      <li>Quality review handled before final handover</li>
-    </ul>
-    <div class="split-actions">
-      <a class="btn btn--paper" href="/for-businesses#project-form" data-track="cta-businesses-split">Submit a Project {{arrow}}</a>
-      <a class="link-arrow link-arrow--light" href="/for-businesses">How we work with clients</a>
-    </div>
-  </div>
-
-  <div class="split-pane split-pane--freelancer">
-    <div class="split-top">
-      <p class="section-label mono">For freelancers &amp; professionals</p>
-      <h2 class="h-large">Put your skills to work on real briefs.</h2>
-      <p>Video editors, graphic designers, web developers, accountants, Tally operators, writers, and digital marketers can apply to join our managed talent network.</p>
-    </div>
-    <ul class="split-points split-points--light">
-      <li>Share your portfolio once, with no bidding against dozens of profiles</li>
-      <li>Clear written project briefs and agreed payment before you start</li>
-      <li>Opportunities matched to your skills as client requirements arrive</li>
-    </ul>
-    <div class="split-actions">
-      <a class="btn btn--ink" href="/for-freelancers#apply" data-track="cta-freelancers-split">Apply as a Freelancer {{arrow}}</a>
-      <a class="link-arrow" href="/for-freelancers">How the network operates</a>
+    <div class="process-band-foot">
+      <p>Single-point accountability across every phase&mdash;you never have to manage individual contractors.</p>
+      <a class="btn btn--paper" href="#enquire" data-track="process-outsource">Outsource a Project {{arrow_sm}}</a>
     </div>
   </div>
 </section>
 
-<section class="section work" id="work">
+<section class="section model-contrast" id="why-markitly">
   <div class="wrap">
     <header class="section-head section-head--split">
       <div>
-        <p class="section-label mono">Portfolio &amp; concept examples</p>
-        <h2 class="h-large">The craft and deliverables we manage.</h2>
+        <p class="section-label mono">Why outsource through Markitly</p>
+        <h2 class="h-large">Not a freelancer marketplace. <em>Accountable B2B delivery.</em></h2>
       </div>
       <div class="section-head-aside">
-        <p class="work-note"><strong>Honesty note:</strong> These are art-directed concept studies prepared by Markitly to illustrate deliverable standards across our three divisions. They are not presented as completed client engagements. Select any piece to inspect scope details.</p>
+        <p>Skip the friction of screening unverified profiles on open boards or locking into permanent payroll before
+          your workload demands it.</p>
       </div>
     </header>
+
+    <div class="ledger-row">
+      <article class="ledger-item">
+        <span class="ledger-icon">{{icon_contact}}</span>
+        <h3>One accountable partner</h3>
+        <p>Work directly with Markitly for communication, specialist allocation, milestone tracking, and revisions.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="ledger-icon">{{icon_match}}</span>
+        <h3>India-based vetted network</h3>
+        <p>Access skilled professionals across software, design, marketing, operations, and data matched to your exact
+          stack.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="ledger-icon">{{icon_review}}</span>
+        <h3>Quality checked before delivery</h3>
+        <p>Every deliverable is reviewed internally against your brief and agreed acceptance criteria prior to handover.
+        </p>
+      </article>
+    </div>
+
+    <div class="comparison-frame">
+      <div class="comparison-head">
+        <div>
+          <h3 class="h-medium">How Markitly compares to alternatives</h3>
+        </div>
+        <a class="link-arrow" href="#enquire">Discuss Your Requirements {{arrow_sm}}</a>
+      </div>
+
+      <div class="table-scroll" role="region" aria-labelledby="comp-caption" tabindex="0">
+        <table class="comp-table">
+          <caption id="comp-caption" class="visually-hidden">Comparison between Markitly Managed Outsourcing, Freelance
+            Marketplaces, and Traditional In-House Hiring</caption>
+          <thead>
+            <tr>
+              <th scope="col">Operational factor</th>
+              <th scope="col" class="col-highlight">Markitly Managed Outsourcing</th>
+              <th scope="col">Freelance Marketplaces</th>
+              <th scope="col">Traditional In-House Hiring</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Talent selection</th>
+              <td class="col-highlight"><strong>Matched for you</strong> from our vetted network to fit project scope
+              </td>
+              <td>You screen dozens of unverified bids yourself</td>
+              <td>Months of recruiting, interviews, and onboarding</td>
+            </tr>
+            <tr>
+              <th scope="row">Coordination</th>
+              <td class="col-highlight"><strong>Managed by Markitly</strong> with clear milestones and accountability
+              </td>
+              <td>You chase every individual contractor directly</td>
+              <td>Requires dedicated internal management bandwidth</td>
+            </tr>
+            <tr>
+              <th scope="row">Quality control</th>
+              <td class="col-highlight"><strong>Reviewed before handover</strong> against your original brief</td>
+              <td>Variable quality with rework risk on your team</td>
+              <td>Depends on internal review capacity</td>
+            </tr>
+            <tr>
+              <th scope="row">Flexibility &amp; cost</th>
+              <td class="col-highlight"><strong>Project or ongoing cycles</strong> without permanent payroll lock-in
+              </td>
+              <td>Unpredictable hourly billing and hidden coordination cost</td>
+              <td>Fixed monthly salaries and statutory commitments</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section network-industries-band" id="industries" aria-labelledby="industries-heading">
+  <div class="wrap">
+    <div class="network-spotlight">
+      <div class="network-copy">
+        <p class="section-label mono">Our professional network</p>
+        <h2 class="h-large" id="network-heading">Skilled professionals from India, organised into an <em>on-demand
+            workforce.</em></h2>
+        <p>Markitly is building a vetted network of independent specialists primarily across India&mdash;covering
+          software development, UI/UX, creative media, digital marketing, operations, and data research. We handle
+          matching and coordination so businesses receive reliable output without managing individual talent.</p>
+        <div class="network-actions">
+          <a class="btn btn--primary" href="#enquire" data-track="cta-network-outsource">Outsource a Project
+            {{arrow_sm}}</a>
+          <a class="link-arrow" href="/about">Learn about our mission {{arrow_sm}}</a>
+        </div>
+      </div>
+
+      <div class="network-pillars">
+        <div class="network-pillar">
+          <span class="mono">Engineering &amp; Product</span>
+          <strong>Web, Software &amp; SaaS Specialists</strong>
+          <p>Full-stack builders across websites, web applications, custom software, e-commerce, and API integrations.
+          </p>
+        </div>
+        <div class="network-pillar">
+          <span class="mono">Creative &amp; Growth</span>
+          <strong>Design, Video &amp; Marketing Talent</strong>
+          <p>UI/UX designers, brand specialists, video editors, motion artists, and SEO/performance marketers.</p>
+        </div>
+        <div class="network-pillar">
+          <span class="mono">Operations &amp; Data</span>
+          <strong>Support, Research &amp; Data Analysts</strong>
+          <p>Virtual assistants, project coordinators, SOP writers, web researchers, and data processing analysts.</p>
+        </div>
+      </div>
+    </div>
+
+    <header class="section-head section-head--split">
+      <div>
+        <p class="section-label mono">Industries we support</p>
+        <h2 class="h-large" id="industries-heading">Tailored outsourcing for <em>modern organisations.</em></h2>
+      </div>
+      <div class="section-head-aside">
+        <p>Flexible project-based and ongoing support designed for startups, agencies, consultancies, and growing
+          enterprises.</p>
+      </div>
+    </header>
+
+    <div class="industries-grid">
+      <article class="industry-card">
+        <h3>Startups &amp; SaaS</h3>
+        <p>SaaS MVPs, web applications, UI/UX design, launch assets, and growth marketing without slowing core hiring.
+        </p>
+      </article>
+      <article class="industry-card">
+        <h3>Digital &amp; Creative Agencies</h3>
+        <p>White-label web builds, creative production, video editing, and SEO support to expand client capacity.</p>
+      </article>
+      <article class="industry-card">
+        <h3>Software Consultancies</h3>
+        <p>On-demand front-end, back-end, API integration, and maintenance capacity across client engagements.</p>
+      </article>
+      <article class="industry-card">
+        <h3>SMEs &amp; Enterprises</h3>
+        <p>Business websites, digital marketing, virtual operations, and structured data management without fixed
+          payroll.</p>
+      </article>
+      <article class="industry-card">
+        <h3>E-Commerce &amp; Retail</h3>
+        <p>Storefront development, product ad creatives, promotional reels, catalogue management, and paid media.</p>
+      </article>
+      <article class="industry-card">
+        <h3>Education &amp; Training</h3>
+        <p>Institutional portals, lecture video editing, admissions campaigns, and structured student record trackers.
+        </p>
+      </article>
+      <article class="industry-card">
+        <h3>Healthcare &amp; Clinics</h3>
+        <p>Accessible clinic websites, local search &amp; AI visibility, awareness creatives, and back-office data
+          support.</p>
+      </article>
+      <article class="industry-card">
+        <h3>Professional Services</h3>
+        <p>Corporate websites, pitch decks, SOP documentation, market research, and executive virtual assistance.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section work-band" id="work" data-work-gallery>
+  <div class="wrap">
+    <header class="section-head section-head--split">
+      <div>
+        <p class="section-label mono">Completed projects &amp; portfolio examples</p>
+        <h2 class="h-large">Production work delivered through <em>our network.</em></h2>
+      </div>
+      <div class="section-head-aside">
+        <p>Inspect commercial brand films, AI-assisted video productions, short-form reels, and campaign creatives
+          produced through Markitly's network.</p>
+        <a class="link-arrow" href="#enquire" data-track="work-outsource">Outsource a similar project {{arrow_sm}}</a>
+      </div>
+    </header>
+
+    {{featured_video_stage}}
+
+    <div class="work-gallery-bar">
+      <div class="work-gallery-label">
+        <span class="mono">Selected creative &amp; video deliverables</span>
+      </div>
+      <div class="work-filters" role="group" aria-label="Filter portfolio work by discipline">
+        <button type="button" class="filter-tab" data-work-filter="all" aria-pressed="true">All Work</button>
+        <button type="button" class="filter-tab" data-work-filter="design" aria-pressed="false">Graphic Design</button>
+        <button type="button" class="filter-tab" data-work-filter="video" aria-pressed="false">Video Editing</button>
+      </div>
+    </div>
 
     <div class="cases-grid">
       {{home_concepts}}
@@ -296,138 +519,318 @@
   </div>
 </section>
 
-<section class="section why">
-  <div class="wrap">
-    <figure class="studio-anchor reveal">
-      <img src="/assets/work/studio-space.jpg" alt="Calm minimalist creative consultancy worktable with tall black-framed industrial windows in daylight" width="1376" height="768" loading="lazy">
-      <figcaption>
-        <span class="mono">Why businesses work with Markitly</span>
-        <strong>Structured execution, plain communication, and accountable delivery.</strong>
-      </figcaption>
-    </figure>
+<section class="section partnership-band" id="agency-partnerships" aria-labelledby="partner-heading">
+  <div class="wrap partnership-grid">
+    <div class="partnership-copy">
+      <p class="section-label mono">Agency &amp; white-label partnerships</p>
+      <h2 class="h-large" id="partner-heading">Agency &amp; White-Label <em>Partnerships.</em></h2>
+      <p class="partnership-lede">We work with digital marketing agencies, creative agencies, web development companies,
+        software consultancies, and service providers needing dependable execution capacity.</p>
+      <p class="partnership-sub">Outsource website development, custom software, creative production, digital marketing,
+        or data projects to Markitly behind the scenes&mdash;while keeping 100% ownership of your client relationships
+        and brand identity.</p>
 
-    <div class="why-layout">
-      <header class="why-head">
-        <p class="section-label mono">Built for business reliability</p>
-        <h2 class="h-large">One accountable partner, across three disciplines.</h2>
-        <p>Most organisations don't struggle to find someone online. They struggle to get consistent, reviewed work delivered on time without managing it themselves.</p>
-      </header>
+      <ul class="partnership-points" role="list">
+        <li>{{icon_check}}<span><strong>White-label execution:</strong> Your agency retains full client ownership and
+            brand identity.</span></li>
+        <li>{{icon_check}}<span><strong>Full-stack capacity:</strong> Web &amp; Software, Creative &amp; Media,
+            Marketing, Support, and Data.</span></li>
+        <li>{{icon_check}}<span><strong>Managed coordination &amp; QA:</strong> Markitly supervises specialists and
+            checks quality before delivery.</span></li>
+        <li>{{icon_check}}<span><strong>Flexible collaboration:</strong> Engage per project or scale ongoing white-label
+            delivery.</span></li>
+      </ul>
 
-      <div class="why-matrix">
-        <article class="why-cell reveal">
-          <span class="why-icon">{{icon_contact}}</span>
-          <h3>Single point of contact</h3>
-          <p>Speak directly with Markitly from initial enquiry to final files. We coordinate the specialists behind the scenes.</p>
-        </article>
-        <article class="why-cell reveal">
-          <span class="why-icon">{{icon_match}}</span>
-          <h3>Matched to your brief</h3>
-          <p>We assign professionals based on the exact tools and deliverables required instead of leaving you to browse profiles alone.</p>
-        </article>
-        <article class="why-cell reveal">
-          <span class="why-icon">{{icon_review}}</span>
-          <h3>Reviewed before delivery</h3>
-          <p>Work is verified against your requirements before handover, catching formatting, technical, or brief gaps early.</p>
-        </article>
-        <article class="why-cell reveal">
-          <span class="why-icon">{{icon_flex}}</span>
-          <h3>Flexible without payroll</h3>
-          <p>Bring in editing, design, Tally accounting, or development only when you need it, without full-time overhead.</p>
-        </article>
+      <div class="partnership-targets">
+        <span class="mono">Built for service partners</span>
+        <p>Digital Marketing Agencies &middot; Creative Studios &middot; Web Dev Companies &middot; Software
+          Consultancies</p>
       </div>
+    </div>
+
+    <div class="partnership-form-card">
+      <form class="form" id="partnership-form" data-form="partnership" action="/api/enquiry" method="post"
+        aria-labelledby="partner-form-heading" novalidate>
+        <input type="hidden" name="type" value="partnership">
+        <input type="hidden" name="startedAt" value="">
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1"
+              autocomplete="off"></label></div>
+
+        <div class="form-group-head full">
+          <div>
+            <span class="mono">Partner enquiry</span>
+            <h3 id="partner-form-heading">Become a Business Partner</h3>
+          </div>
+          <span class="opt">Fields marked * are required</span>
+        </div>
+
+        <div class="field">
+          <label for="p-company">Agency or company name<span class="req" aria-hidden="true">*</span></label>
+          <input id="p-company" name="company" type="text" autocomplete="organization" enterkeyhint="next" required
+            maxlength="160" placeholder="Your agency name" data-error="p-company-err">
+          <p class="error" id="p-company-err"></p>
+        </div>
+        <div class="field">
+          <label for="p-website">Agency website<span class="req" aria-hidden="true">*</span></label>
+          <input id="p-website" name="agencyWebsite" type="url" inputmode="url" autocorrect="off" autocapitalize="none"
+            spellcheck="false" enterkeyhint="next" required maxlength="500" placeholder="https://youragency.com"
+            data-error="p-website-err">
+          <p class="error" id="p-website-err"></p>
+        </div>
+        <div class="field">
+          <label for="p-name">Contact name<span class="req" aria-hidden="true">*</span></label>
+          <input id="p-name" name="fullName" type="text" autocomplete="name" enterkeyhint="next" required
+            maxlength="120" placeholder="Your full name" data-error="p-name-err">
+          <p class="error" id="p-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="p-email">Business email<span class="req" aria-hidden="true">*</span></label>
+          <input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" autocorrect="off"
+            autocapitalize="none" spellcheck="false" enterkeyhint="next" required maxlength="160"
+            placeholder="partner@youragency.com" data-error="p-email-err">
+          <p class="error" id="p-email-err"></p>
+        </div>
+        <div class="field">
+          <label for="p-phone">Phone number<span class="opt">optional</span></label>
+          <input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next"
+            maxlength="30" placeholder="+91 98765 43210" data-error="p-phone-err">
+          <p class="error" id="p-phone-err"></p>
+        </div>
+        <div class="field">
+          <label for="p-model">Preferred collaboration<span class="opt">optional</span></label>
+          <select id="p-model" name="collaborationModel">
+            <option value="">Select collaboration type</option>
+            <option>Project-by-project white-label outsourcing</option>
+            <option>Ongoing monthly execution capacity</option>
+            <option>Overflow engineering &amp; software support</option>
+            <option>Multi-service agency delivery partner</option>
+          </select>
+        </div>
+
+        <fieldset class="field full partner-services-fieldset" data-checkbox-group="servicesNeeded"
+          data-error="p-services-err">
+          <legend>Required services for outsourcing<span class="req" aria-hidden="true">*</span></legend>
+          <div class="partner-check-grid">
+            {{partner_service_checkboxes}}
+          </div>
+          <p class="error" id="p-services-err"></p>
+        </fieldset>
+
+        <div class="field full">
+          <div class="label-row">
+            <label for="p-details">Collaboration requirements<span class="req" aria-hidden="true">*</span></label>
+            <span class="char-meter mono" data-meter-for="p-details">Min 20 chars</span>
+          </div>
+          <textarea id="p-details" name="collaborationDetails" required minlength="20" maxlength="3000"
+            placeholder="Share the client work you want to outsource, typical monthly volume, tech stacks, or white-label expectations."
+            data-error="p-details-err"></textarea>
+          <p class="error" id="p-details-err"></p>
+        </div>
+
+        <div class="turnstile-slot full"></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <div class="form-actions">
+          <button class="btn btn--primary btn--lg" type="submit"><span class="btn-text">Become a Business Partner</span>
+            {{arrow}}</button>
+          <a class="link-arrow" href="{{calendly_url}}" target="_blank" rel="noopener"
+            data-track="partner-calendly">Request a Consultation {{arrow_sm}}</a>
+        </div>
+
+        <div class="success" tabindex="-1">
+          <span class="tick" aria-hidden="true"></span>
+          <h3>Thank you. Your partnership enquiry has been received.</h3>
+          <p>Our partnership team will review your agency requirements and reach out shortly to schedule a discovery
+            discussion.</p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
 
-<section class="section faq" id="faq">
+<section class="section enquiry-band" id="enquire" aria-labelledby="home-enquire-heading">
+  <div class="wrap form-wrap">
+    <div class="form-side">
+      <p class="section-label mono">Business enquiry</p>
+      <h2 class="h-large" id="home-enquire-heading">Outsource a project or discuss <em>your requirements.</em></h2>
+      <p>Tell us what your business needs to build, grow, or operate. Markitly reviews your requirements, scope, budget,
+        and timeline and prepares a clear proposal.</p>
+
+      <ol class="form-expect" role="list">
+        <li><span class="mono">Review</span><strong>Requirement &amp; scope check.</strong> Reviewed directly by the Markitly team.</li>
+        <li><span class="mono">Proposal</span><strong>Professionals &amp; proposal.</strong> Clear scope, budget, and milestones before work starts.</li>
+        <li><span class="mono">Delivery</span><strong>Coordinated execution.</strong> Managed progress and quality checks through handover.</li>
+      </ol>
+
+      <div class="enquiry-side-cta">
+        <a class="btn btn--outline" href="{{calendly_url}}" target="_blank" rel="noopener"
+          data-track="home-enquire-calendly">Request a Consultation {{arrow_sm}}</a>
+        <p class="fine">Or email us directly at <a href="mailto:{{sales_email}}">{{sales_email}}</a>.</p>
+      </div>
+    </div>
+
+    <form class="form" id="home-business-form" data-form="business" action="/api/enquiry" method="post"
+      aria-labelledby="home-enquire-heading" novalidate>
+      <input type="hidden" name="type" value="business">
+      <input type="hidden" name="startedAt" value="">
+      <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1"
+            autocomplete="off"></label></div>
+
+      <div class="form-group-head full">
+        <div>
+          <h3>Outsource a Project</h3>
+        </div>
+        <span class="opt">Fields marked * are required</span>
+      </div>
+
+      <div class="field">
+        <label for="hb-name">Full name<span class="req" aria-hidden="true">*</span></label>
+        <input id="hb-name" name="fullName" type="text" autocomplete="name" enterkeyhint="next" required maxlength="120"
+          placeholder="Your full name" data-error="hb-name-err">
+        <p class="error" id="hb-name-err"></p>
+      </div>
+      <div class="field">
+        <label for="hb-company">Company name<span class="req" aria-hidden="true">*</span></label>
+        <input id="hb-company" name="company" type="text" autocomplete="organization" enterkeyhint="next" required
+          maxlength="160" placeholder="Company or organisation name" data-error="hb-company-err">
+        <p class="error" id="hb-company-err"></p>
+      </div>
+      <div class="field">
+        <label for="hb-email">Email address<span class="req" aria-hidden="true">*</span></label>
+        <input id="hb-email" name="email" type="email" autocomplete="email" inputmode="email" autocorrect="off"
+          autocapitalize="none" spellcheck="false" enterkeyhint="next" required maxlength="160"
+          placeholder="name@company.com" data-error="hb-email-err">
+        <p class="error" id="hb-email-err"></p>
+      </div>
+      <div class="field">
+        <label for="hb-phone">Phone number<span class="opt">optional</span></label>
+        <input id="hb-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next"
+          maxlength="30" placeholder="+91 98765 43210" data-error="hb-phone-err">
+        <p class="error" id="hb-phone-err"></p>
+      </div>
+
+      <div class="field full">
+        <label for="hb-service">Required service<span class="req" aria-hidden="true">*</span></label>
+        <div class="chip-picker" role="group" aria-label="Popular services">{{service_chips}}</div>
+        <select id="hb-service" name="service" required data-error="hb-service-err">{{service_options}}</select>
+        <p class="error" id="hb-service-err"></p>
+      </div>
+
+      <div class="field">
+        <label for="hb-budget">Estimated budget<span class="req" aria-hidden="true">*</span></label>
+        <input id="hb-budget" name="budget" type="text" enterkeyhint="next" required maxlength="120"
+          placeholder="e.g., INR 25,000 or USD 1,500" data-error="hb-budget-err">
+        <p class="error" id="hb-budget-err"></p>
+      </div>
+      <div class="field">
+        <label for="hb-timeline">Expected timeline<span class="req" aria-hidden="true">*</span></label>
+        <select id="hb-timeline" name="timeline" required data-error="hb-timeline-err">
+          <option value="">Select expected timeline</option>
+          <option>As soon as possible</option>
+          <option>Within 1 to 2 weeks</option>
+          <option>Within 2 to 4 weeks</option>
+          <option>1 to 3 months</option>
+          <option>Ongoing monthly support</option>
+          <option>Flexible</option>
+        </select>
+        <p class="error" id="hb-timeline-err"></p>
+      </div>
+
+      <div class="field full">
+        <div class="label-row">
+          <label for="hb-desc">Project description<span class="req" aria-hidden="true">*</span></label>
+          <span class="char-meter mono" data-meter-for="hb-desc">Min 20 chars</span>
+        </div>
+        <textarea id="hb-desc" name="description" required minlength="20" maxlength="4000"
+          placeholder="Describe your goals, technical or creative scope, key features, and expected deliverables."
+          data-error="hb-desc-err"></textarea>
+        <p class="error" id="hb-desc-err"></p>
+      </div>
+
+      <div class="turnstile-slot full"></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <div class="form-actions">
+        <button class="btn btn--primary btn--lg" type="submit"><span class="btn-text">Outsource a Project</span>
+          {{arrow}}</button>
+        <a class="link-arrow" href="/for-businesses">Need to attach reference links? Open detailed brief
+          {{arrow_sm}}</a>
+      </div>
+
+      <div class="success" tabindex="-1">
+        <span class="tick" aria-hidden="true"></span>
+        <h3>Thank you. Your project enquiry has been received.</h3>
+        <p>The Markitly team will review your requirements, scope, budget, and timeline and follow up with next steps.
+        </p>
+        <a class="link-arrow" href="/services">Explore all services {{arrow_sm}}</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section faq-band" id="faq" aria-labelledby="faq-heading">
   <div class="wrap faq-grid">
     <header class="faq-head">
       <p class="section-label mono">Frequently asked questions</p>
-      <h2 class="h-large">Plain answers.</h2>
-      <p class="faq-lead">Straightforward details on how Markitly operates, how pricing is scoped, and what both clients and freelancers can expect.</p>
+      <h2 class="h-large" id="faq-heading">Straightforward <em>answers.</em></h2>
+      <p class="faq-lead">Clear details on how Markitly operates as a managed B2B outsourcing and on-demand professional
+        workforce partner.</p>
       <div class="faq-direct">
-        <span class="mono">Still unsure?</span>
+        <span class="mono">Direct business enquiries</span>
         <a href="mailto:{{sales_email}}" data-track="faq-email">{{sales_email}}</a>
       </div>
     </header>
 
-    <div class="faq-list">
-      <details class="reveal" open>
-        <summary>What is Markitly?</summary>
-        <div class="faq-answer"><p>Markitly is a managed professional services company. Businesses send us their project requirements, and we assign them to skilled independent professionals, manage the work, review it, and deliver the finished result.</p></div>
-      </details>
-      <details class="reveal">
-        <summary>Is Markitly a marketplace like Fiverr or Upwork?</summary>
-        <div class="faq-answer"><p>No. You do not browse freelancer profiles, negotiate bids, or manage individual contractors yourself. Markitly acts as your service provider and handles matching, project management, and quality review.</p></div>
-      </details>
-      <details class="reveal">
-        <summary>Who actually completes the work?</summary>
-        <div class="faq-answer"><p>Skilled independent professionals from our network, including video editors, graphic designers, web developers, accountants, Tally operators, and writers. Markitly oversees the engagement and reviews work before handover.</p></div>
-      </details>
-      <details class="reveal">
-        <summary>How is project pricing decided?</summary>
-        <div class="faq-answer"><p>Pricing depends on scope, complexity, and turnaround. After you submit your project enquiry, we review the details with you and confirm the exact cost and timeline before any work starts.</p></div>
-      </details>
-      <details class="reveal">
-        <summary>How do I join as a freelancer, and is work guaranteed?</summary>
-        <div class="faq-answer"><p>Submit your primary skill and portfolio link through the Freelancer Application form. We review every submission and reach out when a client requirement matches your skills. We do not promise guaranteed projects, fixed earnings, or continuous work.</p></div>
-      </details>
-      <details class="reveal">
-        <summary>Which services can you fulfil right now?</summary>
-        <div class="faq-answer"><p>{{availability_note}}</p></div>
-      </details>
+    <div class="faq-accordion">
+      {{home_faqs}}
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap cta-grid">
-    <div class="cta-copy">
-      <p class="section-label mono">Start a conversation</p>
-      <h2 class="h-xl">Have a project in mind?</h2>
+<dialog class="case-dialog" id="case-dialog" closedby="any" aria-labelledby="dialog-title">
+  <div class="case-dialog-sheet">
+    <header class="dialog-head">
+      <span class="mono" id="dialog-kicker">Project Showcase</span>
+      <form method="dialog">
+        <button type="submit" class="drawer-close" value="close" autofocus>
+          <span class="mono">Close</span>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </form>
+    </header>
+
+    <div class="dialog-body">
+      <figure class="dialog-media" id="dialog-media">
+        <img id="dialog-img" src="" alt="" width="800" height="1000">
+        <div class="dialog-video-slot" id="dialog-video-slot" hidden></div>
+        <button type="button" class="reel-play-btn dialog-play-btn" id="dialog-play-btn" hidden>
+          <span class="reel-play-icon" aria-hidden="true"></span>
+          <span>Play Video</span>
+        </button>
+        <figcaption class="mono">Managed delivery showcase &middot; Markitly network</figcaption>
+      </figure>
+
+      <h1 class="dialog-title" id="dialog-title"></h1>
+      <p class="dialog-summary" id="dialog-summary"></p>
+
+      <div class="dialog-section">
+        <h2 class="mono">Business problem solved</h2>
+        <p id="dialog-problem"></p>
+      </div>
+
+      <div class="dialog-section">
+        <h2 class="mono">Standard deliverables</h2>
+        <ul class="checklist" id="dialog-deliverables" role="list"></ul>
+      </div>
+
+      <div class="dialog-section">
+        <h2 class="mono">Tools &amp; output formats</h2>
+        <ul class="dialog-tools" id="dialog-tools" role="list"></ul>
+      </div>
     </div>
-    <div class="cta-actions">
-      <p>Share your requirements and timeline. We will review the scope and come back with how Markitly can handle it.</p>
-      <a class="btn btn--paper btn--lg" href="/for-businesses#project-form" data-track="cta-request-project-final">Request a Project {{arrow}}</a>
-      <a class="link-arrow link-arrow--light" href="/for-freelancers#apply" data-track="cta-join-freelancer-final">Or apply as a freelancer {{arrow_sm}}</a>
-    </div>
+
+    <footer class="dialog-foot">
+      <a class="btn btn--primary btn--lg" id="dialog-cta" href="/for-businesses#project-form">Outsource Similar Work
+        {{arrow}}</a>
+      <a class="link-arrow" id="dialog-service-link" href="/services">View service specs {{arrow_sm}}</a>
+    </footer>
   </div>
-</section>
-
-<div class="drawer-backdrop" id="case-drawer-backdrop" hidden></div>
-<aside class="case-drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-  <header class="drawer-head">
-    <span class="mono" id="drawer-kicker">Concept Study</span>
-    <button type="button" class="drawer-close" id="drawer-close" aria-label="Close panel">
-      <span class="mono">Close</span>
-      <span aria-hidden="true">&times;</span>
-    </button>
-  </header>
-  <div class="drawer-body">
-    <figure class="drawer-media">
-      <img id="drawer-img" src="" alt="">
-      <figcaption class="mono">Concept visual &middot; Illustrative deliverable standard</figcaption>
-    </figure>
-    <h2 id="drawer-title"></h2>
-    <p class="drawer-summary" id="drawer-summary"></p>
-
-    <div class="drawer-section">
-      <h3 class="mono">Problem this solves</h3>
-      <p id="drawer-problem"></p>
-    </div>
-
-    <div class="drawer-section">
-      <h3 class="mono">Typical deliverables</h3>
-      <ul class="checklist" id="drawer-deliverables"></ul>
-    </div>
-
-    <div class="drawer-section">
-      <h3 class="mono">Formats &amp; workflow</h3>
-      <ul class="drawer-tools" id="drawer-tools"></ul>
-    </div>
-  </div>
-  <footer class="drawer-foot">
-    <a class="btn btn--primary btn--lg" id="drawer-cta" href="/for-businesses#project-form">Request similar work {{arrow}}</a>
-    <a class="link-arrow" id="drawer-service-link" href="/services">View service specs</a>
-  </footer>
-</aside>
+</dialog>

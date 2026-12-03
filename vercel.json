@@ -8,14 +8,20 @@
     "api/enquiry.js": { "maxDuration": 15 }
   },
   "redirects": [
-    { "source": "/become-a-partner", "destination": "/for-businesses", "permanent": true },
-    { "source": "/white-label-partnership", "destination": "/for-businesses", "permanent": true },
+    { "source": "/become-a-partner", "destination": "/#agency-partnerships", "permanent": true },
+    { "source": "/white-label-partnership", "destination": "/#agency-partnerships", "permanent": true },
+    { "source": "/agency-partnerships", "destination": "/#agency-partnerships", "permanent": true },
+    { "source": "/industries", "destination": "/#industries", "permanent": true },
     { "source": "/portfolio", "destination": "/#work", "permanent": true },
     { "source": "/how-it-works", "destination": "/#how-it-works", "permanent": true },
     { "source": "/careers", "destination": "/for-freelancers", "permanent": true },
     { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
     { "source": "/services/graphic-design", "destination": "/services#graphic-design", "permanent": true },
-    { "source": "/services/video-editing", "destination": "/services#video-editing", "permanent": true }
+    { "source": "/services/video-editing", "destination": "/services#video-editing", "permanent": true },
+    { "source": "/services/web-development", "destination": "/services#website-development", "permanent": true },
+    { "source": "/services/software-development", "destination": "/services#custom-software", "permanent": true },
+    { "source": "/services/seo", "destination": "/services#seo", "permanent": true },
+    { "source": "/services/geo", "destination": "/services#seo", "permanent": true }
   ],
   "headers": [
     {
@@ -25,6 +31,14 @@
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/(llms\\.txt|llms-full\\.txt)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" },
+        { "key": "X-Robots-Tag", "value": "all" }
       ]
     },
     {
