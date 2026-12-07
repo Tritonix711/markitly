@@ -1,0 +1,131 @@
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Agency Partnerships</span>
+    </nav>
+    <p class="section-kicker mono">White-Label B2B Partnerships</p>
+    <h1>Expand your agency delivery capacity behind the scenes</h1>
+    <p class="answer-first-lead">Markitly partners with digital marketing agencies, creative studios, web development companies, software consultancies and B2B service providers to deliver websites, custom software, creative media, SEO/GEO and operational projects under strict white-label confidentiality—while you keep 100% of your client relationships, pricing and brand identity.</p>
+    <div class="hero-cta-row">
+      <a class="btn btn-primary btn-lg" href="#partnership-form">Become a Business Partner {{arrow_sm}}</a>
+      <a class="btn btn-outline btn-lg" href="{{calendly_url}}" target="_blank" rel="noopener noreferrer">Book Partner Discovery Call</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="section-kicker mono">Why Agencies Partner With Markitly</p>
+      <h2>Built for partner confidentiality, margin control and reliable delivery</h2>
+    </div>
+    <div class="pillars-grid">
+      <article class="info-card">
+        <h3>100% Client &amp; Brand Ownership</h3>
+        <p>Your agency remains the sole client-facing brand. Markitly never contacts your clients directly and works seamlessly under your white-label guidelines.</p>
+      </article>
+      <article class="info-card">
+        <h3>Full-Stack Multi-Discipline Capacity</h3>
+        <p>Say yes to client requests outside your core headcount—spanning Web &amp; Software Development, Creative &amp; Media, Digital Marketing, Operations and Data.</p>
+      </article>
+      <article class="info-card">
+        <h3>Managed Quality Assurance</h3>
+        <p>Every deliverable passes Markitly's internal milestone review before reaching your account managers, saving hours of contractor supervision.</p>
+      </article>
+      <article class="info-card">
+        <h3>Flexible Engagement Models</h3>
+        <p>Engage Markitly for overflow project builds, recurring monthly production retainers, or dedicated capacity blocks matched to your pipeline.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="partnership-form" aria-labelledby="partner-form-heading">
+  <div class="wrap form-layout">
+    <div class="form-sidebar">
+      <p class="section-kicker mono">Partner Onboarding</p>
+      <h2 id="partner-form-heading">Submit an agency partnership enquiry</h2>
+      <p>Tell us about your agency, the client services you want to outsource and your preferred collaboration model. Our partnership desk responds with next steps or schedules a discovery call.</p>
+      <div class="sidebar-note">
+        <span class="mono sidebar-kicker">Direct Partner Desk</span>
+        <p>Email: <a href="mailto:{{sales_email}}">{{sales_email}}</a></p>
+        <p>Discovery Call: <a href="{{calendly_url}}" target="_blank" rel="noopener noreferrer">Schedule on Calendly</a></p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form class="enquiry-form" id="form-partnership" data-enquiry-form="partnership" novalidate>
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="startedAt" value="">
+        <div class="sr-only" aria-live="polite" data-form-live></div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="p-company">Agency / Company name <span class="req" aria-hidden="true">*</span></label>
+            <input id="p-company" name="company" type="text" required maxlength="200" autocomplete="organization" aria-invalid="false" data-error="p-company-err">
+            <p class="field-error" id="p-company-err"></p>
+          </div>
+          <div class="field">
+            <label for="p-website">Agency website <span class="req" aria-hidden="true">*</span></label>
+            <input id="p-website" name="agencyWebsite" type="url" required maxlength="500" placeholder="https://youragency.com" aria-invalid="false" data-error="p-website-err">
+            <p class="field-error" id="p-website-err"></p>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="p-name">Your full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="p-name" name="fullName" type="text" required maxlength="200" autocomplete="name" aria-invalid="false" data-error="p-name-err">
+            <p class="field-error" id="p-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="p-email">Business email <span class="req" aria-hidden="true">*</span></label>
+            <input id="p-email" name="email" type="email" required maxlength="200" autocomplete="email" aria-invalid="false" data-error="p-email-err">
+            <p class="field-error" id="p-email-err"></p>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="p-phone">Phone / WhatsApp <span class="opt">(optional)</span></label>
+            <input id="p-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" aria-invalid="false" data-error="p-phone-err">
+            <p class="field-error" id="p-phone-err"></p>
+          </div>
+          <div class="field">
+            <label for="p-model">Preferred collaboration model <span class="opt">(optional)</span></label>
+            <select id="p-model" name="collaborationModel" aria-invalid="false">
+              <option value="">Select model (optional)</option>
+              <option value="White-label project outsourcing">White-label project outsourcing</option>
+              <option value="Overflow delivery capacity">Overflow delivery capacity</option>
+              <option value="Ongoing monthly retainer">Ongoing monthly retainer</option>
+              <option value="Multi-discipline partner bench">Multi-discipline partner bench</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="field fieldset-group" id="p-services-fieldset" data-checkbox-group="servicesNeeded" data-error="p-services-err">
+          <legend>Services you want to outsource <span class="req" aria-hidden="true">*</span></legend>
+          <div class="check-grid">
+            {{partner_service_checkboxes}}
+          </div>
+          <p class="field-error" id="p-services-err"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="p-details">Partnership &amp; collaboration requirements <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="p-details" name="collaborationDetails" rows="5" required minlength="20" maxlength="3000" placeholder="Share the client work you want to outsource, typical monthly volume, tech stacks, or white-label expectations (minimum 20 characters)." aria-invalid="false" data-error="p-details-err"></textarea>
+          <p class="field-error" id="p-details-err"></p>
+        </div>
+
+        <div class="turnstile-slot" data-turnstile-slot data-sitekey="{{turnstile_site_key}}"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg">Submit Partnership Enquiry {{arrow_sm}}</button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+      </form>
+    </div>
+  </div>
+</section>

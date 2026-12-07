@@ -1,7 +1,9 @@
-node_modules
-dist
-.vercel
+node_modules/
+dist/
+data/
 .env
 .env.*
-data/submissions.jsonl
-PRD.MD
+!.env.example
+.vercel/
+.DS_Store
+Thumbs.db

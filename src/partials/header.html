@@ -1,58 +1,78 @@
-<header class="site-header" id="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/" aria-label="Markitly home">
-      <img src="/assets/logo.png" alt="Markitly" width="680" height="244">
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand-logo" href="/" aria-label="Markitly home">
+      <img src="/assets/logo-light.png" alt="Markitly" width="160" height="53" decoding="async" fetchpriority="high">
     </a>
 
-    <nav class="desktop-nav" aria-label="Primary">
-      <ul class="nav-links">
-        {{nav_items}}
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="nav-list" role="list">
+        <li><a class="nav-link{{nav_home}}" href="/">Home</a></li>
+        <li class="nav-dropdown" data-nav-dropdown>
+          <a class="nav-link{{nav_services}}" href="/services" aria-haspopup="true" aria-expanded="false" data-dropdown-link>
+            <span>Services</span>
+            <svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <div class="dropdown-panel" role="region" aria-label="Service categories">
+            <div class="dropdown-header">
+              <span class="mono dropdown-kicker">Managed Capabilities</span>
+              <a class="dropdown-all" href="/services">Explore all 27 capabilities &rarr;</a>
+            </div>
+            <ul class="dropdown-list" role="list">
+              {{nav_service_links}}
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav-link{{nav_industries}}" href="/industries">Industries</a></li>
+        <li><a class="nav-link{{nav_partners}}" href="/agency-partnerships">Agency Partnerships</a></li>
+        <li><a class="nav-link{{nav_about}}" href="/about">About Us</a></li>
+        <li><a class="nav-link{{nav_contact}}" href="/contact">Contact</a></li>
       </ul>
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn--primary nav-cta" href="/#enquire" data-track="cta-outsource-project-nav"><span>Outsource a
-          Project</span> {{arrow_sm}}</a>
-      <button class="menu-toggle" type="button" id="menu-open-btn" aria-expanded="false" aria-controls="nav-dialog">
-        <span class="menu-label mono">Menu</span>
-        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      <a class="btn btn-primary btn-sm" href="/for-businesses">Outsource a Project</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-nav-dialog" aria-expanded="false" data-open-menu>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
       </button>
     </div>
   </div>
-
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 </header>
 
-<dialog class="nav-dialog" id="nav-dialog" closedby="any" aria-label="Site navigation">
-  <div class="nav-dialog-sheet">
-    <div class="nav-dialog-head">
-      <a class="brand" href="/" aria-label="Markitly home">
-        <img src="/assets/logo-light.png" alt="Markitly" width="680" height="244">
+<dialog class="mobile-drawer" id="mobile-nav-dialog" aria-label="Mobile navigation">
+  <div class="mobile-drawer-inner">
+    <div class="mobile-drawer-top">
+      <a class="brand-logo" href="/" aria-label="Markitly home">
+        <img src="/assets/logo-light.png" alt="Markitly" width="144" height="48">
       </a>
-      <button type="button" class="drawer-close" id="menu-close-btn" autofocus>
-        <span class="mono">Close</span>
-        <span aria-hidden="true">&times;</span>
+      <button class="menu-close" type="button" aria-label="Close navigation menu" data-close-menu>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
       </button>
     </div>
 
-    <nav class="mobile-nav" aria-label="Mobile primary">
-      <ul class="mobile-nav-links">
-        {{mobile_nav_items}}
-      </ul>
+    <nav class="mobile-nav-links" aria-label="Mobile navigation links">
+      <a class="mobile-nav-item" href="/">Home</a>
+      <div class="mobile-nav-group">
+        <a class="mobile-nav-item mobile-nav-item--parent" href="/services">Services Overview</a>
+        <ul class="mobile-sublist" role="list">
+          {{mobile_service_links}}
+        </ul>
+      </div>
+      <a class="mobile-nav-item" href="/industries">Industries</a>
+      <a class="mobile-nav-item" href="/agency-partnerships">Agency Partnerships</a>
+      <a class="mobile-nav-item" href="/about">About Us</a>
+      <a class="mobile-nav-item" href="/contact">Contact</a>
     </nav>
 
-    <div class="nav-dialog-cta">
-      <a class="btn btn--paper btn--lg" href="/#enquire" data-track="cta-outsource-project-drawer">Outsource a Project
-        {{arrow}}</a>
-      <a class="btn btn--outline-dark btn--lg" href="/#agency-partnerships" data-track="cta-partner-drawer">Become a
-        Business Partner</a>
-    </div>
-
-    <div class="nav-dialog-foot">
-      <p class="mono">Direct channels &middot; India</p>
-      <div class="nav-dialog-contacts">
-        {{footer_contact}}
-      </div>
+    <div class="mobile-drawer-ctas">
+      <a class="btn btn-primary btn-block" href="/for-businesses">Outsource a Project</a>
+      <a class="btn btn-outline btn-block" href="{{calendly_url}}" target="_blank" rel="noopener noreferrer">Request a Consultation</a>
+      <a class="mobile-specialist-link" href="/for-freelancers">Join Specialist Network &rarr;</a>
     </div>
   </div>
 </dialog>

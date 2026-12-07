@@ -2,11 +2,14 @@
   "name": "Markitly",
   "siteUrl": "https://markitly.co.in",
   "tagline": "Markitly – Your On-Demand Business Workforce.",
-  "description": "Markitly is a managed B2B outsourcing and on-demand professional workforce company helping businesses build digital products, grow their presence, and manage operations through a vetted network of skilled professionals primarily from India.",
+  "description": "Markitly is a managed B2B outsourcing and on-demand professional workforce company helping businesses build digital products, grow their presence and manage professional work through a flexible, managed network of skilled professionals primarily from India.",
   "contact": {
     "salesEmail": "sales@markitly.co.in",
     "careersEmail": "career@markitly.co.in",
-    "phones": ["+91 6295801248", "+91 8609247597"],
+    "phones": [
+      "+91 6295801248",
+      "+91 8609247597"
+    ],
     "calendlyUrl": "https://calendly.com/markitly-agency/partner-discovery",
     "social": []
   },

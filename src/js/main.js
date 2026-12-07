@@ -1,881 +1,586 @@
-(() => {
+(function () {
   'use strict';
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Privacy-safe analytics (never reads form contents) ---------- */
-  function track(name, props) {
-    try {
-      if (typeof window.plausible === 'function') window.plausible(name, props ? { props } : undefined);
-      if (typeof window.gtag === 'function') window.gtag('event', name, props || {});
-    } catch (_) {
-      /* analytics must never interfere with UX */
-    }
+  /* ---------- Scroll-aware Header ---------- */
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const syncHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
   }
 
-  document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-track]');
-    if (!el) return;
-    const props = { page: document.body.dataset.page };
-    if (el.dataset.service) props.service = el.dataset.service;
-    track(el.dataset.track, props);
-  });
-
-  if (document.body.dataset.page === 'services') {
-    track('service-page-view', { page: 'services' });
-  }
-
-  /* ---------- Sticky header elevation + scroll-driven progress fallback ---------- */
-  const header = document.getElementById('site-header');
-  const progressBar = document.getElementById('scroll-progress');
-  const needsJsScrollTimeline = !window.CSS?.supports?.('animation-timeline', 'scroll()');
-
-  const updateScroll = () => {
-    const y = window.scrollY || 0;
-    if (header) header.classList.toggle('is-scrolled', y > 18);
-    if (progressBar && needsJsScrollTimeline) {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
-      progressBar.style.transform = `scaleX(${pct})`;
-    }
-  };
-  window.addEventListener('scroll', updateScroll, { passive: true });
-  if (needsJsScrollTimeline) window.addEventListener('resize', updateScroll, { passive: true });
-  updateScroll();
-
-  /* ---------- Scroll-Driven Reveal Fallback (only when view() timeline unsupported) ---------- */
-  const supportsViewTimeline = window.CSS?.supports?.('(animation-timeline: view()) and (animation-range: entry)');
-  if (!supportsViewTimeline) {
-    const reveals = document.querySelectorAll('.reveal');
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      reveals.forEach((el) => el.classList.add('is-in'));
-    } else {
-      const io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.add('is-in');
-              io.unobserve(en.target);
-            }
-          }),
-        { rootMargin: '0px 0px 80px 0px', threshold: 0.01 }
-      );
-      reveals.forEach((el) => io.observe(el));
-    }
-  }
-
-  /* ---------- Top-Layer <dialog> Exit Transition & Light-Dismiss Helpers ---------- */
-  let supportsDisplayTransition;
-  function canTransitionDisplay() {
-    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
-    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
-      return false;
-    }
-    const probe = document.createElement('div');
-    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
-    document.body.appendChild(probe);
-    getComputedStyle(probe).display;
-    probe.style.display = 'none';
-    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
-    probe.remove();
-    return supportsDisplayTransition;
-  }
-
-  function supportsTopLayerExit() {
-    return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
-  }
-
-  async function closeTopLayer(dialog) {
-    if (!dialog || !dialog.open) return;
-    if (!supportsTopLayerExit() && !reduceMotion) {
-      dialog.setAttribute('data-closing', '');
-      const animations = dialog.getAnimations({ subtree: true });
-      if (animations.length > 0) {
-        await Promise.race([
-          Promise.allSettled(animations.map((a) => a.finished)),
-          new Promise((r) => setTimeout(r, 450))
-        ]);
+  /* ---------- Hero Interactive Scope Console ---------- */
+  const heroConsole = document.querySelector('[data-hero-console]');
+  if (heroConsole) {
+    const PILLAR_DATA = {
+      build: {
+        tag: 'BUILD',
+        title: 'Web & Software Development',
+        desc: 'Corporate websites, custom web apps, SaaS MVPs, e-commerce storefronts, API integrations and ongoing maintenance.',
+        img: '/assets/work/digital-web.jpg',
+        alt: 'Markitly engineering, creative and business operations workspace',
+        caps: ['Websites', 'Web Apps', 'SaaS MVPs', 'Custom Software', 'APIs'],
+        exploreUrl: '/services/web-software-development',
+        exploreLabel: 'Explore Web & Software',
+        scopeUrl: '/for-businesses?service=website-development#project-form'
+      },
+      grow: {
+        tag: 'GROW',
+        title: 'Creative, Video & Digital Marketing',
+        desc: 'Brand identity, UI/UX design, commercial video editing, motion graphics, technical SEO & GEO and paid acquisition.',
+        img: '/assets/work/creative-video.jpg',
+        alt: 'Markitly creative production and post-production studio setup',
+        caps: ['UI/UX Design', 'Video Reels', 'Brand Identity', 'SEO & GEO', 'Paid Ads'],
+        exploreUrl: '/services/creative-media',
+        exploreLabel: 'Explore Creative & Media',
+        scopeUrl: '/for-businesses?service=video-editing#project-form'
+      },
+      operate: {
+        tag: 'OPERATE',
+        title: 'Business Support, Operations & Data',
+        desc: 'Virtual assistance, back-office administration, SOP documentation, data cleaning, web research and KPI reporting.',
+        img: '/assets/work/operations-ledger.jpg',
+        alt: 'Markitly structured business operations and data workspace',
+        caps: ['Virtual Assist', 'Business Ops', 'SOP Docs', 'Web Research', 'Data Analysis'],
+        exploreUrl: '/services/business-support',
+        exploreLabel: 'Explore Operations & Support',
+        scopeUrl: '/for-businesses?service=business-operations#project-form'
       }
-      if (!dialog.hasAttribute('data-closing')) return;
-      dialog.removeAttribute('data-closing');
-    }
-    dialog.close();
-  }
+    };
 
-  function wireDialogDismiss(dialog) {
-    if (!dialog) return;
-    dialog.addEventListener('cancel', (event) => {
-      if (event.cancelable) {
-        event.preventDefault();
-        closeTopLayer(dialog);
-      }
+    const btns = Array.from(heroConsole.querySelectorAll('[data-hero-pillar]'));
+    const imgEl = document.getElementById('hero-preview-img');
+    const titleEl = document.getElementById('hero-console-title');
+    const tagEl = document.getElementById('hero-console-tag');
+    const descEl = document.getElementById('hero-console-desc');
+    const capsEl = document.getElementById('hero-console-caps');
+    const exploreEl = document.getElementById('hero-console-explore');
+    const scopeEl = document.getElementById('hero-console-scope');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.heroPillar;
+        const data = PILLAR_DATA[key];
+        if (!data) return;
+        btns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        if (imgEl) { imgEl.src = data.img; imgEl.alt = data.alt; }
+        if (titleEl) titleEl.textContent = data.title;
+        if (tagEl) tagEl.textContent = data.tag;
+        if (descEl) descEl.textContent = data.desc;
+        if (capsEl) capsEl.innerHTML = data.caps.map((c) => `<span>${c}</span>`).join('');
+        if (exploreEl) {
+          exploreEl.href = data.exploreUrl;
+          exploreEl.firstChild.textContent = `${data.exploreLabel} `;
+        }
+        if (scopeEl) scopeEl.href = data.scopeUrl;
+      });
     });
-
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      const outside = (e) => {
-        const r = dialog.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      let pressedOutside = false;
-      dialog.addEventListener('pointerdown', (e) => {
-        pressedOutside = outside(e);
-      });
-      dialog.addEventListener('pointerup', (e) => {
-        if (pressedOutside && outside(e)) closeTopLayer(dialog);
-      });
-    }
   }
 
-  /* ---------- Desktop Services Dropdown (Click + Keyboard + Hover) ---------- */
-  document.querySelectorAll('[data-nav-dropdown]').forEach((item) => {
-    const btn = item.querySelector('.nav-drop-btn');
-    const menu = item.querySelector('.nav-dropdown');
-    if (!btn || !menu) return;
+  /* ---------- Interactive 5-Stage Managed Workflow Stepper ---------- */
+  const wfShell = document.querySelector('[data-workflow-stepper]');
+  if (wfShell) {
+    const nodes = Array.from(wfShell.querySelectorAll('[data-wf-step]'));
+    const panels = Array.from(wfShell.querySelectorAll('[data-wf-panel]'));
+    const activateStep = (key, moveFocus) => {
+      nodes.forEach((n) => {
+        const on = n.dataset.wfStep === key;
+        n.setAttribute('aria-selected', on ? 'true' : 'false');
+        n.tabIndex = on ? 0 : -1;
+        if (on && moveFocus) n.focus();
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.wfPanel !== key;
+      });
+    };
+    nodes.forEach((node, idx) => {
+      node.tabIndex = idx === 0 ? 0 : -1;
+      node.addEventListener('click', () => activateStep(node.dataset.wfStep, false));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          activateStep(nodes[(idx + 1) % nodes.length].dataset.wfStep, true);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          activateStep(nodes[(idx - 1 + nodes.length) % nodes.length].dataset.wfStep, true);
+        }
+      });
+    });
+  }
+
+  /* ---------- Header Services Dropdown ---------- */
+  const dropdown = document.querySelector('[data-nav-dropdown]');
+  if (dropdown) {
+    const trigger = dropdown.querySelector('[data-dropdown-link]');
+    let closeTimer = null;
 
     const setOpen = (open) => {
-      item.dataset.open = open ? 'true' : 'false';
-      btn.setAttribute('aria-expanded', String(open));
+      dropdown.classList.toggle('is-open', open);
+      if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
 
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setOpen(item.dataset.open !== 'true');
+    dropdown.addEventListener('mouseenter', () => {
+      if (closeTimer) clearTimeout(closeTimer);
+      setOpen(true);
     });
-
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && (item.dataset.open === 'true' || item.contains(document.activeElement))) {
+    dropdown.addEventListener('mouseleave', () => {
+      closeTimer = setTimeout(() => setOpen(false), 140);
+    });
+    dropdown.addEventListener('focusin', () => {
+      if (closeTimer) clearTimeout(closeTimer);
+      setOpen(true);
+    });
+    dropdown.addEventListener('focusout', (e) => {
+      if (!dropdown.contains(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dropdown.classList.contains('is-open')) {
         setOpen(false);
-        btn.focus();
+        if (trigger) trigger.focus();
       }
-    });
-
-    menu.addEventListener('click', (e) => {
-      if (e.target.closest('a')) setOpen(false);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!item.contains(e.target)) setOpen(false);
-    });
-  });
-
-  /* ---------- Mobile Navigation <dialog> Drawer ---------- */
-  const menuOpenBtn = document.getElementById('menu-open-btn');
-  const menuCloseBtn = document.getElementById('menu-close-btn');
-  const navDialog = document.getElementById('nav-dialog');
-
-  if (menuOpenBtn && navDialog) {
-    wireDialogDismiss(navDialog);
-
-    menuOpenBtn.addEventListener('click', () => {
-      if (!navDialog.open) {
-        navDialog.showModal();
-        menuOpenBtn.setAttribute('aria-expanded', 'true');
-      }
-    });
-
-    if (menuCloseBtn) {
-      menuCloseBtn.addEventListener('click', () => closeTopLayer(navDialog));
-    }
-
-    navDialog.addEventListener('close', () => {
-      menuOpenBtn.setAttribute('aria-expanded', 'false');
-      navDialog.returnValue = '';
-    });
-
-    navDialog.addEventListener('click', (e) => {
-      if (e.target.closest('a')) closeTopLayer(navDialog);
-    });
-
-    window.matchMedia('(min-width: 1121px)').addEventListener('change', (m) => {
-      if (m.matches && navDialog.open) navDialog.close();
     });
   }
 
-  /* ---------- Accessible Tabbed Controllers (Selection Follows Focus + beforematch) ---------- */
-  function setupTabs({ root, tabAttr, panelAttr }) {
-    if (!root) return;
-    const tabs = [...root.querySelectorAll(`[${tabAttr}]`)];
-    const panels = [...root.querySelectorAll(`[${panelAttr}]`)];
-    if (!tabs.length || !panels.length) return;
+  /* ---------- Accessible Mobile Drawer (<dialog>) ---------- */
+  const mobileDialog = document.getElementById('mobile-nav-dialog');
+  const openMenuBtn = document.querySelector('[data-open-menu]');
+  const closeMenuBtn = document.querySelector('[data-close-menu]');
 
-    const hasFocusGroup = Object.hasOwn(HTMLElement.prototype, 'focusGroup');
+  if (mobileDialog && openMenuBtn) {
+    const closeDrawer = () => {
+      if (mobileDialog.open) mobileDialog.close();
+      openMenuBtn.setAttribute('aria-expanded', 'false');
+      openMenuBtn.focus();
+    };
 
-    const activate = (id, scrollTab = true) => {
-      tabs.forEach((tab) => {
-        const selected = tab.getAttribute(tabAttr) === id;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.toggleAttribute('focusgroupstart', selected);
-        if (!hasFocusGroup) {
-          tab.tabIndex = selected ? 0 : -1;
-        }
-        if (selected && scrollTab) {
-          try {
-            tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
-          } catch (_) {
-            /* older scrollIntoView options fallback */
-          }
-        }
+    openMenuBtn.addEventListener('click', () => {
+      mobileDialog.showModal();
+      openMenuBtn.setAttribute('aria-expanded', 'true');
+    });
+    if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeDrawer);
+    mobileDialog.addEventListener('cancel', () => {
+      openMenuBtn.setAttribute('aria-expanded', 'false');
+    });
+    mobileDialog.addEventListener('click', (e) => {
+      if (e.target === mobileDialog) closeDrawer();
+    });
+    mobileDialog.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (mobileDialog.open) mobileDialog.close();
+        openMenuBtn.setAttribute('aria-expanded', 'false');
       });
+    });
+  }
 
-      panels.forEach((panel) => {
-        const active = panel.getAttribute(panelAttr) === id;
-        panel.hidden = !active;
+  /* ---------- Service Category Tabs ---------- */
+  const tabShell = document.querySelector('[data-service-tabs]');
+  if (tabShell) {
+    const tabs = Array.from(tabShell.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(tabShell.querySelectorAll('[role="tabpanel"]'));
+
+    const activate = (id, moveFocus) => {
+      tabs.forEach((t) => {
+        const match = t.dataset.serviceTab === id;
+        t.setAttribute('aria-selected', match ? 'true' : 'false');
+        t.tabIndex = match ? 0 : -1;
+        if (match && moveFocus) t.focus();
+      });
+      panels.forEach((p) => {
+        const match = p.id === `panel-${id}`;
+        p.classList.toggle('is-active', match);
+        p.hidden = !match;
       });
     };
 
-    if (!hasFocusGroup) {
-      tabs.forEach((tab) => {
-        tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
-      });
-    }
-
-    tabs.forEach((tab) => {
-      const id = tab.getAttribute(tabAttr);
-      tab.addEventListener('click', () => activate(id));
-      tab.addEventListener('focus', () => {
-        if (tab.getAttribute('aria-selected') !== 'true') activate(id);
-      });
-
-      if (!hasFocusGroup) {
-        tab.addEventListener('keydown', (e) => {
-          const idx = tabs.indexOf(tab);
-          let nextIdx = -1;
-          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
-          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
-          else if (e.key === 'Home') nextIdx = 0;
-          else if (e.key === 'End') nextIdx = tabs.length - 1;
-          if (nextIdx < 0) return;
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = idx === 0 ? 0 : -1;
+      tab.addEventListener('click', () => activate(tab.dataset.serviceTab, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
           e.preventDefault();
-          tabs[nextIdx].focus();
-        });
-      }
-    });
-
-    root.addEventListener('beforematch', (e) => {
-      const matchedPanel = e.target.closest(`[${panelAttr}]`);
-      if (matchedPanel) {
-        activate(matchedPanel.getAttribute(panelAttr), true);
-      }
-    });
-  }
-
-  setupTabs({
-    root: document.querySelector('[data-hero-showcase]'),
-    tabAttr: 'data-hero-tab',
-    panelAttr: 'data-hero-panel'
-  });
-
-  setupTabs({
-    root: document.querySelector('[data-divisions]'),
-    tabAttr: 'data-div-tab',
-    panelAttr: 'data-div-panel'
-  });
-
-  /* ---------- Concept / Work Showcase Modal <dialog> (With Playable Video Support) ---------- */
-  const dataEl = document.getElementById('concepts-data');
-  const caseDialog = document.getElementById('case-dialog');
-
-  function makeVideoIframe(videoId, title) {
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(videoId)}/preview`;
-    iframe.title = `${title} video player`;
-    iframe.allow = 'autoplay; fullscreen';
-    iframe.allowFullscreen = true;
-    iframe.loading = 'eager';
-    return iframe;
-  }
-
-  if (dataEl && caseDialog) {
-    wireDialogDismiss(caseDialog);
-    const concepts = JSON.parse(dataEl.textContent || '[]');
-    const byId = Object.fromEntries(concepts.map((c) => [c.id, c]));
-    const dialogImg = document.getElementById('dialog-img');
-    const dialogVideoSlot = document.getElementById('dialog-video-slot');
-    const dialogPlayBtn = document.getElementById('dialog-play-btn');
-    let activeCase = null;
-
-    const resetDialogVideo = () => {
-      if (dialogVideoSlot) {
-        dialogVideoSlot.replaceChildren();
-        dialogVideoSlot.hidden = true;
-      }
-      if (dialogImg) dialogImg.hidden = false;
-    };
-
-    if (dialogPlayBtn && dialogVideoSlot) {
-      dialogPlayBtn.addEventListener('click', () => {
-        if (!activeCase?.videoId) return;
-        dialogVideoSlot.replaceChildren(makeVideoIframe(activeCase.videoId, activeCase.title));
-        dialogVideoSlot.hidden = false;
-        dialogPlayBtn.hidden = true;
-        if (dialogImg) dialogImg.hidden = true;
-        track('showcase-video-play', { service: activeCase.serviceId });
+          const next = tabs[(idx + 1) % tabs.length];
+          activate(next.dataset.serviceTab, true);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          activate(prev.dataset.serviceTab, true);
+        }
       });
-    }
-
-    const openCase = (id) => {
-      const c = byId[id];
-      if (!c) return;
-      activeCase = c;
-      resetDialogVideo();
-
-      document.getElementById('dialog-kicker').textContent = `Specialist Showcase · ${c.serviceName}`;
-      dialogImg.src = c.image;
-      dialogImg.alt = c.imageAlt;
-      if (dialogPlayBtn) dialogPlayBtn.hidden = !c.videoId;
-
-      document.getElementById('dialog-title').textContent = c.title;
-      document.getElementById('dialog-summary').textContent = c.shortSummary;
-      document.getElementById('dialog-problem').textContent = c.problem;
-
-      const delList = document.getElementById('dialog-deliverables');
-      delList.replaceChildren(
-        ...c.deliverables.map((d) => {
-          const li = document.createElement('li');
-          li.textContent = d;
-          return li;
-        })
-      );
-
-      const toolList = document.getElementById('dialog-tools');
-      toolList.replaceChildren(
-        ...c.tools.map((t) => {
-          const li = document.createElement('li');
-          li.textContent = t;
-          return li;
-        })
-      );
-
-      document.getElementById('dialog-cta').href = `/for-businesses?service=${c.serviceId}#project-form`;
-      document.getElementById('dialog-service-link').href = `/services#${c.serviceId}`;
-
-      if (!caseDialog.open) caseDialog.showModal();
-      track('concept-study-open', { service: c.serviceId });
-    };
-
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-open-case]');
-      if (btn) openCase(btn.dataset.openCase);
-    });
-
-    caseDialog.querySelector('form[method="dialog"]')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      closeTopLayer(caseDialog);
-    });
-
-    caseDialog.addEventListener('close', () => {
-      resetDialogVideo();
-      activeCase = null;
-      caseDialog.returnValue = '';
     });
   }
 
-  /* ---------- Featured Widescreen Film Screening Theater ---------- */
-  const reelDataEl = document.getElementById('showreel-data');
-  const reelTheater = document.querySelector('[data-reel-theater]');
-  if (reelDataEl && reelTheater) {
-    const films = JSON.parse(reelDataEl.textContent || '[]');
-    const byId = Object.fromEntries(films.map((f) => [f.id, f]));
-    const poster = document.getElementById('reel-poster');
-    const playBtn = document.getElementById('reel-play-btn');
-    const slot = document.getElementById('reel-embed-slot');
+  /* ---------- Featured Production Showreel Theater ---------- */
+  const showreelEl = document.querySelector('[data-reel-theater]');
+  const showreelDataEl = document.getElementById('showreel-data');
+  if (showreelEl && showreelDataEl) {
+    const films = JSON.parse(showreelDataEl.textContent || '[]');
     const titleEl = document.getElementById('reel-active-title');
     const toolsEl = document.getElementById('reel-active-tools');
     const summaryEl = document.getElementById('reel-active-summary');
-    const chapterBtns = [...reelTheater.querySelectorAll('[data-reel-select]')];
-    let currentFilm = films[0];
+    const catEl = document.getElementById('reel-active-cat');
+    const frameEl = document.getElementById('reel-player-frame');
+    const chapters = Array.from(showreelEl.querySelectorAll('[data-reel-select]'));
+    let activeFilm = films[0];
 
-    const startPlayback = (film) => {
-      if (!film?.videoId || !slot) return;
-      slot.replaceChildren(makeVideoIframe(film.videoId, film.title));
-      slot.hidden = false;
-      if (poster) poster.hidden = true;
-      if (playBtn) playBtn.hidden = true;
-      track('featured-film-play', { service: 'video-editing' });
+    const renderPoster = (film) => {
+      frameEl.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = film.poster;
+      img.alt = film.alt;
+      img.width = 1280;
+      img.height = 720;
+      const scrim = document.createElement('div');
+      scrim.className = 'reel-poster-scrim';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'reel-play-btn';
+      btn.setAttribute('aria-label', `Play ${film.title} video`);
+      btn.innerHTML = `<span class="reel-play-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.7a1 1 0 0 1 1.5-.86l8.5 5.3a1 1 0 0 1 0 1.72l-8.5 5.3A1 1 0 0 1 6.5 15.3V4.7Z"/></svg></span><span>Watch Production</span>`;
+      btn.addEventListener('click', () => playFilm(film));
+      frameEl.append(img, scrim, btn);
     };
 
-    const selectFilm = (id, autoPlay = false) => {
-      const film = byId[id];
-      if (!film) return;
-      currentFilm = film;
-      chapterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reelSelect === id)));
-      if (titleEl) titleEl.textContent = film.title;
-      if (toolsEl) toolsEl.textContent = film.tools;
-      if (summaryEl) summaryEl.textContent = film.summary;
-      if (poster) {
-        poster.src = film.poster;
-        poster.alt = film.alt;
-      }
-      if (autoPlay) {
-        startPlayback(film);
-      } else if (slot) {
-        slot.replaceChildren();
-        slot.hidden = true;
-        if (poster) poster.hidden = false;
-        if (playBtn) playBtn.hidden = false;
-      }
+    const playFilm = (film) => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(film.videoId)}/preview`;
+      iframe.title = `${film.title} video player`;
+      iframe.allow = 'autoplay; fullscreen';
+      iframe.allowFullscreen = true;
+      frameEl.innerHTML = '';
+      frameEl.appendChild(iframe);
     };
 
-    playBtn?.addEventListener('click', () => startPlayback(currentFilm));
-    chapterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => selectFilm(btn.dataset.reelSelect, true));
-    });
-  }
+    const initialPlay = document.getElementById('reel-play-trigger');
+    if (initialPlay && activeFilm) {
+      initialPlay.addEventListener('click', () => playFilm(activeFilm));
+    }
 
-  /* ---------- Homepage Freelancer Work Gallery Filter ---------- */
-  const workGallery = document.querySelector('[data-work-gallery]');
-  if (workGallery) {
-    const workBtns = [...workGallery.querySelectorAll('[data-work-filter]')];
-    const workCards = [...workGallery.querySelectorAll('[data-work-category]')];
-    workBtns.forEach((btn) => {
+    chapters.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cat = btn.dataset.workFilter;
-        workBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        workCards.forEach((card) => {
-          card.hidden = cat !== 'all' && card.dataset.workCategory !== cat;
+        const next = films.find((f) => f.id === btn.dataset.reelSelect);
+        if (!next) return;
+        activeFilm = next;
+        chapters.forEach((c) => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
+        if (titleEl) titleEl.textContent = next.title;
+        if (toolsEl) toolsEl.textContent = next.tools;
+        if (summaryEl) summaryEl.textContent = next.summary;
+        if (catEl) catEl.textContent = next.category;
+        renderPoster(next);
+      });
+    });
+  }
+
+  /* ---------- Portfolio Filter & Case Detail Modal ---------- */
+  const filterButtons = Array.from(document.querySelectorAll('[data-work-filter]'));
+  const caseCards = Array.from(document.querySelectorAll('[data-case-id]'));
+  if (filterButtons.length && caseCards.length) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.workFilter;
+        filterButtons.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        caseCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.workCategory === filter;
+          card.classList.toggle('is-hidden', !match);
         });
       });
     });
   }
 
-  /* ---------- Services Directory Live Filter, Search & Scroll-Spy ---------- */
-  const filterBar = document.querySelector('[data-service-filter]');
-  if (filterBar) {
-    const tabs = [...filterBar.querySelectorAll('[data-filter-div]')];
-    const search = document.getElementById('svc-search');
-    const sections = [...document.querySelectorAll('[data-division-section]')];
-    const items = [...document.querySelectorAll('[data-svc-division]')];
-    const empty = document.getElementById('svc-empty');
-    const resetBtn = document.getElementById('svc-reset');
-    let activeDiv = 'all';
+  const caseModal = document.getElementById('case-detail-modal');
+  const conceptsDataEl = document.getElementById('concepts-data');
+  if (caseModal && conceptsDataEl) {
+    const items = JSON.parse(conceptsDataEl.textContent || '[]');
+    const mediaBox = document.getElementById('modal-case-media');
+    const badgeEl = document.getElementById('modal-case-badge');
+    const titleEl = document.getElementById('modal-case-title');
+    const summaryEl = document.getElementById('modal-case-summary');
+    const problemEl = document.getElementById('modal-case-problem');
+    const delivEl = document.getElementById('modal-case-deliverables');
+    const toolsEl = document.getElementById('modal-case-tools');
+    const enqEl = document.getElementById('modal-case-enquire');
+    let lastTrigger = null;
 
-    const applyFilter = () => {
-      const q = (search?.value || '').trim().toLowerCase();
-      let visibleCount = 0;
-      items.forEach((el) => {
-        const divOk = activeDiv === 'all' || el.dataset.svcDivision === activeDiv;
-        const textOk = !q || (el.dataset.svcSearch || '').includes(q);
-        const show = divOk && textOk;
-        el.hidden = !show;
-        if (show) visibleCount += 1;
-      });
-      sections.forEach((sec) => {
-        const hasVisible = [...sec.querySelectorAll('[data-svc-division]')].some((x) => !x.hidden);
-        sec.hidden = !hasVisible;
-      });
-      if (empty) empty.hidden = visibleCount > 0;
+    const closeCaseModal = () => {
+      if (caseModal.open) caseModal.close();
+      if (mediaBox) mediaBox.innerHTML = '';
+      if (lastTrigger) lastTrigger.focus();
     };
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        activeDiv = tab.dataset.filterDiv;
-        tabs.forEach((t) => {
-          t.setAttribute('aria-pressed', String(t === tab));
-        });
-        applyFilter();
+    document.querySelectorAll('[data-open-case]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = items.find((x) => x.id === btn.dataset.openCase);
+        if (!item) return;
+        lastTrigger = btn;
+        if (badgeEl) badgeEl.textContent = `${item.divisionName} · ${item.serviceName}`;
+        if (titleEl) titleEl.textContent = item.title;
+        if (summaryEl) summaryEl.textContent = item.shortSummary;
+        if (problemEl) problemEl.textContent = item.problem;
+        if (delivEl) {
+          delivEl.innerHTML = item.deliverables.map((d) => `<li>${d.replace(/</g, '&lt;')}</li>`).join('');
+        }
+        if (toolsEl) {
+          toolsEl.innerHTML = item.tools.map((t) => `<span>${t.replace(/</g, '&lt;')}</span>`).join('');
+        }
+        if (enqEl) enqEl.href = `/for-businesses?service=${encodeURIComponent(item.serviceId)}#project-form`;
+
+        if (mediaBox) {
+          mediaBox.innerHTML = '';
+          mediaBox.classList.toggle('is-landscape', item.id === 'turtle-campaign-bts');
+          if (item.videoId) {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(item.videoId)}/preview`;
+            iframe.title = `${item.title} preview`;
+            iframe.allow = 'autoplay; fullscreen';
+            iframe.allowFullscreen = true;
+            mediaBox.appendChild(iframe);
+          } else {
+            const img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.imageAlt;
+            mediaBox.appendChild(img);
+          }
+        }
+        caseModal.showModal();
       });
     });
 
-    if (search) search.addEventListener('input', applyFilter);
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        activeDiv = 'all';
-        if (search) search.value = '';
-        tabs.forEach((t) => {
-          t.setAttribute('aria-pressed', String(t.dataset.filterDiv === 'all'));
-        });
-        applyFilter();
-      });
-    }
-
-    const spyLinks = [...document.querySelectorAll('[data-spy-link]')];
-    if (spyLinks.length && 'IntersectionObserver' in window) {
-      const spy = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((en) => {
-            if (!en.isIntersecting) return;
-            const id = en.target.dataset.divisionSection;
-            spyLinks.forEach((a) => a.classList.toggle('is-current', a.dataset.spyLink === id));
-          });
-        },
-        { rootMargin: '-25% 0px -60% 0px' }
-      );
-      sections.forEach((s) => spy.observe(s));
-    }
+    caseModal.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeCaseModal));
+    caseModal.addEventListener('cancel', () => {
+      if (mediaBox) mediaBox.innerHTML = '';
+    });
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) closeCaseModal();
+    });
   }
 
-  /* ---------- Interactive Capability Cells & Quick Service Chips ---------- */
-  const serviceSelect = document.querySelector('select[name="service"]');
-  const serviceChips = [...document.querySelectorAll('[data-chip-service]')];
-  const syncServiceChips = () => {
-    if (!serviceSelect) return;
-    serviceChips.forEach((c) => {
-      const active = c.dataset.chipService === serviceSelect.value;
-      c.classList.toggle('is-selected', active);
-      c.setAttribute('aria-pressed', String(active));
-    });
-  };
-
+  /* ---------- Pre-select Service from Query Param & Quick Chips ---------- */
+  const serviceSelect = document.querySelector('[data-service-select]');
   if (serviceSelect) {
-    serviceSelect.addEventListener('change', syncServiceChips);
-    serviceChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        serviceSelect.value = chip.dataset.chipService;
-        serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
-        serviceSelect.dispatchEvent(new Event('input', { bubbles: true }));
-      });
-    });
-    document.querySelectorAll('[data-pick-service]').forEach((link) => {
-      link.addEventListener('click', () => {
-        serviceSelect.value = link.dataset.pickService;
-        serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
-        serviceSelect.dispatchEvent(new Event('input', { bubbles: true }));
-      });
-    });
-  }
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('service');
+    if (requested && Array.from(serviceSelect.options).some((o) => o.value === requested)) {
+      serviceSelect.value = requested;
+    }
 
-  const skillSelect = document.querySelector('select[name="skill"]');
-  if (skillSelect) {
-    document.querySelectorAll('[data-pick-skill]').forEach((link) => {
-      link.addEventListener('click', () => {
-        skillSelect.value = link.dataset.pickSkill;
-        skillSelect.dispatchEvent(new Event('change', { bubbles: true }));
-        skillSelect.dispatchEvent(new Event('input', { bubbles: true }));
-      });
-    });
-  }
-
-  /* ---------- Passive Character Meters ---------- */
-  document.querySelectorAll('[data-meter-for]').forEach((meter) => {
-    const field = document.getElementById(meter.dataset.meterFor);
-    if (!field) return;
-    const min = parseInt(field.getAttribute('minlength') || '0', 10);
-    const update = () => {
-      const len = field.value.trim().length;
-      if (!len) {
-        meter.textContent = `Min ${min} chars`;
-        meter.classList.remove('is-ready');
-      } else if (len < min) {
-        meter.textContent = `${len} / ${min} min`;
-        meter.classList.remove('is-ready');
-      } else {
-        meter.textContent = `${len} chars · Ready`;
-        meter.classList.add('is-ready');
-      }
+    const chips = Array.from(document.querySelectorAll('[data-pick-service]'));
+    const syncChips = () => {
+      chips.forEach((c) => c.classList.toggle('is-active', c.dataset.pickService === serviceSelect.value));
     };
-    field.addEventListener('input', update);
-  });
-
-  /* ---------- Accessible Forms (Blur Validation + Live Announcer + /api/enquiry) ---------- */
-  const MESSAGES = {
-    required: 'This field is required.',
-    servicesNeeded: 'Select at least one service category to outsource.',
-    email: 'Enter a valid email address, for example name@company.com.',
-    phone: 'Enter a valid phone number with 7 to 15 digits.',
-    url: 'Enter a valid website link, for example https://yourcompany.com.',
-    min: (n) => `Please write at least ${n} characters.`
-  };
-
-  const errorAnnouncer = document.createElement('div');
-  errorAnnouncer.setAttribute('aria-live', 'polite');
-  errorAnnouncer.className = 'visually-hidden';
-  document.body.append(errorAnnouncer);
-  let announceTimer;
-
-  function announceFormError(labelText, message) {
-    if (!message) return;
-    clearTimeout(announceTimer);
-    errorAnnouncer.textContent = '';
-    announceTimer = setTimeout(() => {
-      errorAnnouncer.textContent = labelText ? `${labelText}: ${message}` : message;
-    }, 350);
+    syncChips();
+    serviceSelect.addEventListener('change', syncChips);
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        serviceSelect.value = chip.dataset.pickService;
+        serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        serviceSelect.focus();
+      });
+    });
   }
 
-  function validateField(input) {
-    const value = input.value.trim();
-    if (input.required && !value) return MESSAGES.required;
-    if (!value) return '';
-    if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return MESSAGES.email;
-    if (input.type === 'tel') {
-      const digits = value.replace(/\D/g, '');
-      if (digits.length < 7 || digits.length > 15 || /[^\d\s+()\-.]/.test(value)) return MESSAGES.phone;
+  /* ---------- Optional Cloudflare Turnstile ---------- */
+  const turnstileSlots = Array.from(document.querySelectorAll('[data-turnstile-slot]'));
+  const siteKey = turnstileSlots.map((el) => el.dataset.sitekey).find(Boolean);
+  if (siteKey) {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.onload = () => {
+      if (!window.turnstile) return;
+      turnstileSlots.forEach((slot) => {
+        window.turnstile.render(slot, { sitekey: siteKey });
+      });
+    };
+    document.head.appendChild(s);
+  }
+
+  /* ---------- Accessible Form Validation & /api/enquiry Submission ---------- */
+  function validateControl(ctrl) {
+    const tag = ctrl.tagName;
+    const val = String(ctrl.value || '').trim();
+    if (ctrl.required && !val) return 'This field is required.';
+    if (val && ctrl.minLength > 0 && val.length < ctrl.minLength) {
+      return `Please enter at least ${ctrl.minLength} characters.`;
     }
-    if (input.type === 'url') {
+    if (val && ctrl.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+      return 'Enter a valid email address.';
+    }
+    if (val && ctrl.type === 'tel') {
+      const digits = val.replace(/\D/g, '');
+      if (digits.length < 7 || digits.length > 15) return 'Enter a valid phone number (7–15 digits).';
+    }
+    if (val && ctrl.type === 'url') {
       try {
-        const u = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
-        if (!u.hostname.includes('.')) return MESSAGES.url;
+        const u = new URL(val);
+        if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) throw new Error();
       } catch (_) {
-        return MESSAGES.url;
+        return 'Enter a valid URL starting with http:// or https://.';
       }
     }
-    const min = parseInt(input.getAttribute('minlength') || '0', 10);
-    if (min && value.length < min) return MESSAGES.min(min);
+    if (tag === 'SELECT' && ctrl.required && !val) return 'Please select an option.';
     return '';
   }
 
-  function setError(input, message, announce = false) {
-    const field = input.closest('.field');
-    const err = field && field.querySelector('.error');
-    if (!field || !err) return;
-    field.classList.toggle('has-error', Boolean(message));
-    err.textContent = message;
-    const errId = input.dataset.error || err.id;
-    const existingIds = (input.getAttribute('aria-describedby') || '')
-      .split(/\s+/)
-      .filter((id) => id && id !== errId);
+  document.querySelectorAll('[data-enquiry-form]').forEach((form) => {
+    const kind = form.dataset.enquiryForm;
+    const startedInput = form.querySelector('input[name="startedAt"]');
+    const liveEl = form.querySelector('[data-form-live]');
+    const statusEl = form.querySelector('[data-form-status]');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (startedInput) startedInput.value = String(Date.now());
 
-    if (message) {
-      input.setAttribute('aria-invalid', 'true');
-      if (errId) {
-        existingIds.push(errId);
-        input.setAttribute('aria-describedby', existingIds.join(' '));
-      }
-      if (announce) {
-        const label = input.labels?.[0]?.textContent?.replace('*', '').trim() || '';
-        announceFormError(label, message);
-      }
-    } else {
-      input.setAttribute('aria-invalid', 'false');
-      if (existingIds.length) input.setAttribute('aria-describedby', existingIds.join(' '));
-      else input.removeAttribute('aria-describedby');
-    }
-  }
+    const controls = Array.from(form.querySelectorAll('input:not(.hp-field):not([type="hidden"]):not([type="checkbox"]), select, textarea'));
+    const fieldsets = Array.from(form.querySelectorAll('fieldset[data-checkbox-group]'));
 
-  function setCheckboxGroupError(groupEl, message, announce = false) {
-    const err = groupEl.querySelector('.error');
-    if (!err) return;
-    groupEl.classList.toggle('has-error', Boolean(message));
-    err.textContent = message;
-    const boxes = [...groupEl.querySelectorAll('input[type="checkbox"]')];
-    const errId = groupEl.dataset.error || err.id;
-    boxes.forEach((box) => {
-      box.setAttribute('aria-invalid', message ? 'true' : 'false');
-      if (message && errId) box.setAttribute('aria-describedby', errId);
-      else box.removeAttribute('aria-describedby');
-    });
-    if (message && announce) {
-      const legend = groupEl.querySelector('legend')?.textContent?.replace('*', '').trim() || '';
-      announceFormError(legend, message);
-    }
-  }
-
-  function validateCheckboxGroup(groupEl) {
-    const checked = groupEl.querySelectorAll('input[type="checkbox"]:checked').length;
-    return checked > 0 ? '' : MESSAGES.servicesNeeded;
-  }
-
-  function loadTurnstile(siteKey, slot) {
-    return new Promise((resolve) => {
-      const state = { token: '' };
-      const render = () => {
-        window.turnstile.render(slot, {
-          sitekey: siteKey,
-          callback: (t) => { state.token = t; },
-          'expired-callback': () => { state.token = ''; },
-          'error-callback': () => { state.token = ''; }
-        });
-        resolve(state);
-      };
-      if (window.turnstile) return render();
-      const s = document.createElement('script');
-      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      s.async = true;
-      s.onload = render;
-      s.onerror = () => resolve(state);
-      document.head.appendChild(s);
-    });
-  }
-
-  document.querySelectorAll('form[data-form]').forEach((form) => {
-    const kind = form.dataset.form;
-    const status = form.querySelector('.form-status');
-    const submit = form.querySelector('button[type="submit"]');
-    const btnText = submit?.querySelector('.btn-text');
-    const startedAt = form.querySelector('[name="startedAt"]');
-    const slot = form.querySelector('.turnstile-slot');
-    const siteKey = document.body.dataset.turnstile;
-    let turnstile = null;
-    let started = false;
-
-    const preset = new URLSearchParams(window.location.search).get('service');
-    const svc = form.querySelector('select[name="service"]');
-    if (preset && svc && [...svc.options].some((o) => o.value === preset)) {
-      svc.value = preset;
-      syncServiceChips();
-    }
-
-    const markStarted = () => {
-      if (started) return;
-      started = true;
-      startedAt.value = String(Date.now());
-      if (siteKey && slot) {
-        loadTurnstile(siteKey, slot).then((s) => { turnstile = s; });
+    const setFieldError = (ctrl, msg, announce) => {
+      const errId = ctrl.dataset.error;
+      const errEl = errId ? document.getElementById(errId) : null;
+      if (msg) {
+        ctrl.setAttribute('aria-invalid', 'true');
+        if (errId) ctrl.setAttribute('aria-describedby', errId);
+        if (errEl) errEl.textContent = msg;
+        if (announce && liveEl) liveEl.textContent = msg;
+      } else {
+        ctrl.setAttribute('aria-invalid', 'false');
+        ctrl.removeAttribute('aria-describedby');
+        if (errEl) errEl.textContent = '';
       }
     };
-    form.addEventListener('focusin', markStarted, { once: true });
-    form.addEventListener('input', markStarted, { once: true });
 
-    form.querySelectorAll('input, select, textarea').forEach((el) => {
-      if (el.type === 'hidden' || el.closest('.hp')) return;
-      el.setAttribute('aria-invalid', 'false');
-      if (el.type === 'checkbox') return;
-      el.addEventListener('blur', () => {
-        if (el.value || el.closest('.field')?.classList.contains('has-error')) {
-          setError(el, validateField(el), true);
+    const validateFieldset = (fs, announce) => {
+      const name = fs.dataset.checkboxGroup;
+      const errId = fs.dataset.error;
+      const errEl = errId ? document.getElementById(errId) : null;
+      const checked = fs.querySelectorAll(`input[name="${name}"]:checked`);
+      const msg = checked.length === 0 ? 'Select at least one service category.' : '';
+      if (errEl) errEl.textContent = msg;
+      fs.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg) {
+        if (errId) fs.setAttribute('aria-describedby', errId);
+        if (announce && liveEl) liveEl.textContent = msg;
+      } else {
+        fs.removeAttribute('aria-describedby');
+      }
+      return !msg;
+    };
+
+    controls.forEach((ctrl) => {
+      ctrl.addEventListener('blur', () => {
+        const msg = validateControl(ctrl);
+        setFieldError(ctrl, msg, Boolean(msg));
+      });
+      ctrl.addEventListener('input', () => {
+        if (ctrl.getAttribute('aria-invalid') === 'true') {
+          setFieldError(ctrl, validateControl(ctrl), false);
         }
       });
-      el.addEventListener('input', () => {
-        if (el.closest('.field')?.classList.contains('has-error')) {
-          setError(el, validateField(el), false);
-        }
-      });
-      el.addEventListener('change', () => {
-        if (el.closest('.field')?.classList.contains('has-error')) {
-          setError(el, validateField(el), false);
+      ctrl.addEventListener('change', () => {
+        if (ctrl.getAttribute('aria-invalid') === 'true') {
+          setFieldError(ctrl, validateControl(ctrl), false);
         }
       });
     });
 
-    const checkboxGroups = [...form.querySelectorAll('[data-checkbox-group]')];
-    checkboxGroups.forEach((group) => {
-      group.addEventListener('change', () => {
-        if (group.classList.contains('has-error')) {
-          setCheckboxGroupError(group, validateCheckboxGroup(group), false);
-        }
-      });
+    fieldsets.forEach((fs) => {
+      fs.addEventListener('change', () => validateFieldset(fs, false));
     });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      status.textContent = '';
-      status.classList.remove('is-error');
+      if (statusEl) {
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+      }
 
       let firstInvalid = null;
-      form.querySelectorAll('input, select, textarea').forEach((el) => {
-        if (el.type === 'hidden' || el.type === 'checkbox' || el.closest('.hp')) return;
-        const msg = validateField(el);
-        setError(el, msg, false);
-        if (msg && !firstInvalid) firstInvalid = el;
+      controls.forEach((ctrl) => {
+        const msg = validateControl(ctrl);
+        setFieldError(ctrl, msg, false);
+        if (msg && !firstInvalid) firstInvalid = ctrl;
       });
-
-      checkboxGroups.forEach((group) => {
-        const msg = validateCheckboxGroup(group);
-        setCheckboxGroupError(group, msg, false);
-        if (msg && !firstInvalid) {
-          firstInvalid = group.querySelector('input[type="checkbox"]');
+      fieldsets.forEach((fs) => {
+        const ok = validateFieldset(fs, false);
+        if (!ok && !firstInvalid) {
+          firstInvalid = fs.querySelector('input[type="checkbox"]');
         }
       });
 
       if (firstInvalid) {
+        if (statusEl) {
+          statusEl.className = 'form-status is-error';
+          statusEl.textContent = 'Please correct the highlighted fields below.';
+        }
         firstInvalid.focus();
-        status.textContent = 'Please correct the highlighted fields above.';
-        status.classList.add('is-error');
         return;
       }
 
-      if (siteKey && (!turnstile || !turnstile.token)) {
-        status.textContent = 'Please complete the spam check before submitting.';
-        status.classList.add('is-error');
-        return;
-      }
-
-      // Silent honeypot spam guard
-      const honeypot = form.querySelector('[name="website"]');
-      if (honeypot && honeypot.value.trim()) {
-        form.reset();
-        form.classList.add('is-done');
-        return;
-      }
-
+      const payload = { type: kind };
       const fd = new FormData(form);
-      const payload = Object.fromEntries(fd.entries());
-      checkboxGroups.forEach((group) => {
-        const name = group.dataset.checkboxGroup;
-        if (name) payload[name] = fd.getAll(name).join(', ');
-      });
-      payload.type = kind;
-      if (turnstile && turnstile.token) payload.turnstileToken = turnstile.token;
-
-      // Normalize optional URL schemes before sending
-      for (const urlKey of ['portfolioUrl', 'agencyWebsite']) {
-        const rawUrl = String(payload[urlKey] || '').trim();
-        if (rawUrl && !/^https?:\/\//i.test(rawUrl)) {
-          payload[urlKey] = `https://${rawUrl}`;
+      for (const [k, v] of fd.entries()) {
+        if (k === 'servicesNeeded') {
+          payload[k] = payload[k] ? `${payload[k]}, ${v}` : String(v);
+        } else if (k === 'cf-turnstile-response') {
+          payload.turnstileToken = String(v);
+        } else {
+          payload[k] = String(v);
         }
       }
 
-      const originalText = btnText ? btnText.textContent : submit.textContent;
-      submit.disabled = true;
-      submit.setAttribute('aria-busy', 'true');
-      if (btnText) btnText.textContent = 'Sending...';
-      else submit.textContent = 'Sending...';
+      const origText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
 
       try {
-        const signal = typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(15000) : undefined;
-        const res = await fetch(form.getAttribute('action') || '/api/enquiry', {
+        const res = await fetch('/api/enquiry', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload),
-          signal
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
         });
-        const out = await res.json().catch(() => ({}));
-        if (!res.ok || out.ok === false) {
-          if (out.fields) {
-            for (const [k, errText] of Object.entries(out.fields)) {
-              const group = form.querySelector(`[data-checkbox-group="${k}"]`);
-              if (group) {
-                setCheckboxGroupError(group, errText, false);
-              } else {
-                const el = form.querySelector(`[name="${k}"]`);
-                if (el) setError(el, errText, false);
-              }
-            }
-          }
-          throw new Error(out.error || 'Something went wrong while sending. Please try again.');
-        }
-        if (out.clientRelay === 'web3forms' && out.web3Payload) {
-          const w3 = await fetch('https://api.web3forms.com/submit', {
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok && data.clientRelay === 'web3forms' && data.web3Payload) {
+          const relayRes = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(out.web3Payload),
-            signal
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(data.web3Payload)
           });
-          const w3Out = await w3.json().catch(() => ({}));
-          if (!w3.ok || w3Out.success === false) {
-            throw new Error(w3Out.message || 'We could not send your details right now. Please email sales@markitly.co.in.');
+          const relayJson = await relayRes.json().catch(() => ({}));
+          if (!relayRes.ok || relayJson.success === false) {
+            throw new Error(relayJson.message || 'Relay delivery failed.');
           }
+        } else if (!res.ok || !data.ok) {
+          if (data.fields) {
+            Object.entries(data.fields).forEach(([fieldName, msg]) => {
+              const target = form.querySelector(`[name="${fieldName}"]`);
+              if (target) setFieldError(target, msg, false);
+            });
+          }
+          throw new Error(data.error || 'We could not send your submission right now.');
         }
-        status.textContent = '';
+
+        if (statusEl) {
+          statusEl.className = 'form-status is-success';
+          statusEl.textContent = 'Thank you. Your details have been received and our team will respond shortly.';
+        }
         form.reset();
-        form.querySelectorAll('input, select, textarea').forEach((el) => {
-          if (el.type !== 'hidden' && !el.closest('.hp')) el.setAttribute('aria-invalid', 'false');
-        });
-        syncServiceChips();
-        form.classList.add('is-done');
-        const ok = form.querySelector('.success');
-        if (ok) ok.focus();
-        track(`${kind}-form-submit`, { page: document.body.dataset.page });
+        if (startedInput) startedInput.value = String(Date.now());
+        controls.forEach((c) => setFieldError(c, '', false));
       } catch (err) {
-        const offline = !navigator.onLine;
-        const timedOut = err instanceof DOMException && err.name === 'TimeoutError';
-        status.textContent = offline
-          ? 'You appear to be offline. Check your connection and try again.'
-          : timedOut
-            ? 'The request timed out. Please try again in a moment.'
-            : err.message || 'Something went wrong while sending. Please try again.';
-        status.classList.add('is-error');
+        if (statusEl) {
+          statusEl.className = 'form-status is-error';
+          statusEl.textContent = err.message || 'Submission failed. Please email sales@markitly.co.in.';
+        }
       } finally {
-        submit.disabled = false;
-        submit.removeAttribute('aria-busy');
-        if (btnText) btnText.textContent = originalText;
-        else submit.textContent = originalText;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origText;
+        }
       }
     });
   });

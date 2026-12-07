@@ -1,54 +1,59 @@
 <footer class="site-footer">
-  <div class="footer-ribbon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="Markitly home">
+          <img src="/assets/logo-light.png" alt="Markitly" width="160" height="53" loading="lazy">
+        </a>
+        <p class="footer-tagline"><strong>Markitly &ndash; Your On-Demand Business Workforce.</strong></p>
+        <p class="footer-desc">A managed B2B outsourcing and on-demand professional workforce company helping businesses build digital products, grow their presence and manage operations through vetted specialists primarily from India.</p>
+        <div class="footer-cta-row">
+          <a class="btn btn-primary btn-sm" href="/for-businesses">Outsource a Project</a>
+          <a class="btn btn-ghost-light btn-sm" href="{{calendly_url}}" target="_blank" rel="noopener noreferrer">Request a Consultation</a>
+        </div>
+      </div>
 
-  <div class="wrap footer-statement">
-    <div class="footer-statement-copy">
-      <span class="mono footer-eyebrow">Managed B2B Outsourcing &amp; On-Demand Workforce &middot; India</span>
-      <p class="footer-headline">Markitly &ndash; Your On-Demand <em>Business Workforce.</em></p>
-    </div>
-    <div class="footer-statement-actions">
-      <a class="btn btn--paper btn--lg" href="/#enquire" data-track="cta-outsource-footer">Outsource a Project {{arrow}}</a>
-      <a class="btn btn--outline-dark btn--lg" href="/#agency-partnerships" data-track="cta-partner-footer">Become a Business Partner</a>
-    </div>
-  </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Services</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="/services">All Services Overview</a></li>
+          <li><a href="/services/web-software-development">Web &amp; Software Development</a></li>
+          <li><a href="/services/creative-media">Creative &amp; Media Solutions</a></li>
+          <li><a href="/services/digital-marketing">Digital Marketing Solutions</a></li>
+          <li><a href="/services/business-support">Business &amp; Admin Support</a></li>
+          <li><a href="/services/data-research">Data &amp; Research Solutions</a></li>
+        </ul>
+      </div>
 
-  <div class="footer-top">
-    <div class="footer-brand">
-      <a href="/" aria-label="Markitly home" class="footer-logo-link">
-        <img src="/assets/logo-light.png" alt="Markitly" width="680" height="244" loading="lazy">
-      </a>
-      <p>Markitly helps businesses build digital products, grow their presence, and manage professional work through a flexible, managed network of skilled professionals primarily from India.</p>
-    </div>
-
-    <nav class="footer-col" aria-label="Footer pages">
-      <h2 class="mono">Navigation</h2>
-      <ul>
-          {{nav_items}}
-          <li><a href="/for-businesses">Outsource a Project</a></li>
+      <div class="footer-col">
+        <h2 class="footer-heading">Company &amp; Talent</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="/industries">Industries Supported</a></li>
+          <li><a href="/agency-partnerships">Agency Partnerships</a></li>
+          <li><a href="/for-businesses">Discuss Your Requirements</a></li>
+          <li><a href="/about">About Markitly</a></li>
           <li><a href="/for-freelancers">Join Specialist Network</a></li>
           <li><a href="/privacy">Privacy Policy</a></li>
-      </ul>
-    </nav>
+        </ul>
+      </div>
 
-    <nav class="footer-col" aria-label="Service categories">
-      <h2 class="mono">Services</h2>
-      <ul>
-        <li><a href="/services#web-software">Web &amp; Software Development</a></li>
-        <li><a href="/services#creative-media">Creative &amp; Media Solutions</a></li>
-        <li><a href="/services#digital-marketing">Digital Marketing Solutions</a></li>
-        <li><a href="/services#business-support">Business &amp; Administrative Support</a></li>
-        <li><a href="/services#data-research">Data &amp; Research Solutions</a></li>
-      </ul>
-    </nav>
-
-    <div class="footer-col footer-contact">
-      <h2 class="mono">Direct Contact</h2>
-      {{footer_contact}}
+      <div class="footer-col">
+        <h2 class="footer-heading">Verified Contact</h2>
+        <ul class="footer-contact-list" role="list">
+          {{footer_contact}}
+        </ul>
+      </div>
     </div>
-  </div>
 
-  <div class="footer-bottom">
-    <span>&copy; {{year}} Markitly. All rights reserved.</span>
-    <span class="mono">Managed B2B Outsourcing &middot; India</span>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; {{year}} Markitly. All rights reserved.</p>
+      <div class="footer-meta-links">
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
   </div>
 </footer>

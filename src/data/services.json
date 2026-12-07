@@ -2,12 +2,28 @@
   "divisions": [
     {
       "id": "web-software",
-      "number": "01",
+      "slug": "web-software-development",
+      "url": "/services/web-software-development",
       "pillar": "BUILD",
       "shortName": "Web & Software",
       "name": "Web & Software Development",
-      "tagline": "Websites, web applications, e-commerce, custom software, SaaS platforms, APIs, and maintenance",
-      "summary": "Core engineering and digital product delivery for startups, growing businesses, and partner agencies—spanning conversion-ready websites, custom software, SaaS applications, API integrations, and ongoing maintenance.",
+      "metaTitle": "Web & Software Development | Markitly",
+      "metaDescription": "Outsource websites, web apps, e-commerce stores, custom software, SaaS platforms, API integrations and ongoing maintenance through Markitly.",
+      "tagline": "Websites, web applications, e-commerce, custom software, SaaS platforms, APIs and maintenance",
+      "summary": "Core engineering and digital product delivery for startups, growing businesses and partner agencies—spanning conversion-ready websites, custom software, SaaS applications, API integrations and ongoing maintenance.",
+      "answerFirst": "Markitly delivers managed web and software development through vetted engineers primarily from India. Whether you need a corporate website, SaaS MVP, custom internal web application, e-commerce storefront, API integration, or ongoing maintenance, Markitly scopes requirements, assigns developers, manages milestones and verifies code quality before handover.",
+      "heroImage": "/assets/work/digital-web.jpg",
+      "heroImageAlt": "Modern web application and software engineering workspace representing Markitly Web and Software Development",
+      "faqs": [
+        {
+          "q": "What types of web and software projects can businesses outsource to Markitly?",
+          "a": "Markitly manages corporate websites, conversion landing pages, custom web applications, client portals, e-commerce storefronts, SaaS MVPs, custom business software, third-party API integrations and ongoing website maintenance."
+        },
+        {
+          "q": "How does Markitly manage software quality without clients supervising individual developers?",
+          "a": "Before development begins, Markitly defines scope boundaries, technical stack, milestones and acceptance criteria. Our coordination layer reviews code deliverables, responsive UI behaviour and form or API workflows against agreed milestones prior to handover."
+        }
+      ],
       "services": [
         {
           "id": "website-development",
@@ -18,12 +34,12 @@
             "Conversion-focused landing pages",
             "Responsive, accessible front-end builds"
           ],
-          "description": "Fast, cleanly engineered business websites structured around clear positioning, mobile responsiveness, SEO/GEO readiness, and reliable enquiry capture.",
+          "description": "Fast, cleanly engineered business websites structured around clear positioning, mobile responsiveness, SEO/GEO readiness and reliable enquiry capture.",
           "solves": "Outdated, slow, or generic websites that fail to communicate B2B credibility or convert inbound prospects.",
           "deliverables": [
             "Responsive, semantic website built to agreed specification",
             "Validated enquiry forms connected to business email notifications",
-            "Technical SEO baseline, deployment, and handover documentation"
+            "Technical SEO baseline, deployment and handover documentation"
           ],
           "example": "A B2B consultancy or startup launching a fast multi-page website with integrated enquiry workflows."
         },
@@ -36,11 +52,11 @@
             "Role-based workflows and CRUD systems",
             "Modern front-end and back-end architecture"
           ],
-          "description": "Custom browser-based applications tailored to your operational workflows, customer portals, and data management needs.",
+          "description": "Custom browser-based applications tailored to your operational workflows, customer portals and data management needs.",
           "solves": "Teams relying on fragmented spreadsheets or manual emails when a dedicated web portal would streamline operations.",
           "deliverables": [
             "Scoped web application architecture and responsive UI",
-            "Authentication, database integration, and tested core flows",
+            "Authentication, database integration and tested core flows",
             "Production deployment and technical handover guide"
           ],
           "example": "A service company building an internal operations dashboard or client request portal."
@@ -54,11 +70,11 @@
             "Inventory and order workflow setup",
             "Mobile shopping speed optimisation"
           ],
-          "description": "Reliable online stores built for clean product discovery, frictionless checkout, and dependable order operations.",
+          "description": "Reliable online stores built for clean product discovery, frictionless checkout and dependable order operations.",
           "solves": "Clunky storefronts with slow mobile load times, confusing navigation, or disconnected payment and inventory steps.",
           "deliverables": [
             "Configured storefront with structured product categories",
-            "Integrated payment, shipping, and transactional email setup",
+            "Integrated payment, shipping and transactional email setup",
             "Admin training notes for catalogue and order updates"
           ],
           "example": "A D2C or B2B wholesale brand launching a mobile-first storefront with automated order alerts."
@@ -94,7 +110,7 @@
           "solves": "Founders delaying product launches due to slow local hiring or fragmented freelance contractors.",
           "deliverables": [
             "Production-ready SaaS MVP or feature module release",
-            "Tenant isolation, user management, and billing integration",
+            "Tenant isolation, user management and billing integration",
             "Documented codebase prepared for ongoing iteration"
           ],
           "example": "An early-stage B2B startup partnering with Markitly to build and ship its subscription web platform."
@@ -103,19 +119,19 @@
           "id": "api-integration",
           "name": "API integration",
           "includes": [
-            "CRM, ERP, and payment API connections",
+            "CRM, ERP and payment API connections",
             "Webhook and event-driven syncs",
             "Third-party data pipelines",
             "Custom REST and GraphQL integrations"
           ],
-          "description": "Reliable integrations connecting your website, CRM, accounting software, payment gateways, and internal databases.",
+          "description": "Reliable integrations connecting your website, CRM, accounting software, payment gateways and internal databases.",
           "solves": "Data silos and repetitive manual entry between tools that should share records automatically.",
           "deliverables": [
             "Authenticated API connectors with error handling and logging",
             "Tested webhook or scheduled data synchronisation",
             "Integration map and endpoint documentation"
           ],
-          "example": "Connecting lead capture forms, billing events, and internal trackers via automated API webhooks."
+          "example": "Connecting lead capture forms, billing events and internal trackers via automated API webhooks."
         },
         {
           "id": "website-maintenance",
@@ -123,14 +139,14 @@
           "includes": [
             "Security and dependency updates",
             "Performance and uptime monitoring",
-            "Content, landing page, and UI updates",
+            "Content, landing page and UI updates",
             "Bug fixes and backup routines"
           ],
-          "description": "Ongoing technical upkeep that keeps business websites fast, secure, updated, and free from broken forms or layout regressions.",
+          "description": "Ongoing technical upkeep that keeps business websites fast, secure, updated and free from broken forms or layout regressions.",
           "solves": "Websites breaking silently after unmonitored updates or waiting weeks for minor page and feature changes.",
           "deliverables": [
             "Scheduled maintenance checks and verified backups",
-            "Rapid resolution of bugs, form issues, and UI updates",
+            "Rapid resolution of bugs, form issues and UI updates",
             "Monthly upkeep summary covering changes applied"
           ],
           "example": "A multi-location business or agency retaining Markitly for continuous site updates and technical support."
@@ -139,23 +155,39 @@
     },
     {
       "id": "creative-media",
-      "number": "02",
+      "slug": "creative-media",
+      "url": "/services/creative-media",
       "pillar": "GROW",
       "shortName": "Creative & Media",
       "name": "Creative & Media Solutions",
-      "tagline": "Graphic design, video editing, motion graphics, branding, visual identity, and UI/UX design",
-      "summary": "Managed creative and design production for brands, startups, institutions, and partner agencies requiring consistent, publication-ready visual assets.",
+      "metaTitle": "Creative & Media Solutions | Markitly",
+      "metaDescription": "Managed graphic design, video editing, motion graphics, branding, visual identity and UI/UX design for businesses and white-label agencies.",
+      "tagline": "Graphic design, video editing, motion graphics, branding, visual identity and UI/UX design",
+      "summary": "Managed creative and design production for brands, startups, institutions and partner agencies requiring consistent, publication-ready visual assets.",
+      "answerFirst": "Markitly manages creative and media production across graphic design, video editing, 2D motion graphics, brand identity and UI/UX design. Businesses and partner agencies submit briefs once while Markitly assigns vetted specialists, oversees revisions and delivers print-ready, web-optimised, or broadcast-ready assets.",
+      "heroImage": "/assets/work/creative-video.jpg",
+      "heroImageAlt": "Creative production and post-production studio environment representing Markitly Creative and Media Solutions",
+      "faqs": [
+        {
+          "q": "Can Markitly handle recurring video editing and campaign graphic production?",
+          "a": "Yes. Businesses and partner agencies engage Markitly for both one-off brand launches and recurring monthly production across social reels, YouTube edits, ad creatives and pitch decks."
+        },
+        {
+          "q": "Do UI/UX design deliverables integrate cleanly with web and software development?",
+          "a": "Yes. Our UI/UX specialists deliver responsive Figma screens, component libraries and developer-ready specs that hand off directly to your internal team or Markitly's engineering specialists."
+        }
+      ],
       "services": [
         {
           "id": "graphic-design",
           "name": "Graphic design",
           "includes": [
             "Campaign creatives and ad sets",
-            "Posters, banners, and print collateral",
+            "Posters, banners and print collateral",
             "Pitch decks and corporate brochures",
             "Social media visual kits"
           ],
-          "description": "Print and digital communication assets crafted around your brand hierarchy, campaign goals, and exact platform specifications.",
+          "description": "Print and digital communication assets crafted around your brand hierarchy, campaign goals and exact platform specifications.",
           "solves": "Inconsistent marketing visuals or urgent design requests pulling internal teams away from core work.",
           "deliverables": [
             "Print-ready CMYK files and web-optimised RGB assets",
@@ -171,13 +203,13 @@
             "Commercial and brand films",
             "YouTube long-form editing",
             "Instagram Reels and Shorts cutdowns",
-            "Course, webinar, and interview post-production"
+            "Course, webinar and interview post-production"
           ],
-          "description": "Raw footage transformed into sharp, narrative-driven videos with balanced audio, clean pacing, colour polish, and multi-aspect exports.",
-          "solves": "Recorded product demos, founder talks, and campaign shoots sitting idle due to lack of editing bandwidth.",
+          "description": "Raw footage transformed into sharp, narrative-driven videos with balanced audio, clean pacing, colour polish and multi-aspect exports.",
+          "solves": "Recorded product demos, founder talks and campaign shoots sitting idle due to lack of editing bandwidth.",
           "deliverables": [
             "Publish-ready video masters (16:9, 9:16, or 1:1)",
-            "Timed captions, lower thirds, and audio loudness balancing",
+            "Timed captions, lower thirds and audio loudness balancing",
             "Reviewed revision pass verified against your brief"
           ],
           "example": "A company turning product launches and executive interviews into polished YouTube videos and short-form clips."
@@ -191,11 +223,11 @@
             "Social ad motion templates",
             "Data and product feature callouts"
           ],
-          "description": "Custom 2D motion graphics and animated visual sequences that clarify complex products, SaaS features, and brand stories.",
+          "description": "Custom 2D motion graphics and animated visual sequences that clarify complex products, SaaS features and brand stories.",
           "solves": "Static product screenshots or dry presentations failing to hold viewer attention on websites and paid ads.",
           "deliverables": [
             "High-resolution motion exports (MP4/WebM or transparent MOV)",
-            "Brand-matched typography, iconography, and transition pacing",
+            "Brand-matched typography, iconography and transition pacing",
             "Reusable motion templates where scoped"
           ],
           "example": "A SaaS company commissioning an animated product walkthrough for its homepage and ad campaigns."
@@ -209,10 +241,10 @@
             "Brand guidelines documentation",
             "Stationery and presentation templates"
           ],
-          "description": "Cohesive visual identity systems built for credibility across web products, investor decks, packaging, and marketing channels.",
+          "description": "Cohesive visual identity systems built for credibility across web products, investor decks, packaging and marketing channels.",
           "solves": "Growing organisations presenting a fragmented or dated visual identity across customer touchpoints.",
           "deliverables": [
-            "Primary, secondary, and monochrome logo packages (SVG, EPS, PNG)",
+            "Primary, secondary and monochrome logo packages (SVG, EPS, PNG)",
             "Defined colour tokens and typographic hierarchy",
             "Structured brand identity handbook for consistent team use"
           ],
@@ -227,7 +259,7 @@
             "Interactive Figma prototypes",
             "Design systems and component libraries"
           ],
-          "description": "User-centred interface and experience design for websites, SaaS dashboards, and mobile-responsive web products ready for engineering handoff.",
+          "description": "User-centred interface and experience design for websites, SaaS dashboards and mobile-responsive web products ready for engineering handoff.",
           "solves": "Confusing product workflows, high drop-off onboarding, or developer builds stalled without clear UI specifications.",
           "deliverables": [
             "Structured wireframes and user journey maps",
@@ -240,19 +272,35 @@
     },
     {
       "id": "digital-marketing",
-      "number": "03",
+      "slug": "digital-marketing",
+      "url": "/services/digital-marketing",
       "pillar": "GROW",
       "shortName": "Digital Marketing",
       "name": "Digital Marketing Solutions",
-      "tagline": "Social media management, SEO, performance marketing, content marketing, and digital advertising",
-      "summary": "Structured acquisition, visibility, and content execution built to support measurable B2B and brand growth without bloated agency retainers.",
+      "metaTitle": "Digital Marketing, SEO & GEO | Markitly",
+      "metaDescription": "Managed social media, technical SEO & Generative Engine Optimization (GEO), performance marketing, content writing and paid digital advertising.",
+      "tagline": "Social media management, SEO & GEO, performance marketing, content marketing and digital advertising",
+      "summary": "Structured acquisition, visibility and content execution built to support measurable B2B and brand growth without bloated agency retainers.",
+      "answerFirst": "Markitly provides managed digital marketing execution across social media management, technical SEO and Generative Engine Optimization (GEO), performance marketing, B2B content writing and paid digital advertising. Campaigns are scoped around clear conversion outcomes and delivered by vetted specialists under Markitly oversight.",
+      "heroImage": "/assets/work/creative-brand.jpg",
+      "heroImageAlt": "Brand strategy and digital growth workspace representing Markitly Digital Marketing Solutions",
+      "faqs": [
+        {
+          "q": "What is included in Markitly's SEO and GEO (Generative Engine Optimization) service?",
+          "a": "Markitly combines technical and on-page Google SEO (semantic HTML, structured URLs, Core Web Vitals, canonicals, sitemaps) with GEO readiness—including connected Schema.org JSON-LD graphs, llms.txt manifests and answer-first content structures for AI search engines."
+        },
+        {
+          "q": "Can marketing agencies white-label Markitly's SEO or paid media execution?",
+          "a": "Yes. Through our Agency & White-Label Partnerships, marketing and creative agencies outsource technical SEO, content production, or campaign execution behind the scenes while keeping full client ownership."
+        }
+      ],
       "services": [
         {
           "id": "social-media",
           "name": "Social media management",
           "includes": [
             "Monthly editorial calendars",
-            "LinkedIn, Instagram, and YouTube upkeep",
+            "LinkedIn, Instagram and YouTube upkeep",
             "Post creatives and copywriting",
             "Profile positioning and publishing"
           ],
@@ -274,10 +322,10 @@
             "Schema.org JSON-LD and llms.txt setup",
             "Search intent architecture and local SEO"
           ],
-          "description": "Technical and content search optimisation designed to improve visibility across Google Search as well as AI answer engines like ChatGPT Search, Perplexity, and Google AI Overviews.",
+          "description": "Technical and content search optimisation designed to improve visibility across Google Search as well as AI answer engines like ChatGPT Search, Perplexity and Google AI Overviews.",
           "solves": "High-value service pages failing to rank in search results or remaining invisible in AI-generated recommendations.",
           "deliverables": [
-            "Technical SEO audit, metadata, and indexing fixes",
+            "Technical SEO audit, metadata and indexing fixes",
             "Connected Schema.org entity markup and llms.txt configuration",
             "Search-structured page outlines and optimisation report"
           ],
@@ -292,10 +340,10 @@
             "Landing page A/B alignment",
             "Cost-per-lead and ROAS reporting"
           ],
-          "description": "Data-backed acquisition campaigns focused on qualified leads, measurable conversion tracking, and disciplined budget allocation.",
+          "description": "Data-backed acquisition campaigns focused on qualified leads, measurable conversion tracking and disciplined budget allocation.",
           "solves": "Ad spend producing clicks without measurable pipeline, lead tracking, or landing page conversion.",
           "deliverables": [
-            "Campaign architecture, audience segmentation, and tracking setup",
+            "Campaign architecture, audience segmentation and tracking setup",
             "Aligned ad copy and landing page conversion recommendations",
             "Periodic performance breakdown with optimisation actions"
           ],
@@ -306,15 +354,15 @@
           "name": "Content marketing",
           "includes": [
             "B2B website and service page copy",
-            "Long-form articles, guides, and case studies",
+            "Long-form articles, guides and case studies",
             "Email sequences and whitepapers",
             "Answer-first SEO/GEO editorial assets"
           ],
-          "description": "Clear, research-backed B2B writing crafted to educate buyers, support sales conversations, and strengthen organic search authority.",
-          "solves": "Marketing and product teams lacking internal writing capacity to publish credible articles, guides, and landing copy.",
+          "description": "Clear, research-backed B2B writing crafted to educate buyers, support sales conversations and strengthen organic search authority.",
+          "solves": "Marketing and product teams lacking internal writing capacity to publish credible articles, guides and landing copy.",
           "deliverables": [
             "Structured, proofread copy in clean document formats",
-            "Search-ready headings, summaries, and FAQ blocks",
+            "Search-ready headings, summaries and FAQ blocks",
             "Scoped editorial revision pass based on team feedback"
           ],
           "example": "A startup publishing product-led blog guides and solution pages ahead of an outbound campaign."
@@ -331,9 +379,9 @@
           "description": "Targeted paid media setup and ongoing ad management across search and social platforms tailored to B2B and commercial audiences.",
           "solves": "Wasted ad impressions caused by broad targeting, unmonitored campaigns, or mismatched creative formats.",
           "deliverables": [
-            "Configured ad accounts, audiences, and campaign groups",
+            "Configured ad accounts, audiences and campaign groups",
             "Multi-variant ad copy and creative format specs",
-            "Clear reporting on spend, reach, and enquiries"
+            "Clear reporting on spend, reach and enquiries"
           ],
           "example": "A regional service provider or agency launching targeted LinkedIn and Google Search campaigns."
         }
@@ -341,12 +389,28 @@
     },
     {
       "id": "business-support",
-      "number": "04",
+      "slug": "business-support",
+      "url": "/services/business-support",
       "pillar": "OPERATE",
       "shortName": "Business Support",
       "name": "Business & Administrative Support",
-      "tagline": "Virtual assistance, administrative support, business operations, project coordination, and documentation",
-      "summary": "Dependable outsourced operational and administrative execution so founders, managers, and agencies can focus on strategy and clients.",
+      "metaTitle": "Business & Admin Support | Markitly",
+      "metaDescription": "Managed virtual assistance, back-office administration, business operations, project coordination and SOP documentation through Markitly.",
+      "tagline": "Virtual assistance, administrative support, business operations, project coordination and documentation",
+      "summary": "Dependable outsourced operational and administrative execution so founders, managers and agencies can focus on strategy and clients.",
+      "answerFirst": "Markitly delivers managed business and administrative support—including virtual assistance, back-office administration, business operations, project coordination and SOP documentation. Founders, clinics, institutions and growing enterprises gain dependable operational bandwidth without permanent full-time hiring overhead.",
+      "heroImage": "/assets/work/operations-ledger.jpg",
+      "heroImageAlt": "Structured business operations and documentation ledger representing Markitly Business Support",
+      "faqs": [
+        {
+          "q": "How do businesses onboard Markitly for recurring virtual assistance or operations?",
+          "a": "Share your recurring workflows, tools and cadence. Markitly documents the scope, aligns specialists experienced in your workflow stack and tracks delivery against agreed schedules and checklists."
+        },
+        {
+          "q": "Can Markitly create Standard Operating Procedures (SOPs) for our existing processes?",
+          "a": "Yes. Our documentation specialists transform existing workflows, recordings and notes into clean SOP manuals, onboarding guides and repeatable checklists."
+        }
+      ],
       "services": [
         {
           "id": "virtual-assistance",
@@ -354,28 +418,28 @@
           "includes": [
             "Inbox and calendar coordination",
             "Vendor and client follow-up support",
-            "Travel, meeting, and task scheduling",
+            "Travel, meeting and task scheduling",
             "Recurring executive admin workflows"
           ],
-          "description": "Dedicated remote assistance handling day-to-day scheduling, correspondence organisation, and recurring operational follow-ups.",
+          "description": "Dedicated remote assistance handling day-to-day scheduling, correspondence organisation and recurring operational follow-ups.",
           "solves": "Founders and department heads losing productive hours daily to routine scheduling and inbox triage.",
           "deliverables": [
             "Consistent daily or weekly task execution against SOPs",
-            "Organised calendars, task logs, and follow-up trackers",
+            "Organised calendars, task logs and follow-up trackers",
             "Clear end-of-cycle activity summaries"
           ],
-          "example": "A startup founder offloading calendar management, vendor coordination, and routine admin tasks."
+          "example": "A startup founder offloading calendar management, vendor coordination and routine admin tasks."
         },
         {
           "id": "administrative-support",
           "name": "Administrative support",
           "includes": [
             "Back-office record upkeep",
-            "Invoice, voucher, and Tally support",
+            "Invoice, voucher and Tally support",
             "Digital filing and archive structuring",
             "Form and application processing"
           ],
-          "description": "Structured back-office administrative execution keeping company records, billing support, and internal logs accurate and up to date.",
+          "description": "Structured back-office administrative execution keeping company records, billing support and internal logs accurate and up to date.",
           "solves": "Administrative backlogs delaying billing cycles, audits, or customer onboarding.",
           "deliverables": [
             "Updated operational and billing records in agreed tools",
@@ -393,14 +457,14 @@
             "Bookkeeping and ledger coordination",
             "Cross-team operational reporting"
           ],
-          "description": "Ongoing operational support designed to keep internal processes, spreadsheets, CRM records, and financial schedules running smoothly.",
+          "description": "Ongoing operational support designed to keep internal processes, spreadsheets, CRM records and financial schedules running smoothly.",
           "solves": "Growing operational complexity outpacing a lean internal team without justifying full-time headcount.",
           "deliverables": [
-            "Clean operational trackers, reconciled schedules, and CRM logs",
+            "Clean operational trackers, reconciled schedules and CRM logs",
             "Weekly or monthly operations status reports",
             "Process bottleneck flags with structured documentation"
           ],
-          "example": "A growing company maintaining weekly CRM hygiene, vendor trackers, and reconciled accounts."
+          "example": "A growing company maintaining weekly CRM hygiene, vendor trackers and reconciled accounts."
         },
         {
           "id": "project-coordination",
@@ -411,7 +475,7 @@
             "Cross-functional stakeholder updates",
             "Deliverable checklist verification"
           ],
-          "description": "Structured coordination support that keeps multi-team deliverables, timelines, and client or vendor handoffs moving on schedule.",
+          "description": "Structured coordination support that keeps multi-team deliverables, timelines and client or vendor handoffs moving on schedule.",
           "solves": "Projects slipping behind schedule because nobody owns daily milestone tracking and follow-through.",
           "deliverables": [
             "Structured project timelines and task boards",
@@ -426,14 +490,14 @@
           "includes": [
             "Standard operating procedures (SOPs)",
             "Process manuals and onboarding guides",
-            "Proposals, reports, and policy formatting",
+            "Proposals, reports and policy formatting",
             "Technical and product documentation"
           ],
           "description": "Clear, structured internal and client-facing documentation that turns tribal knowledge into repeatable business assets.",
           "solves": "Critical company workflows existing only in employees' heads, slowing onboarding and creating delivery errors.",
           "deliverables": [
             "Formatted SOPs, playbooks, or manuals in Docs/Notion/PDF",
-            "Consistent templates, tables, and step-by-step checklists",
+            "Consistent templates, tables and step-by-step checklists",
             "Organised documentation repository ready for team access"
           ],
           "example": "An operations leader documenting onboarding workflows and service delivery SOPs."
@@ -442,23 +506,39 @@
     },
     {
       "id": "data-research",
-      "number": "05",
+      "slug": "data-research",
+      "url": "/services/data-research",
       "pillar": "OPERATE",
       "shortName": "Data & Research",
       "name": "Data & Research Solutions",
-      "tagline": "Data entry, data processing, data management, web research, and data analysis",
-      "summary": "Accurate data preparation, structured research, database hygiene, and analytical reporting handled by detail-oriented specialists.",
+      "metaTitle": "Data & Research Solutions | Markitly",
+      "metaDescription": "Managed data entry, data cleaning and processing, CRM database management, B2B web research and KPI data analysis through Markitly.",
+      "tagline": "Data entry, data processing, data management, web research and data analysis",
+      "summary": "Accurate data preparation, structured research, database hygiene and analytical reporting handled by detail-oriented specialists.",
+      "answerFirst": "Markitly executes managed data and research work across data entry, data cleaning and processing, ongoing database management, B2B web research and KPI data analysis. Every batch passes structured validation checks so teams receive clean spreadsheets, CRM records and source-verified research ready for decisions.",
+      "heroImage": "/assets/work/studio-space.jpg",
+      "heroImageAlt": "Focused analytical workspace representing Markitly Data and Research Solutions",
+      "faqs": [
+        {
+          "q": "How does Markitly verify accuracy on data entry and web research deliverables?",
+          "a": "Markitly enforces schema rules, deduplication checks, source URL citation for web research and batch exception logs so unclear or incomplete source records are flagged rather than guessed."
+        },
+        {
+          "q": "What file formats and tools do your data specialists work with?",
+          "a": "Specialists work across Excel, Google Sheets, CSV/JSON datasets, CRM and ERP platforms, Tally vouchers and BI reporting workbooks according to your project specification."
+        }
+      ],
       "services": [
         {
           "id": "data-entry",
           "name": "Data entry",
           "includes": [
-            "Catalogue, CRM, and ERP data entry",
+            "Catalogue, CRM and ERP data entry",
             "Invoice and Tally voucher digitisation",
             "Form and document transcription",
             "Quality-checked batch entry"
           ],
-          "description": "High-accuracy manual and semi-automated entry of business records, product catalogues, invoices, and forms into your target systems.",
+          "description": "High-accuracy manual and semi-automated entry of business records, product catalogues, invoices and forms into your target systems.",
           "solves": "Large backlogs of paper records, PDFs, or product SKUs consuming valuable internal staff hours.",
           "deliverables": [
             "Verified entries inside your CRM, spreadsheet, or ERP/Tally system",
@@ -476,8 +556,8 @@
             "Multi-file CSV and Excel consolidation",
             "Validation rule checks"
           ],
-          "description": "Raw, inconsistent datasets cleaned, formatted, deduplicated, and structured into reliable inputs ready for reporting or software import.",
-          "solves": "Broken imports, duplicate customer records, and inconsistent spreadsheet formatting across regional files.",
+          "description": "Raw, inconsistent datasets cleaned, formatted, deduplicated and structured into reliable inputs ready for reporting or software import.",
+          "solves": "Broken imports, duplicate customer records and inconsistent spreadsheet formatting across regional files.",
           "deliverables": [
             "Cleaned, schema-matched CSV, Excel, or JSON outputs",
             "Summary of duplicates removed and formatting rules applied",
@@ -494,8 +574,8 @@
             "Taxonomy and tagging maintenance",
             "Ongoing record enrichment"
           ],
-          "description": "Continuous structuring, categorisation, and maintenance of business databases, client directories, and operational workbooks.",
-          "solves": "Databases degrading over time with stale entries, inconsistent tags, and missing fields.",
+          "description": "Continuous structuring, categorisation and maintenance of business databases, client directories and operational workbooks.",
+          "solves": "Databases degrading over time with stale entries, inconsistent tags and missing fields.",
           "deliverables": [
             "Structured, consistently tagged records and master workbooks",
             "Scheduled hygiene and validation passes",
@@ -509,17 +589,17 @@
           "includes": [
             "Market and competitor intelligence",
             "B2B prospect and partner list building",
-            "Pricing, product, and vendor benchmarking",
+            "Pricing, product and vendor benchmarking",
             "Verified source compilation"
           ],
-          "description": "Structured online research delivering verified facts, market comparisons, and curated contact or vendor lists with source links.",
+          "description": "Structured online research delivering verified facts, market comparisons and curated contact or vendor lists with source links.",
           "solves": "Teams spending days manually compiling competitor benchmarks, supplier directories, or market leads.",
           "deliverables": [
             "Structured research workbook or briefing document",
             "Source URLs and verification notes for every data point",
             "Executive summary highlighting key findings"
           ],
-          "example": "A startup mapping regional competitors, pricing tiers, and B2B distribution partners."
+          "example": "A startup mapping regional competitors, pricing tiers and B2B distribution partners."
         },
         {
           "id": "data-analysis",
@@ -527,20 +607,20 @@
           "includes": [
             "Operational and sales performance analysis",
             "Excel pivot models and KPI dashboards",
-            "Cohort, trend, and variance reporting",
+            "Cohort, trend and variance reporting",
             "Plain-language insight summaries"
           ],
-          "description": "Turning operational, marketing, and financial spreadsheets into clear KPI summaries, trend analyses, and actionable reports.",
+          "description": "Turning operational, marketing and financial spreadsheets into clear KPI summaries, trend analyses and actionable reports.",
           "solves": "Rich business data sitting unused in raw exports because teams lack time to build clean analytical views.",
           "deliverables": [
             "Formula-checked analytical workbook or visual dashboard",
-            "Key metrics, variance breakdowns, and trend highlights",
+            "Key metrics, variance breakdowns and trend highlights",
             "Concise summary brief for leadership decision-making"
           ],
-          "example": "A growing business analysing monthly channel ROI, customer retention, and unit margins."
+          "example": "A growing business analysing monthly channel ROI, customer retention and unit margins."
         }
       ]
     }
   ],
-  "availabilityNote": "Every project is scoped before execution begins. Markitly reviews your requirements, confirms deliverable scope, timeline, and budget upfront, and assigns vetted specialists from our India-based professional network."
+  "availabilityNote": "Every project is scoped before execution begins. Markitly reviews your requirements, confirms deliverable scope, timeline and budget upfront and assigns vetted specialists from our India-based professional network."
 }

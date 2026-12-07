@@ -2,11 +2,14 @@
   "name": "markitly-website",
   "version": "2.0.0",
   "private": true,
-  "description": "Markitly website: managed professional services.",
+  "description": "Markitly website: Managed B2B Outsourcing & On-Demand Professional Workforce.",
   "scripts": {
     "build": "node build.mjs",
     "dev": "node build.mjs && node server.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "test": "node tests/verify.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

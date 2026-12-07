@@ -5,23 +5,23 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/enquiry.js": { "maxDuration": 15 }
+    "api/enquiry.js": {
+      "maxDuration": 15
+    }
   },
   "redirects": [
-    { "source": "/become-a-partner", "destination": "/#agency-partnerships", "permanent": true },
-    { "source": "/white-label-partnership", "destination": "/#agency-partnerships", "permanent": true },
-    { "source": "/agency-partnerships", "destination": "/#agency-partnerships", "permanent": true },
-    { "source": "/industries", "destination": "/#industries", "permanent": true },
-    { "source": "/portfolio", "destination": "/#work", "permanent": true },
-    { "source": "/how-it-works", "destination": "/#how-it-works", "permanent": true },
+    { "source": "/become-a-partner", "destination": "/agency-partnerships", "permanent": true },
+    { "source": "/white-label-partnership", "destination": "/agency-partnerships", "permanent": true },
     { "source": "/careers", "destination": "/for-freelancers", "permanent": true },
+    { "source": "/how-it-works", "destination": "/#how-it-works", "permanent": true },
+    { "source": "/portfolio", "destination": "/#work", "permanent": true },
     { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
-    { "source": "/services/graphic-design", "destination": "/services#graphic-design", "permanent": true },
-    { "source": "/services/video-editing", "destination": "/services#video-editing", "permanent": true },
-    { "source": "/services/web-development", "destination": "/services#website-development", "permanent": true },
-    { "source": "/services/software-development", "destination": "/services#custom-software", "permanent": true },
-    { "source": "/services/seo", "destination": "/services#seo", "permanent": true },
-    { "source": "/services/geo", "destination": "/services#seo", "permanent": true }
+    { "source": "/services/graphic-design", "destination": "/services/creative-media#graphic-design", "permanent": true },
+    { "source": "/services/video-editing", "destination": "/services/creative-media#video-editing", "permanent": true },
+    { "source": "/services/web-development", "destination": "/services/web-software-development#website-development", "permanent": true },
+    { "source": "/services/software-development", "destination": "/services/web-software-development#custom-software", "permanent": true },
+    { "source": "/services/seo", "destination": "/services/digital-marketing#seo", "permanent": true },
+    { "source": "/services/geo", "destination": "/services/digital-marketing#seo", "permanent": true }
   ],
   "headers": [
     {
@@ -43,7 +43,9 @@
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
     }
   ]
 }
