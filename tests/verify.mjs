@@ -104,7 +104,15 @@ function runStaticChecks() {
     for (const m of imgMatches) {
       assert.ok(fs.existsSync(path.join(DIST, m[1].slice(1))), `Broken image ref ${m[1]} in ${rel}`);
     }
+
+    // Verify footer does not display Sitemap or llms.txt links visibly and zero sensitive API strings appear in HTML
+    assert.ok(!html.includes('href="/sitemap.xml"'), `Footer/HTML should not show sitemap.xml link in ${rel}`);
+    assert.ok(!html.includes('href="/llms.txt"'), `Footer/HTML should not show llms.txt link in ${rel}`);
+    assert.ok(!/web3forms|clientRelay|access_key|RESEND_API_KEY|cdb60e54/i.test(html), `Sensitive API string leaked in ${rel}`);
   }
+
+  const clientJs = fs.readFileSync(path.join(DIST, 'js', 'main.js'), 'utf8');
+  assert.ok(!/web3forms|clientRelay|access_key|RESEND_API_KEY|cdb60e54/i.test(clientJs), 'Sensitive API string leaked in frontend main.js');
 
   console.log(`Static SEO/GEO/Asset checks passed across all ${indexablePages.length} indexable pages.`);
 }

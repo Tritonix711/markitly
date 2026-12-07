@@ -7,9 +7,9 @@
  *   - contact: General contact message -> sales@markitly.co.in
  *   - freelancer: Specialist network application -> career@markitly.co.in
  *
- * Delivery priority:
+ * Delivery priority (strictly server-side):
  *   1. Resend API (RESEND_API_KEY + MAIL_FROM) for dual-inbox routing.
- *   2. Web3Forms (WEB3FORMS_ACCESS_KEY) with clientRelay fallback on HTTP 403 WAF.
+ *   2. Web3Forms (WEB3FORMS_ACCESS_KEY) server-to-server delivery.
  *   3. Local dev storage in data/submissions.jsonl when offline or without keys.
  */
 const fs = require('node:fs');
@@ -265,7 +265,7 @@ ${rows
 
 async function deliver(kind, values, mail) {
   const resendKey = process.env.RESEND_API_KEY;
-  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY || 'cdb60e54-5d13-499d-8f43-f03dd95c553d';
+  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
   const isProd = Boolean(process.env.VERCEL || process.env.NODE_ENV === 'production');
 
   // 1. Primary (Recommended): Resend API with dual-inbox routing
@@ -300,7 +300,7 @@ async function deliver(kind, values, mail) {
     return {};
   }
 
-  // 2. Secondary Fallback: Web3Forms (attempt server-side; return clientRelay on 403 WAF in prod)
+  // 2. Secondary Fallback: Web3Forms (strictly server-side, never relayed to client)
   if (web3FormsKey) {
     const payload = {
       access_key: web3FormsKey,
@@ -316,34 +316,38 @@ async function deliver(kind, values, mail) {
     delete payload.startedAt;
     delete payload.turnstileToken;
 
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'User-Agent': 'Markitly-Backend/2.0'
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data.success !== false) return {};
     if (isProd) {
-      try {
-        const r = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await r.json().catch(() => ({}));
-        if (r.ok && data.success !== false) return {};
-        if (r.status === 403) return { clientRelay: 'web3forms', web3Payload: payload };
-        const e = new Error(`web3forms-${data.message || r.status}`);
-        e.code = 'PROVIDER';
-        throw e;
-      } catch (err) {
-        if (err.code === 'PROVIDER') throw err;
-        return { clientRelay: 'web3forms', web3Payload: payload };
-      }
+      const e = new Error(`web3forms-${data.message || r.status}`);
+      e.code = 'PROVIDER';
+      throw e;
     }
   }
 
   // 3. Local Development Fallback
-  const dir = path.join(process.cwd(), 'data');
-  fs.mkdirSync(dir, { recursive: true });
-  fs.appendFileSync(
-    path.join(dir, 'submissions.jsonl'),
-    JSON.stringify({ at: new Date().toISOString(), kind, values }) + '\n'
-  );
-  return { localSaved: true };
+  if (!isProd) {
+    const dir = path.join(process.cwd(), 'data');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.appendFileSync(
+      path.join(dir, 'submissions.jsonl'),
+      JSON.stringify({ at: new Date().toISOString(), kind, values }) + '\n'
+    );
+    return { localSaved: true };
+  }
+
+  const e = new Error('mail-provider-not-configured');
+  e.code = 'NOT_CONFIGURED';
+  throw e;
 }
 
 module.exports = async function handler(req, res) {

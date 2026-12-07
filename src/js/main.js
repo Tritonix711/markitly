@@ -544,17 +544,7 @@
         });
         const data = await res.json().catch(() => ({}));
 
-        if (res.ok && data.ok && data.clientRelay === 'web3forms' && data.web3Payload) {
-          const relayRes = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(data.web3Payload)
-          });
-          const relayJson = await relayRes.json().catch(() => ({}));
-          if (!relayRes.ok || relayJson.success === false) {
-            throw new Error(relayJson.message || 'Relay delivery failed.');
-          }
-        } else if (!res.ok || !data.ok) {
+        if (!res.ok || !data.ok) {
           if (data.fields) {
             Object.entries(data.fields).forEach(([fieldName, msg]) => {
               const target = form.querySelector(`[name="${fieldName}"]`);

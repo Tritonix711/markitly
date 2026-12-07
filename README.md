@@ -14,7 +14,7 @@ Managed B2B Outsourcing & On-Demand Professional Workforce website (`https://mar
   - `/services/data-research`
   - `/industries`, `/agency-partnerships`, `/for-businesses`, `/for-freelancers`, `/about`, `/contact`, `/privacy`, `/404`
 - **GEO & Search Manifests:** `robots.txt` (with explicit AI crawler permissions), `sitemap.xml`, `llms.txt`, `llms-full.txt`, and connected Schema.org `@graph` JSON-LD on every indexable URL.
-- **Serverless Enquiry API:** `api/enquiry.js` with Resend primary dual-inbox routing (`sales@markitly.co.in` and `career@markitly.co.in`), Web3Forms fallback + client relay on HTTP 403 WAF, and local `data/submissions.jsonl` storage during offline development.
+- **Serverless Enquiry API:** `api/enquiry.js` validates and routes all submissions strictly server-side via environment variables (`RESEND_API_KEY` or `WEB3FORMS_ACCESS_KEY`), with local `data/submissions.jsonl` storage during offline development.
 
 ## Commands
 - `npm run build` — Build `./dist`
