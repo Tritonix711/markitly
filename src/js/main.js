@@ -381,6 +381,19 @@
     });
   }
 
+  /* ---------- Research Service Pre-Select from Section Cards ---------- */
+  const researchSelect = document.querySelector('[data-research-select]');
+  if (researchSelect) {
+    document.querySelectorAll('[data-pick-research]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const val = trigger.dataset.pickResearch;
+        if (val && Array.from(researchSelect.options).some((o) => o.value === val)) {
+          researchSelect.value = val;
+        }
+      });
+    });
+  }
+
   /* ---------- Optional Cloudflare Turnstile ---------- */
   const turnstileSlots = Array.from(document.querySelectorAll('[data-turnstile-slot]'));
   const siteKey = turnstileSlots.map((el) => el.dataset.sitekey).find(Boolean);
@@ -399,8 +412,39 @@
   }
 
   /* ---------- Accessible Form Validation & /api/enquiry Submission ---------- */
+  const ALLOWED_BRIEF_EXT = ['.pdf', '.doc', '.docx', '.txt', '.csv', '.xlsx'];
+  const MAX_BRIEF_BYTES = 2 * 1024 * 1024;
+
+  function validateBriefFileInput(input) {
+    const f = input.files && input.files[0];
+    if (!f) return '';
+    const lower = f.name.toLowerCase();
+    const validExt = ALLOWED_BRIEF_EXT.some((ext) => lower.endsWith(ext));
+    if (!validExt) return 'Upload a PDF, DOC, DOCX, TXT, CSV, or XLSX file only.';
+    if (f.size > MAX_BRIEF_BYTES) return 'Research brief file must be 2 MB or smaller.';
+    return '';
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const b64 = res.includes(',') ? res.split(',')[1] : res;
+        resolve({ name: file.name, type: file.type || 'application/octet-stream', size: file.size, contentBase64: b64 });
+      };
+      reader.onerror = () => reject(new Error('Could not read the selected file.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
   function validateControl(ctrl) {
     const tag = ctrl.tagName;
+    if (ctrl.type === 'file') return validateBriefFileInput(ctrl);
+    if (ctrl.type === 'checkbox') {
+      if (ctrl.required && !ctrl.checked) return 'Please confirm this required acknowledgement.';
+      return '';
+    }
     const val = String(ctrl.value || '').trim();
     if (ctrl.required && !val) return 'This field is required.';
     if (val && ctrl.minLength > 0 && val.length < ctrl.minLength) {
@@ -433,7 +477,9 @@
     const submitBtn = form.querySelector('button[type="submit"]');
     if (startedInput) startedInput.value = String(Date.now());
 
-    const controls = Array.from(form.querySelectorAll('input:not(.hp-field):not([type="hidden"]):not([type="checkbox"]), select, textarea'));
+    const controls = Array.from(form.querySelectorAll('input:not(.hp-field):not([type="hidden"]), select, textarea')).filter(
+      (el) => el.type !== 'checkbox' || el.required
+    );
     const fieldsets = Array.from(form.querySelectorAll('fieldset[data-checkbox-group]'));
 
     const setFieldError = (ctrl, msg, announce) => {
@@ -521,6 +567,7 @@
       const payload = { type: kind };
       const fd = new FormData(form);
       for (const [k, v] of fd.entries()) {
+        if (k === 'briefFileInput') continue;
         if (k === 'servicesNeeded') {
           payload[k] = payload[k] ? `${payload[k]}, ${v}` : String(v);
         } else if (k === 'cf-turnstile-response') {
@@ -530,6 +577,9 @@
         }
       }
 
+      const fileInput = form.querySelector('[data-brief-file]');
+      const briefFileObj = fileInput && fileInput.files && fileInput.files[0];
+
       const origText = submitBtn ? submitBtn.textContent : '';
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -537,6 +587,10 @@
       }
 
       try {
+        if (briefFileObj) {
+          payload.briefFile = await readFileAsBase64(briefFileObj);
+        }
+
         const res = await fetch('/api/enquiry', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -547,7 +601,7 @@
         if (!res.ok || !data.ok) {
           if (data.fields) {
             Object.entries(data.fields).forEach(([fieldName, msg]) => {
-              const target = form.querySelector(`[name="${fieldName}"]`);
+              const target = form.querySelector(`[name="${fieldName}"]`) || (fieldName === 'briefFile' ? fileInput : null);
               if (target) setFieldError(target, msg, false);
             });
           }
@@ -555,15 +609,18 @@
         }
 
         if (statusEl) {
-          statusEl.className = 'form-status is-success';
-          statusEl.textContent = 'Thank you. Your details have been received and our team will respond shortly.';
+          const baseOk =
+            form.dataset.successMessage ||
+            'Thank you. Your details have been received and our team will respond shortly.';
+          statusEl.className = 'form-status is-success form-status--ok';
+          statusEl.textContent = data.enquiryId ? `${baseOk} Reference ID: ${data.enquiryId}.` : baseOk;
         }
         form.reset();
         if (startedInput) startedInput.value = String(Date.now());
         controls.forEach((c) => setFieldError(c, '', false));
       } catch (err) {
         if (statusEl) {
-          statusEl.className = 'form-status is-error';
+          statusEl.className = 'form-status is-error form-status--err';
           statusEl.textContent = err.message || 'Submission failed. Please email sales@markitly.co.in.';
         }
       } finally {

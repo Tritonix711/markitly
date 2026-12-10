@@ -4,16 +4,17 @@
  * Handles Markitly enquiry forms:
  *   - business: Outsource project enquiry -> sales@markitly.co.in
  *   - partnership: Agency partnership enquiry -> sales@markitly.co.in
+ *   - research: Consumer research & product testing enquiry -> sales@markitly.co.in
  *   - contact: General contact message -> sales@markitly.co.in
  *   - freelancer: Specialist network application -> career@markitly.co.in
  *
- * Delivery priority (strictly server-side):
- *   1. Resend API (RESEND_API_KEY + MAIL_FROM) for dual-inbox routing.
- *   2. Web3Forms (WEB3FORMS_ACCESS_KEY) server-to-server delivery.
- *   3. Local dev storage in data/submissions.jsonl when offline or without keys.
+ * Security & persistence (strictly server-side):
+ *   - Validates, sanitises and deduplicates submissions; enforces <= 2 MB safe brief uploads.
+ *   - Stores leads in Supabase Postgres (when configured) or local private storage outside dist/.
+ *   - Sends internal team alert + prospect acknowledgement via Resend (or Web3Forms fallback).
  */
-const fs = require('node:fs');
 const path = require('node:path');
+const store = require('./store');
 
 const DEFAULT_SALES = 'sales@markitly.co.in';
 const DEFAULT_CAREERS = 'career@markitly.co.in';
@@ -49,6 +50,49 @@ const SPECS = {
       servicesNeeded: 'Required services',
       collaborationModel: 'Collaboration model',
       collaborationDetails: 'Partnership & collaboration requirements'
+    }
+  },
+  research: {
+    label: 'Consumer research & product testing enquiry',
+    required: ['fullName', 'company', 'email', 'phone', 'industry', 'researchService', 'geoSegment', 'description', 'consent'],
+    optional: [
+      'designation',
+      'country',
+      'state',
+      'cityDistrict',
+      'additionalLocations',
+      'targetAgeRange',
+      'targetDemographics',
+      'userType',
+      'otherProfileRequirements',
+      'participantCount',
+      'productCategory',
+      'researchMethod',
+      'timeline'
+    ],
+    titles: {
+      fullName: 'Full name',
+      company: 'Company / Organisation',
+      designation: 'Designation',
+      email: 'Work email',
+      phone: 'Phone number',
+      industry: 'Industry',
+      researchService: 'Research service required',
+      geoSegment: 'Target geographical segment',
+      country: 'Country',
+      state: 'State',
+      cityDistrict: 'City / District',
+      additionalLocations: 'Additional locations',
+      targetAgeRange: 'Target age range',
+      targetDemographics: 'Demographic characteristics',
+      userType: 'Product usage profile',
+      otherProfileRequirements: 'Other consumer requirements',
+      participantCount: 'Estimated participant count',
+      productCategory: 'Product category',
+      researchMethod: 'Preferred research method',
+      timeline: 'Expected project timeline',
+      description: 'Project description / Research objective',
+      consent: 'Privacy consent confirmed'
     }
   },
   freelancer: {
@@ -95,10 +139,16 @@ const MAX = {
   portfolioUrl: 500,
   agencyWebsite: 500,
   otherSkills: 300,
-  servicesNeeded: 500
+  servicesNeeded: 500,
+  otherProfileRequirements: 600,
+  additionalLocations: 400,
+  targetDemographics: 400
 };
 const DEFAULT_MAX = 200;
 const MIN = { description: 20, intro: 20, message: 10, collaborationDetails: 20 };
+
+const ALLOWED_BRIEF_EXT = new Set(['.pdf', '.doc', '.docx', '.txt', '.csv', '.xlsx']);
+const MAX_BRIEF_BYTES = 2 * 1024 * 1024;
 
 const hits = new Map();
 function rateLimited(ip) {
@@ -142,7 +192,7 @@ async function readBody(req) {
     let size = 0;
     for await (const c of req) {
       size += c.length;
-      if (size > 64 * 1024) throw new Error('too-large');
+      if (size > 4 * 1024 * 1024) throw new Error('too-large');
       chunks.push(c);
     }
     raw = Buffer.concat(chunks).toString('utf8') || '{}';
@@ -181,6 +231,40 @@ function originAllowed(req) {
   });
 }
 
+function parseBriefFile(rawFile) {
+  if (!rawFile || typeof rawFile !== 'object') return { brief: null, error: null };
+  const rawName = path.basename(String(rawFile.name || '').trim());
+  if (!rawName) return { brief: null, error: null };
+  const ext = path.extname(rawName).toLowerCase();
+  if (!ALLOWED_BRIEF_EXT.has(ext)) {
+    return { brief: null, error: 'Unsupported file type. Upload PDF, DOC, DOCX, TXT, CSV, or XLSX only.' };
+  }
+  const b64 = String(rawFile.contentBase64 || '').replace(/^data:[^;]+;base64,/, '').trim();
+  if (!b64) return { brief: null, error: 'Uploaded file appears empty.' };
+  const buffer = Buffer.from(b64, 'base64');
+  if (!buffer.length) return { brief: null, error: 'Could not read uploaded file.' };
+  if (buffer.length > MAX_BRIEF_BYTES) {
+    return { brief: null, error: 'Research brief file must be 2 MB or smaller.' };
+  }
+
+  if (ext === '.pdf' && buffer.subarray(0, 5).toString('ascii') !== '%PDF-') {
+    return { brief: null, error: 'Invalid PDF file signature.' };
+  }
+  if ((ext === '.docx' || ext === '.xlsx') && (buffer[0] !== 0x50 || buffer[1] !== 0x4b)) {
+    return { brief: null, error: 'Invalid Office document signature.' };
+  }
+  if (ext === '.doc' && (buffer[0] !== 0xd0 || buffer[1] !== 0xcf || buffer[2] !== 0x11 || buffer[3] !== 0xe0)) {
+    return { brief: null, error: 'Invalid DOC document signature.' };
+  }
+  if ((ext === '.txt' || ext === '.csv') && buffer.includes(0x00)) {
+    return { brief: null, error: 'Invalid text file encoding.' };
+  }
+
+  const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80);
+  const mimeType = clean(rawFile.type || 'application/octet-stream', 100);
+  return { brief: { name: safeName, mimeType, size: buffer.length, buffer }, error: null };
+}
+
 function validate(kind, data) {
   const spec = SPECS[kind];
   const out = {};
@@ -190,6 +274,12 @@ function validate(kind, data) {
     out[key] = clean(rawVal, MAX[key] || DEFAULT_MAX);
   }
   for (const key of spec.required) {
+    if (key === 'consent') {
+      const ok = ['true', 'yes', 'on', '1'].includes(String(out[key]).toLowerCase());
+      if (!ok) errors.consent = 'Please confirm Privacy Policy acknowledgement before submitting.';
+      else out.consent = 'Confirmed';
+      continue;
+    }
     if (!out[key]) errors[key] = 'This field is required.';
     else if (MIN[key] && out[key].length < MIN[key]) errors[key] = `Please enter at least ${MIN[key]} characters.`;
   }
@@ -216,7 +306,15 @@ function validate(kind, data) {
       errors.agencyWebsite = 'Enter a valid website URL starting with http:// or https://.';
     }
   }
-  return { out, errors };
+
+  let brief = null;
+  if (kind === 'research' && data.briefFile) {
+    const parsed = parseBriefFile(data.briefFile);
+    if (parsed.error) errors.briefFile = parsed.error;
+    else brief = parsed.brief;
+  }
+
+  return { out, brief, errors };
 }
 
 async function verifyTurnstile(token, ip) {
@@ -234,41 +332,82 @@ async function verifyTurnstile(token, ip) {
   }
 }
 
-function compose(kind, values) {
+function compose(kind, enquiryId, values, briefMeta) {
   const spec = SPECS[kind];
   const rows = Object.keys(spec.titles).filter((k) => values[k]);
-  const text = rows.map((k) => `${spec.titles[k]}: ${values[k]}`).join('\n\n');
-  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0b1120;max-width:640px">
+  const textParts = [`Reference ID: ${enquiryId}`, ...rows.map((k) => `${spec.titles[k]}: ${values[k]}`)];
+  if (briefMeta) textParts.push(`Uploaded Research Brief: ${briefMeta.name} (${briefMeta.size} bytes)`);
+  const text = textParts.join('\n\n');
+
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#11120F;max-width:640px">
+<p style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#62645D;margin:0 0 6px">Reference ID: ${esc(enquiryId)}</p>
 <h2 style="margin:0 0 16px">${esc(spec.label)}</h2>
 ${rows
   .map(
     (k) =>
-      `<p style="margin:0 0 14px"><strong style="display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#475569">${esc(spec.titles[k])}</strong>${esc(values[k]).replace(/\n/g, '<br>')}</p>`
+      `<p style="margin:0 0 14px"><strong style="display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#62645D">${esc(spec.titles[k])}</strong>${esc(values[k]).replace(/\n/g, '<br>')}</p>`
   )
   .join('\n')}
+${briefMeta ? `<p style="margin:14px 0 0"><strong>Attached Research Brief:</strong> ${esc(briefMeta.name)}</p>` : ''}
 </div>`;
+
   const who = oneLine(values.company ? `${values.fullName}, ${values.company}` : values.fullName);
   const subjectDetail =
     kind === 'business'
       ? values.service
       : kind === 'partnership'
         ? values.servicesNeeded
-        : kind === 'freelancer'
-          ? values.skill
-          : values.audience;
+        : kind === 'research'
+          ? values.researchService
+          : kind === 'freelancer'
+            ? values.skill
+            : values.audience;
+
   return {
-    subject: oneLine(`[Markitly] ${spec.label}: ${who}${subjectDetail ? ` (${subjectDetail})` : ''}`).slice(0, 180),
+    subject: oneLine(`[Markitly ${enquiryId}] ${spec.label}: ${who}${subjectDetail ? ` (${subjectDetail})` : ''}`).slice(0, 180),
     text,
     html
   };
 }
 
-async function deliver(kind, values, mail) {
+async function sendProspectAcknowledgement(resendKey, from, kind, enquiryId, values) {
+  const ackSubject = `We received your Markitly enquiry (${enquiryId})`;
+  const introLine =
+    kind === 'research'
+      ? 'Thank you for sharing your consumer research enquiry with Markitly. Our research team has received your requirements and will contact you to discuss methodology, location feasibility and next steps.'
+      : kind === 'freelancer'
+        ? 'Thank you for applying to join Markitly\'s curated specialist network. Our talent coordination desk will review your portfolio and respond if there is a fit.'
+        : 'Thank you for reaching out to Markitly. Our scoping team has received your enquiry and will respond shortly with next steps.';
+
+  const ackText = `Hello ${values.fullName},\n\n${introLine}\n\nReference ID: ${enquiryId}\n\nNote: For access or deletion requests regarding this enquiry, reply to ${DEFAULT_SALES}.\n\nMarkitly\nhttps://markitly.co.in`;
+  const ackHtml = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#11120F;max-width:600px;line-height:1.6">
+<p>Hello ${esc(values.fullName)},</p>
+<p>${esc(introLine)}</p>
+<p style="padding:12px 14px;background:#FAFAF7;border:1px solid #D7D0C2;border-radius:4px"><strong>Reference ID:</strong> ${esc(enquiryId)}</p>
+<p style="font-size:13px;color:#62645D">Markitly · https://markitly.co.in · To update or request deletion of your enquiry, write to ${esc(DEFAULT_SALES)}.</p>
+</div>`;
+
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from,
+      to: [values.email],
+      subject: ackSubject,
+      text: ackText,
+      html: ackHtml
+    })
+  }).catch(() => {});
+}
+
+async function deliver(kind, enquiryId, dedupeHash, values, brief, mail) {
   const resendKey = process.env.RESEND_API_KEY;
   const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
   const isProd = Boolean(process.env.VERCEL || process.env.NODE_ENV === 'production');
 
-  // 1. Primary (Recommended): Resend API with dual-inbox routing
+  await store.saveEnquiry({ enquiryId, type: kind, dedupeHash, values }, brief);
+
+  // 1. Primary (Recommended): Resend API with dual-inbox routing + client acknowledgement
   if (resendKey) {
     const to =
       kind === 'freelancer'
@@ -280,24 +419,29 @@ async function deliver(kind, values, mail) {
       e.code = 'NOT_CONFIGURED';
       throw e;
     }
+    const payload = {
+      from,
+      to: [to],
+      reply_to: values.email,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html
+    };
+    if (brief) {
+      payload.attachments = [{ filename: brief.name, content: brief.buffer.toString('base64') }];
+    }
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: values.email,
-        subject: mail.subject,
-        text: mail.text,
-        html: mail.html
-      })
+      body: JSON.stringify(payload)
     });
     if (!r.ok) {
       const e = new Error(`mail-provider-${r.status}`);
       e.code = 'PROVIDER';
       throw e;
     }
-    return {};
+    await sendProspectAcknowledgement(resendKey, from, kind, enquiryId, values);
+    return { emailSent: true };
   }
 
   // 2. Secondary Fallback: Web3Forms (strictly server-side, never relayed to client)
@@ -326,23 +470,17 @@ async function deliver(kind, values, mail) {
       body: JSON.stringify(payload)
     });
     const data = await r.json().catch(() => ({}));
-    if (r.ok && data.success !== false) return {};
-    if (isProd) {
+    if (r.ok && data.success !== false) return { emailSent: true };
+    if (isProd && !store.hasSupabase()) {
       const e = new Error(`web3forms-${data.message || r.status}`);
       e.code = 'PROVIDER';
       throw e;
     }
   }
 
-  // 3. Local Development Fallback
-  if (!isProd) {
-    const dir = path.join(process.cwd(), 'data');
-    fs.mkdirSync(dir, { recursive: true });
-    fs.appendFileSync(
-      path.join(dir, 'submissions.jsonl'),
-      JSON.stringify({ at: new Date().toISOString(), kind, values }) + '\n'
-    );
-    return { localSaved: true };
+  // 3. Stored in database or local development fallback
+  if (!isProd || store.hasSupabase()) {
+    return { localSaved: !store.hasSupabase(), dbSaved: store.hasSupabase() };
   }
 
   const e = new Error('mail-provider-not-configured');
@@ -362,8 +500,11 @@ module.exports = async function handler(req, res) {
   let data;
   try {
     data = await readBody(req);
-  } catch (_) {
-    return send(res, 400, { ok: false, error: 'We could not read your submission. Please try again.' });
+  } catch (err) {
+    const msg = err.message === 'too-large'
+      ? 'Submission exceeds the 2 MB attachment limit.'
+      : 'We could not read your submission. Please try again.';
+    return send(res, err.message === 'too-large' ? 413 : 400, { ok: false, error: msg });
   }
   if (!data || typeof data !== 'object') {
     return send(res, 400, { ok: false, error: 'Invalid submission payload.' });
@@ -378,7 +519,6 @@ module.exports = async function handler(req, res) {
     .split(',')[0]
     .trim();
 
-  // Spam traps: honeypot + minimum elapsed fill time (>= 3000ms)
   if (data.website) return send(res, 200, { ok: true });
   const started = Number(data.startedAt);
   if (!started) {
@@ -391,7 +531,7 @@ module.exports = async function handler(req, res) {
     return send(res, 429, { ok: false, error: 'Too many submissions. Please wait a few minutes and try again.' });
   }
 
-  const { out, errors } = validate(kind, data);
+  const { out, brief, errors } = validate(kind, data);
   if (Object.keys(errors).length) {
     return send(res, 422, { ok: false, error: 'Please correct the highlighted fields.', fields: errors });
   }
@@ -400,9 +540,18 @@ module.exports = async function handler(req, res) {
     return send(res, 400, { ok: false, error: 'Spam verification failed. Please try again.' });
   }
 
+  const dedupeSource = out.description || out.message || out.collaborationDetails || out.intro || '';
+  const dedupeHash = store.hashSubmission(kind, out.email, dedupeSource);
+  const existing = await store.findRecentDuplicate(dedupeHash).catch(() => null);
+  if (existing) {
+    return send(res, 200, { ok: true, deduplicated: true, enquiryId: existing.enquiryId });
+  }
+
+  const enquiryId = store.generateEnquiryId();
   try {
-    const delivery = (await deliver(kind, out, compose(kind, out))) || {};
-    return send(res, 200, { ok: true, ...delivery });
+    const briefMeta = brief ? { name: brief.name, mimeType: brief.mimeType, size: brief.size } : null;
+    const delivery = (await deliver(kind, enquiryId, dedupeHash, out, brief, compose(kind, enquiryId, out, briefMeta))) || {};
+    return send(res, 200, { ok: true, enquiryId, ...delivery });
   } catch (err) {
     console.error('Enquiry delivery failed:', err.code || err.message);
     const fallback = kind === 'freelancer' ? process.env.MAIL_TO_FREELANCER || DEFAULT_CAREERS : process.env.MAIL_TO_BUSINESS || DEFAULT_SALES;

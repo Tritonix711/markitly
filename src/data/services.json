@@ -620,6 +620,145 @@
           "example": "A growing business analysing monthly channel ROI, customer retention and unit margins."
         }
       ]
+    },
+    {
+      "id": "consumer-research",
+      "slug": "consumer-research-product-testing",
+      "url": "/services/consumer-research-product-testing",
+      "pillar": "OPERATE",
+      "shortName": "Consumer Research",
+      "name": "Consumer Research & Product Testing",
+      "metaTitle": "Consumer Research & Product Testing India | Markitly",
+      "metaDescription": "Consumer research, market insights, product testing and packaging evaluation across metro cities, Tier 1, Tier 2, Tier 3 and rural markets in India.",
+      "tagline": "Consumer insights, concept testing, packaging feedback, product trials, market entry and field research",
+      "summary": "Structured consumer research, market insights, packaging evaluation and eligible physical product testing across metropolitan, urban, semi-urban and rural Indian markets.",
+      "answerFirst": "Markitly helps brands, D2C companies, manufacturers and research agencies understand consumers across India through structured consumer insights, concept evaluations, packaging feedback, field research and approved product-use studies across metropolitan cities, Tier 1–3 cities, small towns and rural communities—subject to per-project sample and eligibility checks.",
+      "heroImage": "/assets/work/consumer-research.jpg",
+      "heroImageAlt": "Diverse Indian consumer research and packaging evaluation session across urban and regional market segments",
+      "faqs": [
+        {
+          "q": "Do you conduct research only in rural areas?",
+          "a": "No. Our research programmes can cover metropolitan cities, Tier 1, Tier 2 and Tier 3 cities, small towns and rural communities, depending on project requirements and participant availability."
+        },
+        {
+          "q": "Can we combine urban and rural consumers in one study?",
+          "a": "Yes. A study can include multiple geographical segments, provided the research design defines suitable sample sizes and participant criteria for each segment."
+        },
+        {
+          "q": "Can you test a new product before its launch or provide laboratory certification?",
+          "a": "We can coordinate structured consumer feedback on approved, eligible low-risk products subject to safety review and adult participant consent. However, Markitly focuses on consumer research and does not provide statutory product certification, regulatory approval, or laboratory certification."
+        }
+      ],
+      "services": [
+        {
+          "id": "consumer-insights-behaviour",
+          "name": "Consumer insights & behaviour research",
+          "includes": [
+            "Consumer purchasing behaviour & motivations",
+            "Brand awareness & perception studies",
+            "Household consumption & price sensitivity",
+            "Customer satisfaction & repeat usage"
+          ],
+          "description": "Understand what consumers think, prefer, purchase and expect from brands and everyday products across FMCG, D2C, retail and consumer goods.",
+          "solves": "Product and marketing decisions built on internal assumptions instead of structured evidence from target buyers.",
+          "deliverables": [
+            "Structured insight report covering observed findings vs. interpretations",
+            "Geographical and demographic segment breakdowns",
+            "Methodology, sample limitations and practical recommendations"
+          ],
+          "example": "An FMCG or D2C brand evaluating household price sensitivity and purchase drivers across metro and Tier 2 cities."
+        },
+        {
+          "id": "product-concept-testing",
+          "name": "Product concept testing",
+          "includes": [
+            "New product concept evaluation",
+            "Consumer interest & purchase intention",
+            "Feature preferences & product positioning",
+            "Alternative concept comparison"
+          ],
+          "description": "Evaluate new product ideas with relevant consumer profiles before investing in manufacturing, marketing, or large-scale distribution.",
+          "solves": "High upfront tooling and launch spend wasted on untested product concepts or unclear positioning.",
+          "deliverables": [
+            "Concept comparison scorecard across tested buyer segments",
+            "Perceived usefulness, value and positioning observations",
+            "Summary brief supporting go/no-go refinement decisions"
+          ],
+          "example": "A startup or product team comparing two proposed beverage concepts before tooling and pilot production."
+        },
+        {
+          "id": "packaging-label-testing",
+          "name": "Packaging & label testing",
+          "includes": [
+            "Packaging design & colour appeal",
+            "Label readability & comprehension checks",
+            "Pack-size & value-for-money perception",
+            "Shelf presentation & mock comparisons"
+          ],
+          "description": "Understand how target consumers respond to packaging designs, formats, regional-language clarity and pack sizes in retail or digital settings.",
+          "solves": "Confusing pack labels, unsuitable pack sizes, or weak visual differentiation reducing shelf pick-up.",
+          "deliverables": [
+            "Packaging preference and label comprehension summary",
+            "Pack-size and price-value perception observations",
+            "Regional readability notes across target languages"
+          ],
+          "example": "A personal care or food company comparing pack sizes and label clarity across Tier 1 and Tier 3 buyers."
+        },
+        {
+          "id": "consumer-product-testing",
+          "name": "Consumer product testing",
+          "includes": [
+            "Approved in-home usage evaluation",
+            "Usability, sensory & experience feedback",
+            "Product performance perceptions over time",
+            "Controlled product comparisons"
+          ],
+          "description": "Collect structured feedback from screened adult participants who evaluate eligible, safety-checked products under an agreed research protocol.",
+          "solves": "Blind spots around real-world usability, taste, texture, or packaging handling after launch.",
+          "deliverables": [
+            "Recruitment, consent and eligibility verification log (anonymised)",
+            "Structured usage experience and comparative feedback summary",
+            "Clear statement of sample constraints without statutory certification claims"
+          ],
+          "example": "A household or personal care brand running an approved adult home-use evaluation prior to wider rollout."
+        },
+        {
+          "id": "market-entry-regional",
+          "name": "Market entry & regional research",
+          "includes": [
+            "Regional awareness & demand exploration",
+            "Competitor awareness & brand familiarity",
+            "Product accessibility & retail habit mapping",
+            "Location-based consumer interviews"
+          ],
+          "description": "Understand a new geographical market's preferences, affordability dynamics and retail habits before entering a new state, city, or segment.",
+          "solves": "Expansion playbooks copied blindly from metro cities failing to connect with regional buyers.",
+          "deliverables": [
+            "Location-specific consumer interview and retail habit summary",
+            "Regional competitor and price-band observations",
+            "Product-market fit readiness notes with stated sample scope"
+          ],
+          "example": "A consumer brand exploring buyer preferences before expanding distribution into new regional cities."
+        },
+        {
+          "id": "consumer-surveys-field",
+          "name": "Consumer surveys & field research",
+          "includes": [
+            "Online & telephone consumer surveys",
+            "In-person & appropriate household interviews",
+            "Moderated focus group discussions",
+            "Local-language preference studies"
+          ],
+          "description": "Coordinate quantitative surveys, qualitative interviews and local-language field research across selected urban, semi-urban and rural locations.",
+          "solves": "Lack of verified field coordination, participant screening and response quality control across regions.",
+          "deliverables": [
+            "Validated, duplicate-checked response dataset and charts",
+            "Fieldwork and participant screening summary",
+            "Quantitative and qualitative observations report"
+          ],
+          "example": "A marketing agency commissioning local-language interviews across Hindi, Bengali and English buyer groups."
+        }
+      ]
     }
   ],
   "availabilityNote": "Every project is scoped before execution begins. Markitly reviews your requirements, confirms deliverable scope, timeline and budget upfront and assigns vetted specialists from our India-based professional network."

@@ -18,6 +18,8 @@ function runStaticChecks() {
     'services/digital-marketing.html',
     'services/business-support.html',
     'services/data-research.html',
+    'services/consumer-research-product-testing.html',
+    'admin.html',
     'industries.html',
     'agency-partnerships.html',
     'for-businesses.html',
@@ -51,6 +53,7 @@ function runStaticChecks() {
   assert.ok(llms.includes('sales@markitly.co.in') && llms.includes('career@markitly.co.in'), 'llms.txt must include verified emails');
 
   const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
+  assert.ok(robots.includes('Disallow: /admin'), 'robots.txt must disallow /admin');
   for (const bot of ['OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
     assert.ok(robots.includes(`User-agent: ${bot}`), `robots.txt missing ${bot}`);
   }
@@ -63,6 +66,7 @@ function runStaticChecks() {
     'services/digital-marketing.html',
     'services/business-support.html',
     'services/data-research.html',
+    'services/consumer-research-product-testing.html',
     'industries.html',
     'agency-partnerships.html',
     'for-businesses.html',
@@ -112,18 +116,28 @@ function runStaticChecks() {
   }
 
   const clientJs = fs.readFileSync(path.join(DIST, 'js', 'main.js'), 'utf8');
-  assert.ok(!/web3forms|clientRelay|access_key|RESEND_API_KEY|cdb60e54/i.test(clientJs), 'Sensitive API string leaked in frontend main.js');
+  assert.ok(!/web3forms|clientRelay|access_key|RESEND_API_KEY|cdb60e54|ADMIN_DASHBOARD_TOKEN/i.test(clientJs), 'Sensitive API string leaked in frontend main.js');
+  const adminHtml = fs.readFileSync(path.join(DIST, 'admin.html'), 'utf8');
+  assert.ok(adminHtml.includes('noindex, nofollow'), 'admin.html must set noindex, nofollow');
+  assert.ok(llms.includes('/services/consumer-research-product-testing'), 'llms.txt must include consumer research URL');
 
   console.log(`Static SEO/GEO/Asset checks passed across all ${indexablePages.length} indexable pages.`);
 }
 
 async function runServerAndApiChecks() {
+  const testDataDir = path.join(ROOT, '.tmp-verify-data');
+  fs.rmSync(testDataDir, { recursive: true, force: true });
+  process.env.MARKITLY_DATA_DIR = testDataDir;
+  process.env.ADMIN_DASHBOARD_TOKEN = 'verify-admin-token-0123456789';
+
   const enquiryHandler = require('../api/enquiry.js');
+  const adminEnquiriesHandler = require('../api/admin/enquiries.js');
   const MIME = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 
   const server = http.createServer(async (req, res) => {
     const reqUrl = (req.url || '/').split('?')[0];
     if (reqUrl === '/api/enquiry') return enquiryHandler(req, res);
+    if (reqUrl === '/api/admin/enquiries') return adminEnquiriesHandler(req, res);
 
     let file = reqUrl === '/' ? path.join(DIST, 'index.html') : path.join(DIST, reqUrl);
     if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
@@ -158,6 +172,8 @@ async function runServerAndApiChecks() {
       '/services/digital-marketing',
       '/services/business-support',
       '/services/data-research',
+      '/services/consumer-research-product-testing',
+      '/admin',
       '/industries',
       '/agency-partnerships',
       '/for-businesses',
@@ -258,9 +274,112 @@ async function runServerAndApiChecks() {
       if (fs.readdirSync(testDir).length === 0) fs.rmdirSync(testDir);
     }
 
-    console.log('HTTP routing, GEO headers, and /api/enquiry validation checks passed.');
+    // Consumer research submission with PDF brief attachment + duplicate guard (distinct client IP for test quota)
+    const researchHeaders = { 'Content-Type': 'application/json', 'X-Forwarded-For': '203.0.113.10' };
+    const fakePdf = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\n').toString('base64');
+    const resResearchBad = await fetch(`${base}/api/enquiry`, {
+      method: 'POST',
+      headers: researchHeaders,
+      body: JSON.stringify({
+        type: 'research',
+        startedAt: Date.now() - 5000,
+        fullName: 'Brand Lead',
+        company: 'FreshGoods India',
+        email: 'brand@example.com',
+        phone: '+91 9811122334',
+        industry: 'FMCG',
+        researchService: 'Packaging & Label Testing',
+        geoSegment: 'Multiple Segments',
+        description: 'Comparing two beverage pouch label concepts in metro and Tier 2 cities.',
+        consent: 'false'
+      })
+    });
+    assert.equal(resResearchBad.status, 422, 'Expected 422 when research consent is not confirmed');
+
+    const resResearchPayload = {
+      type: 'research',
+      startedAt: Date.now() - 5000,
+      fullName: 'Brand Lead',
+      company: 'FreshGoods India',
+      designation: 'Category Manager',
+      email: 'brand@example.com',
+      phone: '+91 9811122334',
+      industry: 'FMCG',
+      researchService: 'Packaging & Label Testing',
+      geoSegment: 'Multiple Segments',
+      country: 'India',
+      state: 'Maharashtra',
+      cityDistrict: 'Mumbai, Nashik',
+      participantCount: '101–250',
+      productCategory: 'Ready-to-drink beverages',
+      researchMethod: 'Packaging / concept evaluation',
+      timeline: '4 weeks',
+      description: 'Comparing two beverage pouch label designs across metro and Tier 2 households.',
+      consent: 'true',
+      briefFile: {
+        name: 'study-brief.pdf',
+        type: 'application/pdf',
+        contentBase64: fakePdf
+      }
+    };
+    const resResearchOk = await fetch(`${base}/api/enquiry`, {
+      method: 'POST',
+      headers: researchHeaders,
+      body: JSON.stringify(resResearchPayload)
+    });
+    assert.equal(resResearchOk.status, 200, 'Expected 200 for valid research enquiry');
+    const resResearchJson = await resResearchOk.json();
+    assert.ok(/^MRK-\d{8}-[A-F0-9]{6}$/.test(resResearchJson.enquiryId), 'Expected formatted enquiryId');
+
+    // Duplicate check returns same enquiryId
+    const resDup = await fetch(`${base}/api/enquiry`, {
+      method: 'POST',
+      headers: researchHeaders,
+      body: JSON.stringify(resResearchPayload)
+    });
+    const resDupJson = await resDup.json();
+    assert.equal(resDupJson.deduplicated, true, 'Expected duplicate guard to deduplicate repeat submission');
+    assert.equal(resDupJson.enquiryId, resResearchJson.enquiryId);
+
+    // Admin API security + filtering + brief download + PATCH status + CSV export
+    const unauth = await fetch(`${base}/api/admin/enquiries`);
+    assert.equal(unauth.status, 401, 'Admin API must reject unauthenticated requests');
+
+    const authHeaders = { Authorization: `Bearer ${process.env.ADMIN_DASHBOARD_TOKEN}` };
+    const listRes = await fetch(`${base}/api/admin/enquiries?industry=FMCG&geoSegment=Multiple%20Segments`, { headers: authHeaders });
+    assert.equal(listRes.status, 200);
+    const listJson = await listRes.json();
+    assert.equal(listJson.enquiries.length, 1);
+    assert.equal(listJson.enquiries[0].enquiryId, resResearchJson.enquiryId);
+
+    const briefRes = await fetch(`${base}/api/admin/enquiries?downloadBrief=${resResearchJson.enquiryId}`, { headers: authHeaders });
+    assert.equal(briefRes.status, 200);
+    assert.ok((await briefRes.text()).startsWith('%PDF-1.4'));
+
+    const patchRes = await fetch(`${base}/api/admin/enquiries`, {
+      method: 'PATCH',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        enquiryId: resResearchJson.enquiryId,
+        status: 'Qualified',
+        assignedTo: 'Research Desk',
+        internalNotes: 'Verified feasibility for Mumbai and Nashik.'
+      })
+    });
+    assert.equal(patchRes.status, 200);
+    const patchJson = await patchRes.json();
+    assert.equal(patchJson.enquiry.status, 'Qualified');
+
+    const csvRes = await fetch(`${base}/api/admin/enquiries?format=csv`, { headers: authHeaders });
+    assert.equal(csvRes.status, 200);
+    assert.ok((await csvRes.text()).includes(resResearchJson.enquiryId));
+
+    fs.rmSync(testDataDir, { recursive: true, force: true });
+
+    console.log('HTTP routing, GEO headers, /api/enquiry and admin lead checks passed.');
   } finally {
     server.close();
+    fs.rmSync(testDataDir, { recursive: true, force: true });
   }
 }
 

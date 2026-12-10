@@ -93,7 +93,7 @@ const HOME_FAQS = [
   },
   {
     q: 'What services can businesses outsource through Markitly?',
-    a: 'Markitly organises 27 capabilities across five core categories: Web & Software Development (websites, web applications, e-commerce, custom software, SaaS, API integrations, maintenance), Creative & Media Solutions (graphic design, video editing, motion graphics, branding, UI/UX), Digital Marketing Solutions (social media, SEO & GEO, performance marketing, content, digital ads), Business & Administrative Support and Data & Research Solutions.'
+    a: 'Markitly organises 33 capabilities across six core categories: Web & Software Development (websites, web applications, e-commerce, custom software, SaaS, API integrations, maintenance), Creative & Media Solutions (graphic design, video editing, motion graphics, branding, UI/UX), Digital Marketing Solutions (social media, SEO & GEO, performance marketing, content, digital ads), Business & Administrative Support, Data & Research Solutions and Consumer Research & Product Testing.'
   },
   {
     q: 'How do Agency & White-Label Partnerships work?',
@@ -109,20 +109,72 @@ const HOME_FAQS = [
   }
 ];
 
+const RESEARCH_FAQS = [
+  {
+    q: 'Do you conduct research only in rural areas?',
+    a: 'No. Our research programmes can cover metropolitan cities, Tier 1, Tier 2 and Tier 3 cities, small towns and rural communities, depending on project requirements and participant availability.'
+  },
+  {
+    q: 'Can you conduct research in Mumbai, Delhi, Bengaluru or Kolkata?',
+    a: 'We can assess projects in these and other locations based on the target participant profile, sample requirements, fieldwork arrangements and available recruitment capacity.'
+  },
+  {
+    q: 'Can we combine urban and rural consumers in one study?',
+    a: 'Yes. A study can include multiple geographical segments, provided the research design defines suitable sample sizes and participant criteria for each segment.'
+  },
+  {
+    q: 'Can you conduct nationwide research?',
+    a: 'Nationwide projects can be evaluated and proposed based on location coverage, recruitment feasibility, sample design, budget and fieldwork requirements. Nationwide availability is not automatically guaranteed.'
+  },
+  {
+    q: 'Can you research premium consumers in metropolitan cities?',
+    a: 'Yes. Projects can be designed for selected consumer segments, including premium and category-specific buyers, subject to recruitment feasibility.'
+  },
+  {
+    q: 'Can you research consumers in villages and small towns?',
+    a: 'Yes. We can plan local-language surveys, interviews and field research in selected communities through local coordination.'
+  },
+  {
+    q: 'Can you test a new product before its launch?',
+    a: 'Yes, subject to product eligibility, applicable regulations, safety assessment and participant consent.'
+  },
+  {
+    q: 'Do you provide product certification or laboratory testing?',
+    a: 'No. Our services focus on consumer research and feedback. We do not provide statutory product certification, regulatory approval or laboratory certification unless a separately authorised service is formally established.'
+  },
+  {
+    q: 'How much does a research project cost?',
+    a: 'Pricing depends on methodology, participant count, geographical coverage, recruitment difficulty, logistics and reporting requirements. We provide a customised quotation after reviewing your research brief.'
+  },
+  {
+    q: 'How long does a study take?',
+    a: 'Timelines depend on the methodology, participant availability, sample size, locations and project complexity. A project schedule is shared during proposal preparation.'
+  }
+];
+
 /* ---------- Shared HTML Fragments ---------- */
 function navServiceLinksHtml() {
   return catalog.divisions
-    .map(
-      (d) => `<li>
-        <a class="dropdown-item" href="${d.url}">
-          <span class="dropdown-item-head">
-            <strong>${esc(d.name)}</strong>
-            <span class="pillar-tag pillar-tag--${d.pillar.toLowerCase()} mono">${esc(d.pillar)}</span>
-          </span>
-          <span class="dropdown-item-sub">${esc(d.tagline)}</span>
-        </a>
-      </li>`
-    )
+    .map((d) => {
+      const subLinks =
+        d.id === 'consumer-research'
+          ? `<div class="dropdown-subanchors">${d.services
+              .map((s) => `<a href="${d.url}#${s.id}">${esc(s.name)}</a>`)
+              .join('')}</div>`
+          : '';
+      return `<li>
+        <div class="dropdown-entry">
+          <a class="dropdown-item" href="${d.url}">
+            <span class="dropdown-item-head">
+              <strong>${esc(d.name)}</strong>
+              <span class="pillar-tag pillar-tag--${d.pillar.toLowerCase()} mono">${esc(d.pillar)}</span>
+            </span>
+            <span class="dropdown-item-sub">${esc(d.tagline)}</span>
+          </a>
+          ${subLinks}
+        </div>
+      </li>`;
+    })
     .join('\n');
 }
 
@@ -164,7 +216,7 @@ function capabilityTickerHtml() {
       .map((item) => `<li><a href="${item.href}"${hidden ? ' tabindex="-1"' : ''}>${esc(item.name)}</a></li>`)
       .join('')}</ul>`;
 
-  return `<div class="capability-ticker" aria-label="All 27 managed service capabilities">
+  return `<div class="capability-ticker" aria-label="All 33 managed service capabilities">
   <div class="ticker-track">
     ${renderList(false)}
     ${renderList(true)}
@@ -224,7 +276,7 @@ function homeDivisionsHtml() {
     .join('\n');
 
   return `<div class="service-tabs-shell" data-service-tabs>
-    <div class="service-tablist" role="tablist" aria-label="Markitly five service categories">
+    <div class="service-tablist" role="tablist" aria-label="Markitly six service categories">
       ${tabs}
     </div>
     <div class="service-panels">
@@ -782,7 +834,7 @@ function buildRobotsTxt() {
     'Applebot-Extended',
     '*'
   ];
-  const rules = bots.map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /api/`).join('\n\n');
+  const rules = bots.map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /api/\nDisallow: /admin`).join('\n\n');
   return `${rules}\n\nSitemap: ${config.siteUrl}/sitemap.xml\n# LLM & Generative Engine Context: ${config.siteUrl}/llms.txt\n# Extended LLM Reference: ${config.siteUrl}/llms-full.txt\n`;
 }
 
@@ -808,12 +860,13 @@ function buildLlmsTxt() {
 
 ## Key Website URLs
 - [Home](${config.siteUrl}/): Brand positioning, BUILD / GROW / OPERATE outcomes, 5-step managed workflow, portfolio & FAQs
-- [All Services](${config.siteUrl}/services): Overview of all 5 service categories and 27 capabilities
+- [All Services](${config.siteUrl}/services): Overview of all 6 service categories and 33 capabilities
 - [Web & Software Development](${config.siteUrl}/services/web-software-development): Flagship web, SaaS, custom software, e-commerce, API integration and maintenance
 - [Creative & Media Solutions](${config.siteUrl}/services/creative-media): Graphic design, video editing, motion graphics, branding, UI/UX
 - [Digital Marketing Solutions](${config.siteUrl}/services/digital-marketing): Social media, technical SEO & GEO, performance marketing, content, digital ads
 - [Business & Administrative Support](${config.siteUrl}/services/business-support): Virtual assistance, admin, business operations, project coordination, documentation
 - [Data & Research Solutions](${config.siteUrl}/services/data-research): Data entry, processing, management, web research, data analysis
+- [Consumer Research & Product Testing](${config.siteUrl}/services/consumer-research-product-testing): Consumer insights, concept testing, packaging evaluation, eligible adult product testing, market entry and field research across metro to rural India
 - [Industries Supported](${config.siteUrl}/industries): Startups, agencies, software consultancies, SMEs, e-commerce, education, healthcare, B2B services
 - [Agency Partnerships](${config.siteUrl}/agency-partnerships): White-label outsourcing partner program & enquiry form
 - [Outsource a Project](${config.siteUrl}/for-businesses): Business project scoping form
@@ -822,7 +875,7 @@ function buildLlmsTxt() {
 - [Contact](${config.siteUrl}/contact): Verified contact details and enquiry form
 - [Extended LLM Reference](${config.siteUrl}/llms-full.txt): Detailed specifications, comparison table and canonical Q&A
 
-## Service Categories (27 Capabilities)
+## Service Categories (33 Capabilities)
 ${divLines}
 
 ## Verified Contact Information
@@ -882,10 +935,10 @@ function buildLlmsFullTxt() {
 | Accountability | Single managed partner | Client manages contractors | Internal management overhead |
 | Vetting & Matching | Curated & skill-matched by Markitly | Self-serve bid & profile filtering | Weeks of recruiting & interviewing |
 | Quality Assurance | Markitly QA before handover | Varies per freelancer | Dependent on internal reviewers |
-| Multi-Discipline Access | 27 capabilities across 5 categories | Fragmented across separate hires | Requires multiple full-time salaries |
+| Multi-Discipline Access | 33 capabilities across 6 categories | Fragmented across separate hires | Requires multiple full-time salaries |
 | Cost Structure | Scoped project or flexible capacity | Unpredictable hourly/bid variance | Fixed payroll & overhead |
 
-## 4. Complete Service Catalog (5 Categories, 27 Capabilities)
+## 4. Complete Service Catalog (6 Categories, 33 Capabilities)
 ${detailedDivisions}
 
 ## 5. Industries Supported
@@ -949,6 +1002,7 @@ function build() {
     featured_video_stage: featuredVideoStageHtml(),
     home_concepts: homeConceptsHtml(),
     home_faqs: faqAccordionHtml(HOME_FAQS),
+    research_faqs: faqAccordionHtml(RESEARCH_FAQS),
     services_directory: servicesDirectoryHtml(),
     service_options: serviceOptionsHtml(),
     service_chips: serviceQuickChipsHtml(),
@@ -980,7 +1034,7 @@ function build() {
       route: '/services',
       nav: 'services',
       title: 'Managed B2B Services | Markitly Workforce',
-      description: 'Explore 27 managed capabilities across Web & Software, Creative Media, Digital Marketing, Business Support and Data & Research.',
+      description: 'Explore 33 managed capabilities across Web & Software, Creative Media, Digital Marketing, Business Support, Data & Consumer Research.',
       pageType: 'CollectionPage',
       breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }],
       bodyClass: 'page-services'
@@ -1056,6 +1110,16 @@ function build() {
       bodyClass: 'page-privacy'
     },
     {
+      file: 'admin.html',
+      route: '/admin',
+      nav: '',
+      title: 'Lead Management Console | Markitly',
+      description: 'Internal authorised staff console for reviewing and managing Markitly project and research enquiries.',
+      pageType: 'WebPage',
+      noindex: true,
+      bodyClass: 'page-admin'
+    },
+    {
       file: '404.html',
       route: '/404',
       nav: '',
@@ -1119,7 +1183,11 @@ function build() {
 
   // Dedicated Category Pages (/services/<slug>)
   for (const d of catalog.divisions) {
-    const rawContent = buildCategoryPageHtml(d, catalog.divisions);
+    const isResearchLanding = d.id === 'consumer-research';
+    const rawContent = isResearchLanding
+      ? read(path.join(SRC, 'pages', 'consumer-research-product-testing.html'))
+      : buildCategoryPageHtml(d, catalog.divisions);
+    const pageFaqs = isResearchLanding ? RESEARCH_FAQS : d.faqs;
     renderFullPage({
       outFile: path.join('services', `${d.slug}.html`),
       route: d.url,
@@ -1133,7 +1201,7 @@ function build() {
         { name: d.name, path: d.url }
       ],
       division: d,
-      faqs: d.faqs,
+      faqs: pageFaqs,
       bodyClass: `page-service-category page-service-${d.id}`,
       rawContent
     });

@@ -9,6 +9,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
 const enquiryHandler = require('./api/enquiry.js');
+const adminEnquiriesHandler = require('./api/admin/enquiries.js');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -44,6 +45,9 @@ function resolveFile(urlPath) {
 
 const server = http.createServer(async (req, res) => {
   const reqUrl = req.url || '/';
+  if (reqUrl.startsWith('/api/admin/enquiries')) {
+    return adminEnquiriesHandler(req, res);
+  }
   if (reqUrl.startsWith('/api/enquiry')) {
     return enquiryHandler(req, res);
   }

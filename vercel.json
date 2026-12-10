@@ -7,6 +7,9 @@
   "functions": {
     "api/enquiry.js": {
       "maxDuration": 15
+    },
+    "api/admin/enquiries.js": {
+      "maxDuration": 15
     }
   },
   "redirects": [

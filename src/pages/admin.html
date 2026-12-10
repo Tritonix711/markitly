@@ -1,0 +1,125 @@
+<section class="page-hero">
+  <div class="wrap">
+    <p class="section-kicker mono">Internal Operations Console · Restricted Access</p>
+    <h1>Enquiry &amp; Research Lead Management</h1>
+    <p class="answer-first-lead">Review incoming business, agency, consumer research and specialist enquiries; filter by industry, service, or geographical segment; inspect uploaded research briefs; update pipeline status and export permitted enquiry records.</p>
+  </div>
+</section>
+
+<section class="section" id="admin-console">
+  <div class="wrap">
+    <div class="form-card admin-auth-card" id="admin-auth-box">
+      <p class="section-kicker mono">Authorised Staff Sign-In</p>
+      <h2>Enter Admin Access Token</h2>
+      <p class="admin-auth-note">Access is restricted to authorised staff with a valid server-configured <code>ADMIN_DASHBOARD_TOKEN</code>.</p>
+      <form class="enquiry-form admin-login-form" id="admin-login-form" novalidate>
+        <div class="field">
+          <label for="admin-token-input">Admin Access Token</label>
+          <input id="admin-token-input" type="password" required autocomplete="off" placeholder="Paste configured ADMIN_DASHBOARD_TOKEN">
+        </div>
+        <button class="btn btn-primary" type="submit">Unlock Lead Dashboard</button>
+        <div class="form-status" id="admin-login-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div id="admin-workspace" hidden>
+      <div class="admin-toolbar">
+        <div class="admin-stats" id="admin-stats"></div>
+        <div class="admin-toolbar-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="admin-refresh-btn">Refresh</button>
+          <button class="btn btn-outline btn-sm" type="button" id="admin-export-btn">Export Permitted CSV</button>
+          <button class="btn btn-outline btn-sm" type="button" id="admin-logout-btn">Sign Out</button>
+        </div>
+      </div>
+
+      <form class="admin-filters" id="admin-filters-form">
+        <div class="field">
+          <label for="f-search">Search</label>
+          <input id="f-search" type="search" placeholder="Enquiry ID, company, contact, city...">
+        </div>
+        <div class="field">
+          <label for="f-type">Enquiry Type</label>
+          <select id="f-type">
+            <option value="">All types</option>
+            <option value="research">Consumer Research</option>
+            <option value="business">Outsource Project</option>
+            <option value="partnership">Agency Partnership</option>
+            <option value="contact">Contact</option>
+            <option value="freelancer">Freelancer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-industry">Industry</label>
+          <select id="f-industry">
+            <option value="">All industries</option>
+            <option value="FMCG">FMCG</option>
+            <option value="Food & Beverage">Food &amp; Beverage</option>
+            <option value="Personal Care & Beauty">Personal Care &amp; Beauty</option>
+            <option value="Healthcare & Wellness">Healthcare &amp; Wellness</option>
+            <option value="Household Products">Household Products</option>
+            <option value="Fashion & Lifestyle">Fashion &amp; Lifestyle</option>
+            <option value="Consumer Electronics">Consumer Electronics</option>
+            <option value="Retail & E-commerce">Retail &amp; E-commerce</option>
+            <option value="Manufacturing">Manufacturing</option>
+            <option value="Market Research Agency">Market Research Agency</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-geo">Geographical Segment</label>
+          <select id="f-geo">
+            <option value="">All segments</option>
+            <option value="Metropolitan Cities">Metropolitan Cities</option>
+            <option value="Tier 1 Cities">Tier 1 Cities</option>
+            <option value="Tier 2 Cities">Tier 2 Cities</option>
+            <option value="Tier 3 Cities">Tier 3 Cities</option>
+            <option value="Small Towns">Small Towns</option>
+            <option value="Rural Communities">Rural Communities</option>
+            <option value="Multiple Segments">Multiple Segments</option>
+            <option value="Nationwide Research">Nationwide Research</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-status">Pipeline Status</label>
+          <select id="f-status">
+            <option value="">All statuses</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Qualified">Qualified</option>
+            <option value="Proposal in Progress">Proposal in Progress</option>
+            <option value="Proposal Sent">Proposal Sent</option>
+            <option value="Negotiation">Negotiation</option>
+            <option value="Won">Won</option>
+            <option value="Lost">Lost</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="admin-grid">
+        <div class="table-scroll admin-table-wrap">
+          <table class="comparison-table admin-table">
+            <thead>
+              <tr>
+                <th scope="col">ID &amp; Date</th>
+                <th scope="col">Company &amp; Contact</th>
+                <th scope="col">Service &amp; Industry</th>
+                <th scope="col">Geo Segment</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <tr><td colspan="5">No enquiries loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="form-card admin-detail-panel" id="admin-detail-panel">
+          <p class="mono section-kicker">Enquiry Inspector</p>
+          <p class="admin-empty-hint" id="admin-detail-empty">Select an enquiry row to view target locations, consumer profile, brief attachment, status controls and internal notes.</p>
+          <div id="admin-detail-content" hidden></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+<script defer src="/js/admin.js"></script>
